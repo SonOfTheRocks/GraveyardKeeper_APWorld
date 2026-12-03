@@ -11,3 +11,10 @@ own bundled manifest and asks the player to update on a mismatch.
 
 Quest requirements, region topology, recipes, vendors, and graph presentation
 metadata remain APWorld-private in the surrounding data directory.
+
+Version 10 corrects six native grant targets (clean paper, beehive, lantern
+network, water pump, organ-workbench book and Miss Chain). This changes the
+client's in-game effects, not AP item names, network IDs, classifications or
+pool counts. Use the same version-10 shared commit in both consumers and
+regenerate development seeds. The client's versioned-login gate remains closed;
+this repin does not claim that the remaining runtime audit or game checks passed.
