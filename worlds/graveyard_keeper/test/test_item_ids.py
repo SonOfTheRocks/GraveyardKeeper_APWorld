@@ -25,6 +25,11 @@ def load_items_module_with_definitions(definitions):
 
 
 class TestStableItemIds(unittest.TestCase):
+    def test_only_positive_berserk_is_advertised_without_renumbering_it(self):
+        self.assertNotIn("Permanent Buff: Berserk (Poison)", GraveyardKeeperWorld.item_name_to_id)
+        self.assertNotIn("ITEM_PBUFF_BERSERK_POISON", data_module.load_json_data("item_ids.json"))
+        self.assertEqual(11, GraveyardKeeperWorld.item_name_to_id["Permanent Buff: Berserk (Damage)"])
+
     def test_shared_file_enumeration_cannot_change_item_pool_order(self):
         root = files(data_module.__package__).joinpath("data", "shared", "items")
         expected = list(data_module.load_items())

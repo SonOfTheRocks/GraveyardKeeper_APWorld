@@ -53,11 +53,12 @@ def test_only_specific_traps_exist_in_the_public_contract():
 
 
 def test_current_item_and_location_ids_are_deterministic():
-    # Item IDs retain their existing assignments. The location snapshot is the
+    # v11 removes only Berserk (Poison), ID 12; all surviving item IDs retain
+    # their existing assignments. The location snapshot is the
     # deliberately cleaned pre-release v8 contract, without 65 unused addresses.
     mappings = (
         ({item.label: ITEM_NAME_TO_ID[item.label] for item in data.items.values() if item.classification != ItemClassification.trap},
-         "f41fbc1e0adefad186fba4fd21fc1f8769156935b6ba19f236573d2c43dca160"),
+         "e15d33dbfb7c799f263f01a270d4ee512b77427d208e2cbb5395e320fb18ee55"),
         (GraveyardKeeperWorld.location_name_to_id,
          "999a039e2cfaf4b229cb270a12a936b253dcfb6c6ede7fada2d2f68672acc72b"),
     )
