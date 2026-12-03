@@ -1,11 +1,13 @@
 # Stable network item IDs
 
 `item_ids.json` is the APWorld-owned mapping from canonical shared item keys to
-network IDs. Its 488 definitions have deterministic IDs independently of file
+network IDs. Its 487 definitions have deterministic IDs independently of file
 ordering. The 486 original assignments were checked against the existing local
 `trap-contract-before.json` snapshot, with no differences. The two specific trap
 IDs are 488 (Bats Trap) and 489 (Green Slime Trap). The general random trap was
-removed before the first release, leaving 487 available. Internal events use
+removed before the first release, leaving 487 available. Data version 11 also
+removes the standalone Berserk (Poison) item and its ID 12 without renumbering
+any surviving item. Internal events use
 `code=None` and `address=None`.
 
 Shared JSON definitions still own names, classifications and grants. Their file
