@@ -1,4 +1,5 @@
 import unittest
+import unicodedata
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -7,6 +8,12 @@ from ...world import GraveyardKeeperWorld, WORLD_VERSION
 
 
 class TestSharedData(unittest.TestCase):
+    def test_public_network_names_use_latin_letters(self):
+        for name in (*GraveyardKeeperWorld.item_name_to_id, *GraveyardKeeperWorld.location_name_to_id):
+            with self.subTest(name=name):
+                self.assertTrue(all("CYRILLIC" not in unicodedata.name(c, "") and
+                                    (not c.isalpha() or "LATIN" in unicodedata.name(c, "")) for c in name))
+
     def test_manifest_has_positive_data_version(self):
         version = load_json_data("manifest.json")["data_version"]
         self.assertIs(type(version), int)

@@ -23,3 +23,10 @@ Version 11 removes the standalone Berserk (Poison) item and its APWorld ID 12.
 Only the positive Berserk (Damage) buff remains; surviving IDs are unchanged.
 Use matching version-11 consumers and regenerate development seeds. The client
 restores native periodic buff updates so permanent Restoring heals normally.
+
+Version 12 fixes Cheese Patty's native recipe ID to `сheese_patty` (U+0441).
+Public AP item/location names remain Latin, with existing Latin accents allowed.
+Native technology IDs such as `Сomfort of faith` (U+0421) are preserved exactly.
+The shared validator and public-name regression tests enforce this boundary.
+No AP names, network IDs, classifications or pool counts change. Use matching
+version-12 consumers and regenerate development seeds. The login gate stays closed.

@@ -37,7 +37,7 @@ rating of zero requires improving the initially negative graveyard to at least z
 is checked again after loading a save or reconnecting.
 
 Keep the client data version compatible with your seed and save. The current
-APWorld generates data version 11 seeds. Use a matching client for existing
+APWorld generates data version 12 seeds. Use a matching client for existing
 seeds, or generate a new seed and start a new save.
 
 For further installation and troubleshooting details, see the
