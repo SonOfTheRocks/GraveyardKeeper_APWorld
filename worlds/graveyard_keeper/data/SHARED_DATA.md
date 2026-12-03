@@ -30,3 +30,11 @@ Native technology IDs such as `Сomfort of faith` (U+0421) are preserved exactly
 The shared validator and public-name regression tests enforce this boundary.
 No AP names, network IDs, classifications or pool counts change. Use matching
 version-12 consumers and regenerate development seeds. The login gate stays closed.
+
+Version 13 corrects material recovery for the wooden fence and two stone statues
+and removes five nonexistent secondary recipe tokens. Counts, stage positions,
+AP names and numeric IDs are unchanged. The shared audit_native_targets.py tool
+checks typed references against native catalogs and FlowGraph node/answer IDs.
+Use matching version-13 consumers and new development seeds. The client's audit
+and controlled game-test checklist live in docs/runtime-contract-audit.md; its
+versioned-login gate stays closed until deliberate test access is implemented.
