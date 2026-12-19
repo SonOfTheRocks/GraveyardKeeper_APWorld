@@ -265,13 +265,17 @@ class TestResearchSources(GraveyardKeeperTestBase):
         self.assertFalse(state.has(data.events['EVENT_CHURCH_OPEN'].item_label, world.player))
         self.assertTrue(jelly.can_reach(state))
 
-    def test_house_cellar_hatch_requires_gerrys_key(self):
+    def test_cellar_trunk_checks_are_available_before_gerrys_introduction(self):
+        # TutorialAccessPolicy bypasses the client's key_to_cellar door check.
         state = CollectionState(self.multiworld)
-        hatch = self.world.get_entrance('Sweet Home -> Cellar')
-        self.assertFalse(hatch.access_rule(state))
-        gerry = data.events['EVENT_GERRY_RETURN_FROM_VILLAGE'].location_label
-        state.collect(self.world.get_location(gerry).item, prevent_sweep=True)
-        self.assertTrue(hatch.access_rule(state))
+        state.sweep_for_advancements()
+        gerry = data.events['EVENT_GERRY_RETURN_FROM_VILLAGE']
+        self.assertFalse(state.has(gerry.item_label, self.player))
+        self.assertTrue(self.world.get_region('Cellar').can_reach(state))
+        scroll = data.locations['LOCATION_USE_SCROLL_FROM_CELLAR_TRUNK'].label
+        self.assertTrue(self.world.get_location(scroll).can_reach(state))
+        self.assertTrue(self.world.get_location('Simple and Tasty - Unlock 1').can_reach(state))
+        self.assertFalse(self.world.get_location('Bread - Unlock 1').can_reach(state))
 
     def test_nectar_requires_horadric_happiness_and_can_precede_the_beer_quest(self):
         state = CollectionState(self.multiworld)
