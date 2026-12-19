@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 from BaseClasses import CollectionState
-from rule_builder.rules import Has, Rule, And, CanReachRegion, CanReachLocation
+from rule_builder.rules import Has, Rule, And, Or, CanReachRegion, CanReachLocation
 from . import logic
 from .locations import *
 from .logic.custom_rules import (
-    build_collection_rule, build_crafting_event_rule, CanGet, HasHappiness, HasPerk, CanComplete, CanCraft,
+    build_collection_rule, build_crafting_event_rule, CanBuy, CanGet, HasHappiness, HasPerk, CanComplete, CanCraft,
 )
 from .models import HappinessData, QuestEventData
 from .logic.graveyard_calculator import GraveyardPointCalculator
@@ -79,6 +79,28 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
     # Research follows native parent technologies, rather than obsolete AP group items.
     # Forced quest technologies use their existing quest check as their source.
     technologies = load_json_data("technologies.json")
+    research_costs = load_json_data("logic/technology_research_resources.json")
+    tool_repairs = CanGet("ITEM_WHETSTONE")
+    quarry_stone = And(CanReachRegion(data.regions["REGION_QUARRY"].label), tool_repairs)
+    stone_cutting = And(quarry_stone, CanCraft("ITEM_A_PIECE_OF_STONE"))
+    resource_rules = {
+        # These crafts need a repeatable supply of materials and usable tools.
+        "RED": Or(And(tool_repairs, CanCraft("ITEM_FLITCH")), stone_cutting),
+        "GREEN": Or(
+            # Bread unlocks the cooking-table flour recipe that awards points.
+            And(CanReachRegion(data.regions["REGION_TECH_TREE_COOKERY/BREAD"].label),
+                CanGet("CRAFTING_STATION_COOKING_TABLE", "ITEM_WHEAT")),
+            CanCraft("ITEM_BERRY_JUICE"),
+            stone_cutting,
+        ),
+        "BLUE": Or(
+            And(Or(quarry_stone, CanBuy("ITEM_A_PIECE_OF_STONE")), CanCraft("ITEM_STONE_GRAVE_FENCE")),
+            And(tool_repairs, Or(CanGet("ITEM_COAL"), CanCraft("ITEM_FIREWOOD")),
+                CanCraft("ITEM_CONICAL_FLASKS")),
+            CanCraft("ITEM_HEMP_ROPE"),
+        ),
+        "SOUL_GRATITUDE": CanGet("ITEM_SOUL_GRATITUDE"),
+    }
     unlock_sources = load_json_data("logic/technology_unlock_sources.json")
     quest_unlocks = {
         technology_id: data.events[event_key].location_label
@@ -102,6 +124,7 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
         tree_region = data.regions[tech_region.connections[0]]
         requirements = [CanReachRegion(data.regions[technologies[parent]["region"]].label)
                         for parent in technology["parents"]]
+        requirements.extend(resource_rules[resource] for resource in research_costs[technology_id])
         if "quest_reward" in technology:
             requirements.append(CanReachLocation(technology["quest_reward"]))
         if technology_id in reveal_locations:

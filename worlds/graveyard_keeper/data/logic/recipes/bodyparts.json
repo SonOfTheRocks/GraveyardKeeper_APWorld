@@ -174,7 +174,8 @@
       ],
       "recipe_required": "",
       "materials_required": [
-        "ITEM_HARMED_SOUL"
+        "ITEM_HARMED_SOUL",
+        "ITEM_FLESH"
       ]
     }
   ],
@@ -185,7 +186,7 @@
       ],
       "recipe_required": "",
       "materials_required": [
-        "ITEM_HARMED_SOUL"
+        "ITEM_HEALED_SOUL"
       ]
     }
   ],
