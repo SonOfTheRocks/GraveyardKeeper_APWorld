@@ -58,16 +58,19 @@ class TestResearchSources(GraveyardKeeperTestBase):
 
     def test_quest_roots_and_descendants_require_the_native_quest_source(self):
         technologies = load_json_data('technologies.json')
-        for root, descendant in [('First slice', 'Hardspares'), ('Iron', 'Steel')]:
+        # Steel also requires blue points, so use a red-only child to isolate Iron.
+        for root, descendant in [('First slice', 'Hardspares'), ('Iron', 'Primitive forging')]:
             with self.subTest(root=root):
-                state = CollectionState(self.multiworld)
+                state = self.multiworld.get_all_state().copy()
                 region = data.regions[technologies[descendant]['region']].label
-                self.assertFalse(state.can_reach(region, 'Region', self.player))
                 source = technologies[root]['quest_reward']
                 reward_key = next(key for key, value in data.locations.items() if value.label == source)
                 event = next(value for value in data.events.values()
                              if reward_key in getattr(value, 'rewards', ()))
-                state.collect(self.world.get_location(event.location_label).item)
+                event_item = self.world.get_location(event.location_label).item
+                state.remove(event_item)
+                self.assertFalse(state.can_reach(region, 'Region', self.player))
+                state.collect(event_item, prevent_sweep=True)
                 self.assertTrue(state.can_reach(region, 'Region', self.player))
 
     def test_recipe_books_are_not_gated_by_obsolete_group_items(self):
@@ -103,6 +106,93 @@ class TestResearchSources(GraveyardKeeperTestBase):
                 location = self.world.get_location(name)
                 self.assertFalse(location.can_reach(missing_prayer))
                 self.assertTrue(location.can_reach(all_items))
+
+    def test_starting_tools_do_not_supply_repeatable_research_points(self):
+        state = CollectionState(self.multiworld)
+        state.collect(self.world.create_item('Extract: Flesh'), prevent_sweep=True)
+        state.sweep_for_advancements()
+        self.assertTrue(self.world.get_location('Tutorial - Enter Morgue with Corpse').can_reach(state))
+        self.assertFalse(self.world.get_location('Softspares - Unlock 1').can_reach(state))
+        self.assertFalse(self.world.get_location('Anatomy 2 - Unlock 1').can_reach(state))
+
+    def test_red_and_green_research_each_require_their_own_repeatable_source(self):
+        state = self.multiworld.get_all_state().copy()
+        stone_cutting = data.items['ITEM_LEARN_CREATE_A_PIECE_OF_STONE'].label
+        state.remove(self.world.create_item(stone_cutting))
+        wheat = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_WHEAT'].location_label).item
+        repairs = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_WHETSTONE'].location_label).item
+        red_check = self.world.get_location('Primitive Forging - Unlock 1')
+        green_check = self.world.get_location('The Concept of Wood - Unlock 1')
+
+        self.assertTrue(red_check.can_reach(state))
+        self.assertTrue(green_check.can_reach(state))
+        without_repairs = state.copy()
+        without_repairs.remove(repairs)
+        self.assertFalse(red_check.can_reach(without_repairs))
+        self.assertTrue(green_check.can_reach(without_repairs))
+        state.remove(wheat)
+        self.assertTrue(red_check.can_reach(state))
+        self.assertTrue(green_check.can_reach(state))
+        berries = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_BERRY'].location_label).item
+        state.remove(berries)
+        self.assertFalse(green_check.can_reach(state))
+
+    def test_blue_research_requires_repeatable_production_after_its_quest(self):
+        state = self.multiworld.get_all_state().copy()
+        workbench_event = data.events[CRAFTING_EVENT_PREFIX + 'CRAFTING_STATION_CHURCH_WORKBENCH']
+        workbench = self.world.get_location(workbench_event.location_label).item
+        state.remove(workbench)
+        glass = self.world.create_item(data.items['ITEM_LEARN_CREATE_PROGRESSIVE_GLASS'].label)
+        fence = self.world.create_item(data.items['ITEM_LEARN_CREATE_PROGRESSIVE_STONE_GRAVE_FENCE'].label)
+        for item in (glass, fence):
+            while state.has(item.name, self.player):
+                state.remove(item)
+
+        research = self.world.get_location('Research - Unlock 1')
+        sermon = self.world.get_location(data.events['EVENT_BISHOP_HOLD_FIRST_SERMON'].location_label)
+        # Supply study materials and finished rope even if their acquisition events are pruned.
+        for key in ('ITEM_FAITH', 'ITEM_SCIENCE', 'ITEM_HEMP_ROPE'):
+            event = data.events[CRAFTING_EVENT_PREFIX + key]
+            state.add_item(event.item_label, self.player)
+        self.assertTrue(sermon.can_reach(state))
+        self.assertFalse(research.can_reach(state))
+        for source in (workbench, fence):
+            with self.subTest(source=source.name):
+                with_source = state.copy()
+                with_source.collect(source, prevent_sweep=True)
+                self.assertTrue(research.can_reach(with_source))
+        state.collect(glass, prevent_sweep=True)
+        self.assertFalse(research.can_reach(state))
+        state.collect(glass, prevent_sweep=True)
+        self.assertTrue(research.can_reach(state))
+
+    def test_paid_healer_technologies_require_healing_before_releasing_a_soul(self):
+        state = CollectionState(self.multiworld)
+        skin = self.world.create_item(data.items['ITEM_LEARN_EXTRACT_SKIN'].label)
+        for item in self.multiworld.itempool:
+            if item.name != skin.name:
+                state.collect(item, prevent_sweep=True)
+        state.sweep_for_advancements()
+
+        for key in ('ITEM_HARMED_SOUL', 'CRAFTING_STATION_SOUL_PORTAL'):
+            event = data.events[CRAFTING_EVENT_PREFIX + key]
+            self.assertTrue(state.has(event.item_label, self.player), key)
+        self.assertTrue(self.world.get_location('Beginner Healer - Unlock 1').can_reach(state))
+        locations = [self.world.get_location(f'{name} - Unlock 1')
+                     for name in ('Healer Enthusiast', 'Experienced Healer', 'Professional Healer')]
+        for location in locations:
+            self.assertFalse(location.can_reach(state), location.name)
+
+        state.collect(skin, prevent_sweep=True)
+        state.sweep_for_advancements()
+        for location in locations:
+            self.assertTrue(location.can_reach(state), location.name)
+
+        flesh = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_FLESH'].location_label)
+        healing = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_HEALED_SOUL'].location_label)
+        self.assertTrue(healing.can_reach(state))
+        state.remove(flesh.item)
+        self.assertFalse(healing.can_reach(state))
 
     def test_spiritualism_requires_eurics_souls_room_conversation(self):
         all_items = self.multiworld.get_all_state()

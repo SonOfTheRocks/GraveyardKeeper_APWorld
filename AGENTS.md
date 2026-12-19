@@ -68,6 +68,8 @@ For every relevant change, preserve or test that:
 - no rule depends on option-excluded content;
 - generation is deterministic for the same seed and options.
 
+Resource access rules require repeatable supply, including renewable ingredients and repair or replacement of tools that wear out. Treat finite drops and one-time rewards as out of logic unless their verified supply comfortably exceeds total game demand.
+
 Do not weaken logic merely to make generation pass. If accurate behavior cannot be established from evidence, ask the user and record the gap in a test or TODO.
 
 ## Testing is mandatory
