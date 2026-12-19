@@ -13,6 +13,10 @@ Ordinary self-researched technologies deliberately award three checks together.
 Recipe-book technologies have one check each. The three quest technologies use their
 existing quest rewards instead of separate research checks.
 
+After the First Slice check, wait until you receive **Extract: Flesh** from the
+multiworld. Extract flesh from the tutorial corpse on the preparation table to
+continue Gerry's burial tutorial and meet the Bishop.
+
 The goal is either restoring the portal on Witch Hill or reaching the graveyard rating
 chosen in the seed. Optional traps spawn bats or green slimes near the player.
 

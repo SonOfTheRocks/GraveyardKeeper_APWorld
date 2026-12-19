@@ -289,6 +289,31 @@ def test_all_progressive_pool_counts_match_client_stage_definitions():
         assert sum(item.name == data.items[key].label for item in multiworld.itempool) == len(stages)
 
 
+@pytest.mark.parametrize("enable_dlcs", (False, True))
+def test_first_flesh_and_bishop_require_the_extraction_recipe(enable_dlcs):
+    multiworld = generate_worlds(dict.fromkeys(ALL_DLCS, enable_dlcs))
+    world = multiworld.worlds[1]
+    recipe = world.create_item(data.items["ITEM_LEARN_EXTRACT_FLESH"].label)
+    enter_morgue = world.get_location(data.locations["LOCATION_TUTORIAL_REWARD_ENTER_MORGUE_WITH_CORPSE"].label)
+    first_flesh = world.get_location(data.locations["LOCATION_TUTORIAL_REWARD_GET_FIRST_FLESH"].label)
+    bishop_checks = [world.get_location(data.locations[key].label)
+                     for key in data.events["EVENT_BISHOP_MEET"].rewards]
+
+    state = CollectionState(multiworld)
+    state.sweep_for_advancements()
+    assert enter_morgue.can_reach(state)
+    assert not first_flesh.can_reach(state)
+    assert all(not location.can_reach(state) for location in bishop_checks)
+    assert recipe.advancement
+    assert sum(item.name == recipe.name for item in multiworld.itempool) == 1
+
+    # The tutorial supplies its own corpse. No carrot delivery is needed.
+    state.collect(recipe, prevent_sweep=True)
+    state.sweep_for_advancements()
+    assert first_flesh.can_reach(state)
+    assert all(location.can_reach(state) for location in bishop_checks)
+
+
 def test_graveyard_completion_updates_after_collecting_and_removing_recipes():
     multiworld = generate_worlds(ALL_DLCS | {"goal": 1})
     state = CollectionState(multiworld)
