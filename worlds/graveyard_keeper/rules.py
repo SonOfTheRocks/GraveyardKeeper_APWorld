@@ -56,10 +56,6 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
     _set_entrance_rule("REGION_PLAINS", "REGION_VINEYARD", blockage_rule_3)
     _set_entrance_rule("REGION_PLAINS", "REGION_SWAMP", blockage_rule_4)
 
-    # Teleport:84 checks key_to_cellar, which Gerry sets after the first visit to the tavern.
-    # The destination's chest already contains recipe_2min in level3 (253062).
-    world.set_rule(world.get_entrance("Sweet Home -> Cellar"),
-                   Has(data.events["EVENT_GERRY_RETURN_FROM_VILLAGE"].item_label))
     # Teleport:142 gates the stairs. The upstairs desk already contains recipe_honey in level3 (253342).
     world.set_rule(world.get_entrance("The Dead Horse -> The Dead Horse Upstairs"),
                    HasHappiness(HappinessData("HORADRIC", 30)))
