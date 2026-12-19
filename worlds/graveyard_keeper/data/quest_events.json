@@ -1,4 +1,88 @@
 {
+  "EVENT_CLOTHO_MEET": {
+    "comment": "npc_witch:213:option:0 and option:1 reconverge before node 120 (The Beginning Of Alchemy). The conversation opens her quest before the cauldron or potion hand-in.",
+    "location_label": "Meet Clotho",
+    "item_label": "Met Clotho",
+    "dlc": "BASE_GAME",
+    "required_quests": [],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": [],
+    "rewards": []
+  },
+
+  "EVENT_CLOTHO_GIVE_SILVER_PUMPKIN": {
+    "comment": "garden_builddesk_broken:10 adds clotho_recipe after restoring the garden. npc_witch:9:option:4 takes pumpkin_crop:2 and node 187 unlocks Vegetable soups.",
+    "location_label": "Give Clotho a silver-quality pumpkin for her recipe",
+    "item_label": "Gave Clotho a silver-quality pumpkin for her recipe",
+    "dlc": "BASE_GAME",
+    "required_quests": ["EVENT_CLOTHO_MEET", "EVENT_HORADRIC_ASK_ABOUT_KITCHEN_GARDEN"],
+    "required_happiness": [],
+    "required_quest_items": ["ITEM_GARDEN_CERTIFICATE"],
+    "required_craft_items": ["ITEM_PUMPKIN_SILVER"],
+    "rewards": []
+  },
+
+  "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE": {
+    "comment": "npc_bishop:75:option:9 (bishop_2_1d) leads to nodes 124 and 125 in the crafting tutorial. The craft_tut flag prevents replay.",
+    "location_label": "Ask the Bishop about wood and stone",
+    "item_label": "Asked the Bishop about wood and stone",
+    "dlc": "BASE_GAME",
+    "required_quests": ["EVENT_BISHOP_MEET"],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": [],
+    "rewards": []
+  },
+
+  "EVENT_GERRY_RETURN_FROM_VILLAGE": {
+    "comment": "on_enter_tavern_zone sets test_tavern on the first visit. on_enter_skull_back_zone then checks that flag and opens Gathering and Bread before setting key_to_cellar.",
+    "location_label": "Talk to Gerry after returning from the village",
+    "item_label": "Talked to Gerry after returning from the village",
+    "dlc": "BASE_GAME",
+    "required_quests": ["EVENT_TUTORIAL_FINISH"],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": [],
+    "rewards": []
+  },
+
+  "EVENT_HORADRIC_NOTICE_FIRST_ONION": {
+    "comment": "The horadric_recipe_after_1st_onion quest starts on item_onion_crop:1. Its flow adds Horadric's horadric_recipe interaction, which unlocks For beer at npc_tavern owner:171.",
+    "location_label": "Talk to Horadric after obtaining an onion",
+    "item_label": "Talked to Horadric after obtaining an onion",
+    "dlc": "BASE_GAME",
+    "required_quests": [],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": ["ITEM_ONION_COPPER"],
+    "rewards": []
+  },
+
+  "EVENT_WOODCUTTER_GIVE_AXE_FOR_RECIPE": {
+    "comment": "The Woodcutter's intro unlocks npc_wood_cutter:11:option:0 (@logger_recipe_1). It takes axe_1 and node 57 unlocks Italian kitchen.",
+    "location_label": "Give the Woodcutter an axe for his recipe",
+    "item_label": "Gave the Woodcutter an axe for his recipe",
+    "dlc": "BASE_GAME",
+    "required_quests": [],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": ["ITEM_AXE_1"],
+    "rewards": []
+  },
+
+  "EVENT_DIG_GIVE_HONEY_FOR_RECIPE": {
+    "comment": "Dig's intro unlocks npc_dig:15:option:0 (@dig_recipe_done_1). It takes honey and node 66 unlocks Desert. Renewable quantities are intentionally not modeled.",
+    "location_label": "Give Dig honey for his recipe",
+    "item_label": "Gave Dig honey for his recipe",
+    "dlc": "BASE_GAME",
+    "required_quests": [],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": ["ITEM_HONEY"],
+    "rewards": []
+  },
+
   "EVENT_TUTORIAL_ENTER_MORGUE_WITH_CORPSE": {
     "comment": "Runtime evidence: entering the morgue with the first corpse opens the forced 'First slice' technology unlock; accepting it normally teaches the meat-extraction recipes",
     "location_label": "Enter the morgue with the first corpse",
@@ -2082,7 +2166,7 @@
     "rewards": ["LOCATION_KREZVOLD_REWARD_ASK_ABOUT_METAL_ORE"]
   },
   "EVENT_KREZVOLD_COMPLETE_SLIME_QUEST": {
-    "comment": "Flow: npc_blacksmith:11:option:12 (@blacksmith_2_1e); Answer.price is green jelly and Answer.reward is five simple iron parts; the path unlocks the hidden Jelly technology",
+    "comment": "Flow: npc_blacksmith:11:option:12 (@blacksmith_2_1e) takes two jelly_slug, awards five simple iron parts, and executes Flow_UnlockTech for Jelly at node 120 (runtime 46). The letter reward's broken sword and whetstone are randomized. Green jelly comes from a slime kill, so its acquisition requires a usable sword. Renewable quantities are intentionally not modeled.",
     "location_label": "Give Krezvold green jelly after killing the slimes",
     "item_label": "Gave Krezvold green jelly after killing the slimes",
     "dlc": "BASE_GAME",
@@ -2118,7 +2202,7 @@
     "rewards": ["LOCATION_HORADRIC_REWARD_TALK_AFTER_CHURCH_UPGRADE"]
   },
   "EVENT_HORADRIC_GIVE_GOLD_BEER": {
-    "comment": "Flow: the first buffet witch burning adds Horadric's rewardless horadric_after_burger_witch interaction, which unlocks @horadric_beer_1; that setup is folded into option 7, whose Answer.price is one gold-quality beer and whose reward is 10 Horadric happiness",
+    "comment": "Flow: the first buffet witch burning adds Horadric's horadric_after_burger_witch interaction, which unlocks @horadric_beer_1. Option 7 takes gold-quality beer, completes horadric_gold_beer, and grants 10 Horadric happiness. Teleport:142 checks 30 Horadric happiness for upstairs access. The gold beer rewards contribute to that threshold in vanilla.",
     "location_label": "Give Horadric gold-quality beer",
     "item_label": "Gave Horadric gold-quality beer",
     "dlc": "BASE_GAME",
@@ -3297,7 +3381,7 @@
     "rewards": ["LOCATION_EURIC_REWARD_REPAIR_FURNITURE"]
   },
   "EVENT_SMILER_APPEARS": {
-    "comment": "Flow: the souls_s_s4 conversation in npc_euric, unlocked by ev_s_s3 after opening the Souls Room, unlocks @souls_s_s4_4_ask for Smiler and Euric's Seed Oil request",
+    "comment": "Flow: opening the Souls Room unlocks Euric's s4 conversation. npc_euric:190:option:0 unlocks branch 8 (node 183), grants Beginner Healer (node 173), and opens the Smiler and Seed Oil dialogues.",
     "location_label": "Smiler appears",
     "item_label": "Smiler appeared",
     "dlc": "BETTER_SAVE_SOUL",
@@ -4063,6 +4147,20 @@
     "required_craft_items": ["ITEM_WOODEN_STICK", "ITEM_SILK", "ITEM_WOOD_WEDGE"],
     "required_area_points": ["REFUGEE_CAMP_8"],
     "rewards": ["LOCATION_REFUGEE_COFFIN_MAKER_REWARD_GIVE_WOOD_WEDGES"]
+  },
+  "EVENT_REFUGEE_COFFIN_MAKER_OPEN_SHOP": {
+    "comment": "Flow: npc_refugee_coffin_maker spawns vendor_refugee_undertaker_1 at node 128 after both supply requests increment undertaker_event_1_count. The first shop inventory carries the Advanced Gravestones recipe.",
+    "location_label": "Finish supplying the Refugee Coffin Maker",
+    "item_label": "Finished supplying the Refugee Coffin Maker",
+    "dlc": "GAME_OF_CRONE",
+    "required_quests": [
+      "EVENT_REFUGEE_COFFIN_MAKER_GIVE_IRON_CHISELS",
+      "EVENT_REFUGEE_COFFIN_MAKER_GIVE_WOOD_WEDGES"
+    ],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": [],
+    "rewards": []
   },
   "EVENT_REFUGEE_COFFIN_MAKER_BUILD_WORKPLACE": {
     "comment": "Flow: completing both supply requests raises undertaker_event_1_count to 2 and unlocks refugee_builddesk:p:refugee_coffin_workplace_place; place_coffin_workplace unlocks npc_refugee_coffin_maker:15:option:2 (@refugee_undertaker_3), which grants +40 relation. GameData requires wooden planks, nails, and 10 current Refugee Camp happiness.",

@@ -4,8 +4,10 @@ from BaseClasses import CollectionState
 from rule_builder.rules import Has, Rule, And, CanReachRegion, CanReachLocation
 from . import logic
 from .locations import *
-from .logic.custom_rules import build_collection_rule, build_crafting_event_rule, CanGet, HasPerk, CanComplete, CanCraft
-from .models import QuestEventData
+from .logic.custom_rules import (
+    build_collection_rule, build_crafting_event_rule, CanGet, HasHappiness, HasPerk, CanComplete, CanCraft,
+)
+from .models import HappinessData, QuestEventData
 from .logic.graveyard_calculator import GraveyardPointCalculator
 from .logic.goal_rules import HasGraveyardRating
 
@@ -54,10 +56,13 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
     _set_entrance_rule("REGION_PLAINS", "REGION_VINEYARD", blockage_rule_3)
     _set_entrance_rule("REGION_PLAINS", "REGION_SWAMP", blockage_rule_4)
 
-    _set_entrance_rule(
-        "REGION_SWEET_HOME", "REGION_CELLAR",
-        CanComplete("EVENT_TUTORIAL_FINISH")
-    )
+    # Teleport:84 checks key_to_cellar, which Gerry sets after the first visit to the tavern.
+    # The destination's chest already contains recipe_2min in level3 (253062).
+    world.set_rule(world.get_entrance("Sweet Home -> Cellar"),
+                   Has(data.events["EVENT_GERRY_RETURN_FROM_VILLAGE"].item_label))
+    # Teleport:142 gates the stairs. The upstairs desk already contains recipe_honey in level3 (253342).
+    world.set_rule(world.get_entrance("The Dead Horse -> The Dead Horse Upstairs"),
+                   HasHappiness(HappinessData("HORADRIC", 30)))
     _set_entrance_rule(
         "REGION_OLD_GRAVEYARD", "REGION_CHURCH",
         HasPerk("PREACHER")
@@ -74,7 +79,23 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
     # Research follows native parent technologies, rather than obsolete AP group items.
     # Forced quest technologies use their existing quest check as their source.
     technologies = load_json_data("technologies.json")
-    for technology in technologies.values():
+    unlock_sources = load_json_data("logic/technology_unlock_sources.json")
+    quest_unlocks = {
+        technology_id: data.events[event_key].location_label
+        for event_key, technology_ids in unlock_sources["quests"].items()
+        for technology_id in technology_ids
+    }
+    book_regions = {
+        technology_id: data.regions[region_key].label
+        for region_key, technology_ids in unlock_sources["book_regions"].items()
+        for technology_id in technology_ids
+    }
+    reveal_locations = {
+        technology_id: data.locations[location_key].label
+        for location_key, technology_ids in load_json_data("logic/technology_reveals.json").items()
+        for technology_id in technology_ids
+    }
+    for technology_id, technology in technologies.items():
         tech_region = data.regions[technology["region"]]
         if tech_region.label not in active_regions:
             continue
@@ -83,8 +104,21 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
                         for parent in technology["parents"]]
         if "quest_reward" in technology:
             requirements.append(CanReachLocation(technology["quest_reward"]))
+        if technology_id in reveal_locations:
+            requirements.append(CanReachLocation(reveal_locations[technology_id]))
+        if technology_id in quest_unlocks:
+            requirements.append(CanReachLocation(quest_unlocks[technology_id]))
+        if technology_id in book_regions:
+            requirements.append(CanReachRegion(book_regions[technology_id]))
         world.set_rule(world.get_entrance(f"{tree_region.label} -> {tech_region.label}"),
                        And(*requirements))
+
+    for branch_key, event_key in unlock_sources["branches"].items():
+        branch = data.regions[branch_key].label
+        if branch in active_regions:
+            menu = data.regions["REGION_TECH_TREE_MENU"].label
+            world.set_rule(world.get_entrance(f"{menu} -> {branch}"),
+                           CanReachLocation(data.events[event_key].location_label))
 
 def set_all_location_rules(world: GraveyardKeeperWorld) -> None:
     active_locations = {location.name for location in world.get_locations()}
@@ -104,6 +138,16 @@ def set_all_location_rules(world: GraveyardKeeperWorld) -> None:
             loc = world.get_location(data.locations[location_key].label)
             world.set_rule(loc, Has(quest_data.item_label))
 
+    # Gunter's conversation enables the cabinet and the buried zombie interactions.
+    # His introduction has multiple routes, but reaching Gunter requires Snake to open the gate.
+    access_gunter = CanComplete("EVENT_SNAKE_GIVE_ACTIVE_KEY")
+    world.set_rule(world.get_location(data.locations["LOCATION_SACRIFICE_ZONE_EXAMINE_BROKEN_CABINET"].label),
+                   access_gunter)
+    world.set_rule(world.get_location(data.locations["LOCATION_APIARY_DIG_UP_ZOMBIE"].label),
+                   And(access_gunter, CanGet("ITEM_NAILS", "ITEM_WOODEN_PLANK", "ITEM_SIMPLE_IRON_PARTS")))
+    gerry_return = "EVENT_GERRY_RETURN_FROM_VILLAGE"
+    world.set_rule(world.get_location(data.events[gerry_return].location_label),
+                   And(CanComplete(gerry_return), CanReachRegion(data.regions["REGION_THE_DEAD_HORSE"].label)))
 
     # rules for misc stuff
     world.set_rule(

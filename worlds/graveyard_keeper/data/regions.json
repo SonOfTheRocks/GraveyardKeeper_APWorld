@@ -88,6 +88,7 @@
       "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_2"
     ],
     "events": [
+      "EVENT_GERRY_RETURN_FROM_VILLAGE",
       "EVENT_TUTORIAL_FINISH",
       "EVENT_INQUISITOR_MEET",
       "EVENT_DONKEY_SEND_COOKBOOK",
@@ -171,6 +172,7 @@
       "LOCATION_BISHOP_REWARD_RECITE_ODE"
     ],
     "events": [
+      "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE",
       "EVENT_ROYAL_SERVICES_BUY_CITIZENSHIP",
       "EVENT_ROYAL_SERVICES_BUY_ROYAL_STAMP",
       "EVENT_ROYAL_SERVICES_BUY_BUILDING_PERMISSION",
@@ -482,6 +484,8 @@
       "LOCATION_TRESS_REWARD_FOR_FIXING_THE_VILLAGE"
     ],
     "events": [
+      "EVENT_WOODCUTTER_GIVE_AXE_FOR_RECIPE",
+      "EVENT_DIG_GIVE_HONEY_FOR_RECIPE",
       "EVENT_MERCHANT_ACCEPT_VEGETABLE_DEAL",
       "EVENT_TRESS_COLLECT_VILLAGE_REPAIR_GIFT",
       "EVENT_MERCHANT_GIVE_CARROTS",
@@ -586,6 +590,7 @@
       "LOCATION_MS_CHARM_REWARD_PERSUADE_TO_DANCE"
     ],
     "events": [
+      "EVENT_HORADRIC_NOTICE_FIRST_ONION",
       "EVENT_HORADRIC_ASK_ABOUT_SELLING_FLESH",
       "EVENT_HORADRIC_ASK_ABOUT_KITCHEN_GARDEN",
       "EVENT_HORADRIC_GET_BLACKSMITH_LETTER",
@@ -621,7 +626,17 @@
       "EVENT_MISS_CHAIN_REVEAL_HORADRICS_BIRTHDAY_SURPRISE"
     ],
     "exits": [
-      "REGION_THE_VILLAGE"
+      "REGION_THE_VILLAGE",
+      "REGION_THE_DEAD_HORSE_UPSTAIRS"
+    ]
+  },
+  "REGION_THE_DEAD_HORSE_UPSTAIRS": {
+    "label": "The Dead Horse Upstairs",
+    "dlc": "BASE_GAME",
+    "locations": [],
+    "events": [],
+    "exits": [
+      "REGION_THE_DEAD_HORSE"
     ]
   },
   "REGION_LIGHTHOUSE": {
@@ -766,6 +781,8 @@
       "LOCATION_CLOTHO_REWARD_ENCHANT_DONKEYS_PUMPKIN"
     ],
     "events": [
+      "EVENT_CLOTHO_MEET",
+      "EVENT_CLOTHO_GIVE_SILVER_PUMPKIN",
       "EVENT_CLOTHO_GIVE_CAULDRON",
       "EVENT_CLOTHO_GIVE_HEALTH_POWDER",
       "EVENT_CLOTHO_GIVE_BEE",
@@ -1006,6 +1023,7 @@
       "EVENT_REFUGEE_TANNER_ARRANGE_LIVESTOCK",
       "EVENT_REFUGEE_COFFIN_MAKER_GIVE_IRON_CHISELS",
       "EVENT_REFUGEE_COFFIN_MAKER_GIVE_WOOD_WEDGES",
+      "EVENT_REFUGEE_COFFIN_MAKER_OPEN_SHOP",
       "EVENT_REFUGEE_COFFIN_MAKER_BUILD_WORKPLACE",
       "EVENT_REFUGEE_COFFIN_MAKER_GIVE_GOLD_STEEL_CHISELS"
     ],
@@ -1484,7 +1502,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/ALCHEMISTS_BAG": {
     "label": "Alchemists Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_ALCHEMISTS_BAG_UNLOCK_1"
     ],
@@ -1612,7 +1630,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FARMERS_BAG": {
     "label": "Farmers Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_FARMERS_BAG_UNLOCK_1"
     ],
@@ -1636,7 +1654,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FISHERMANS_BAG": {
     "label": "Fishermans Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_FISHERMANS_BAG_UNLOCK_1"
     ],
@@ -1647,7 +1665,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/TOOL_BAG": {
     "label": "Tool Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_TOOL_BAG_UNLOCK_1"
     ],
@@ -1658,7 +1676,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/UNIVERSAL_BAG": {
     "label": "Universal Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_UNIVERSAL_BAG_UNLOCK_1"
     ],
@@ -1669,7 +1687,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/POTION_BAG": {
     "label": "Potion Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_POTION_BAG_UNLOCK_1"
     ],
@@ -1680,7 +1698,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/BUILDERS_BAG": {
     "label": "Builders Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_BUILDERS_BAG_UNLOCK_1"
     ],
@@ -1691,7 +1709,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FOOD_BAG": {
     "label": "Food Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_FOOD_BAG_UNLOCK_1"
     ],
@@ -1702,7 +1720,7 @@
   },
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/BIG_UNIVERSAL_BAG": {
     "label": "Big Universal Bag",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_BIG_UNIVERSAL_BAG_UNLOCK_1"
     ],
@@ -1995,7 +2013,7 @@
   },
   "REGION_TECH_TREE_THEOLOGY/ADVANCED_GRAVESTONES": {
     "label": "Advanced Gravestones",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_ADVANCED_GRAVESTONES_UNLOCK_1"
     ],
@@ -2032,7 +2050,7 @@
   },
   "REGION_TECH_TREE_THEOLOGY/ADVANCED_GRAVESTONES_2": {
     "label": "Advanced Gravestones 2",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_ADVANCED_GRAVESTONES_2_UNLOCK_1"
     ],
@@ -2043,7 +2061,7 @@
   },
   "REGION_TECH_TREE_THEOLOGY/STONE_STATUES": {
     "label": "Stone Statues",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_STONE_STATUES_UNLOCK_1"
     ],
@@ -2054,7 +2072,7 @@
   },
   "REGION_TECH_TREE_THEOLOGY/MARBLE_STATUES": {
     "label": "Marble Statues",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_MARBLE_STATUES_UNLOCK_1"
     ],
@@ -2065,7 +2083,7 @@
   },
   "REGION_TECH_TREE_THEOLOGY/MARBLE_FENCES": {
     "label": "Marble Fences",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_MARBLE_FENCES_UNLOCK_1"
     ],
@@ -3373,7 +3391,7 @@
   },
   "REGION_TECH_TREE_COOKERY/SIMPLE_SNACKS": {
     "label": "Simple Snacks",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_SIMPLE_SNACKS_UNLOCK_1"
     ],
@@ -3395,7 +3413,7 @@
   },
   "REGION_TECH_TREE_COOKERY/VEGETABLE_SET": {
     "label": "Vegetable Set",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_VEGETABLE_SET_UNLOCK_1"
     ],
@@ -3406,7 +3424,7 @@
   },
   "REGION_TECH_TREE_COOKERY/MILK_PROCESSING": {
     "label": "Milk Processing",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_MILK_PROCESSING_UNLOCK_1"
     ],
@@ -3417,7 +3435,7 @@
   },
   "REGION_TECH_TREE_COOKERY/IN_LENTIL_WE_TRUST": {
     "label": "In Lentil We Trust",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_IN_LENTIL_WE_TRUST_UNLOCK_1"
     ],
@@ -3428,7 +3446,7 @@
   },
   "REGION_TECH_TREE_COOKERY/PATTIES": {
     "label": "Patties",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_PATTIES_UNLOCK_1"
     ],
@@ -3439,7 +3457,7 @@
   },
   "REGION_TECH_TREE_COOKERY/CHEESE_DISHES": {
     "label": "Cheese Dishes",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_CHEESE_DISHES_UNLOCK_1"
     ],
@@ -3450,7 +3468,7 @@
   },
   "REGION_TECH_TREE_COOKERY/JELLY_DESSERTS": {
     "label": "Jelly Desserts",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_JELLY_DESSERTS_UNLOCK_1"
     ],
@@ -3461,7 +3479,7 @@
   },
   "REGION_TECH_TREE_COOKERY/HONEY_CAKE": {
     "label": "Honey Cake",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "LOCATION_HONEY_CAKE_UNLOCK_1",
       "LOCATION_HONEY_CAKE_UNLOCK_2",
