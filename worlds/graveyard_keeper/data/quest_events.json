@@ -11,13 +11,13 @@
     "rewards": ["LOCATION_TUTORIAL_REWARD_ENTER_MORGUE_WITH_CORPSE"]
   },
   "EVENT_TUTORIAL_GET_FIRST_FLESH": {
-    "comment": "GameData: the first flesh extraction emits item_flesh, whose one-time quest runs on_skull_talk_autopsi; that flow starts Gerry's cemetery tutorial and the forced first-burial sequence",
+    "comment": "The first corpse and preparation table are supplied by the tutorial. The randomized First slice check does not teach Extract: Flesh. A successful extraction emits item_flesh, whose one-time quest runs on_skull_talk_autopsi and leads to tutor_cemetery and the first burial.",
     "location_label": "Extract flesh from the first corpse",
     "item_label": "Extracted flesh from the first corpse",
     "dlc": "BASE_GAME",
     "required_quests": ["EVENT_TUTORIAL_ENTER_MORGUE_WITH_CORPSE"],
     "required_happiness": [],
-    "required_quest_items": [],
+    "required_quest_items": ["ITEM_LEARN_EXTRACT_FLESH"],
     "required_craft_items": [],
     "rewards": ["LOCATION_TUTORIAL_REWARD_GET_FIRST_FLESH"]
   },
