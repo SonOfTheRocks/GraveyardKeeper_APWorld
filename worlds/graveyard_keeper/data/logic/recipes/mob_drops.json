@@ -1,11 +1,29 @@
 {
   "ITEM_GREEN_JELLY": [
     {
-      "crafting_stations": [
-        "CRAFTING_STATION_GREEN_SLIME"
-      ],
+      "crafting_stations": ["CRAFTING_STATION_GREEN_SLIME"],
       "recipe_required": "",
-      "materials_required": []
+      "materials_required": ["ITEM_RUSTY_SWORD"]
+    },
+    {
+      "crafting_stations": ["CRAFTING_STATION_GREEN_SLIME"],
+      "recipe_required": "",
+      "materials_required": ["ITEM_SWORD"]
+    },
+    {
+      "crafting_stations": ["CRAFTING_STATION_GREEN_SLIME"],
+      "recipe_required": "",
+      "materials_required": ["ITEM_STEEL_SWORD"]
+    },
+    {
+      "crafting_stations": ["CRAFTING_STATION_GREEN_SLIME"],
+      "recipe_required": "",
+      "materials_required": ["ITEM_STEEL_SWORD_WITH_GEM"]
+    },
+    {
+      "crafting_stations": ["CRAFTING_STATION_GREEN_SLIME"],
+      "recipe_required": "",
+      "materials_required": ["ITEM_DAMASK_SWORD_WITH_GEM"]
     }
   ],
   "ITEM_BLUE_JELLY": [

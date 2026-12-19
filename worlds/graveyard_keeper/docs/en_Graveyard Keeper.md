@@ -10,8 +10,9 @@ client versions, and install every DLC enabled in your seed. The client currentl
 supports Graveyard Keeper on Windows with BepInEx 5.x x64.
 
 Ordinary self-researched technologies deliberately award three checks together.
-Recipe-book technologies have one check each. The three quest technologies use their
-existing quest rewards instead of separate research checks.
+Using a recipe book awards its single check. Some technologies grant checks when the
+quest researches them, such as Jelly from Krezvold's slime quest. First Slice, Grave
+Plate, and Iron use their existing quest reward checks.
 
 After the First Slice check, wait until you receive **Extract: Flesh** from the
 multiworld. Extract flesh from the tutorial corpse on the preparation table to

@@ -4,7 +4,8 @@ from unittest.mock import patch
 from .bases import GraveyardKeeperTestBase
 from .fakes import FakeWorld
 from .rule_evaluation import make_all_items_state
-from ..data import data, load_json_data, active_research_locations
+from .test_progression import generate_worlds
+from ..data import CRAFTING_EVENT_PREFIX, data, load_json_data, active_research_locations
 from ..logic.custom_rules import CanComplete
 from ..locations import create_all_locations
 
@@ -35,7 +36,7 @@ class TestResearchSources(GraveyardKeeperTestBase):
         for technology in load_json_data('technologies.json').values():
             expected = set(technology['locations']) & active_research_locations()
             self.assertEqual(expected, set(technology['locations']) & names)
-        self.assertEqual(28, sum('recipe_item' in value for value in load_json_data('technologies.json').values()))
+        self.assertEqual(27, sum('recipe_item' in value for value in load_json_data('technologies.json').values()))
 
     def test_public_location_definitions_match_the_actual_checks(self):
         generated = {location.name for location in self.multiworld.get_locations(self.player)
@@ -71,8 +72,144 @@ class TestResearchSources(GraveyardKeeperTestBase):
 
     def test_recipe_books_are_not_gated_by_obsolete_group_items(self):
         state = CollectionState(self.multiworld)
+        state.collect(self.world.create_item('Extract: Flesh'), prevent_sweep=True)
+        state.sweep_for_advancements()
         self.assertTrue(state.can_reach('Simple and Tasty - Unlock 1', 'Location', self.player))
         self.assertFalse(any(item.name.startswith('Unlock: ') for item in self.multiworld.itempool))
+
+    def test_gunter_research_requires_reaching_the_source_actions(self):
+        all_items = self.multiworld.get_all_state()
+        missing_key = all_items.copy()
+        missing_key.remove(self.world.create_item('Active key'))
+        technologies = load_json_data('technologies.json')
+        reveals = load_json_data('logic/technology_reveals.json')
+        for source_key in ('LOCATION_SACRIFICE_ZONE_EXAMINE_BROKEN_CABINET', 'LOCATION_APIARY_DIG_UP_ZOMBIE'):
+            source = self.world.get_location(data.locations[source_key].label)
+            self.assertFalse(source.can_reach(missing_key), source.name)
+            self.assertTrue(source.can_reach(all_items), source.name)
+            for tech_id in reveals[source_key]:
+                for name in technologies[tech_id]['locations']:
+                    with self.subTest(source=source.name, check=name):
+                        location = self.world.get_location(name)
+                        self.assertFalse(location.can_reach(missing_key))
+                        self.assertTrue(location.can_reach(all_items))
+
+    def test_bishop_research_waits_for_the_first_sermon(self):
+        all_items = self.multiworld.get_all_state()
+        missing_prayer = all_items.copy()
+        missing_prayer.remove(self.world.create_item('Casual prayer'))
+        for name in ('Research - Unlock 1', 'Writing - Unlock 1'):
+            with self.subTest(check=name):
+                location = self.world.get_location(name)
+                self.assertFalse(location.can_reach(missing_prayer))
+                self.assertTrue(location.can_reach(all_items))
+
+    def test_spiritualism_requires_eurics_souls_room_conversation(self):
+        all_items = self.multiworld.get_all_state()
+        missing_key = all_items.copy()
+        missing_key.remove(self.world.create_item('Old rusty key'))
+        branch = self.world.get_region('Spiritualism')
+        for spot in (branch, self.world.get_location('Beginner Healer - Unlock 1'),
+                     self.world.get_location('Healer Enthusiast - Unlock 1')):
+            with self.subTest(spot=spot.name):
+                self.assertFalse(spot.can_reach(missing_key))
+                self.assertTrue(spot.can_reach(all_items))
+
+    def test_clotho_recipe_requires_the_garden_certificate(self):
+        all_items = self.multiworld.get_all_state()
+        missing_certificate = all_items.copy()
+        certificate = data.items['ITEM_GARDEN_CERTIFICATE'].label
+        missing_certificate.remove(self.world.create_item(certificate))
+        location = self.world.get_location('Soups - Unlock 1')
+        self.assertFalse(location.can_reach(missing_certificate))
+        self.assertTrue(location.can_reach(all_items))
+
+    def test_base_game_recipe_and_quest_sources(self):
+        state = CollectionState(self.multiworld)
+        state.collect(self.world.create_item('Extract: Flesh'), prevent_sweep=True)
+        state.sweep_for_advancements()
+        self.assertTrue(self.world.get_location('Simple and Tasty - Unlock 1').can_reach(state))
+        for name in ('Jelly - Unlock 1', 'Nectar of the Gods - Unlock 1'):
+            with self.subTest(check=name):
+                location = self.world.get_location(name)
+                self.assertFalse(location.can_reach(state))
+                self.assertTrue(location.can_reach(self.multiworld.get_all_state()))
+
+    def test_jelly_requires_a_usable_sword_and_accepts_the_first_craftable_sword(self):
+        state = CollectionState(self.multiworld)
+        jelly = self.world.get_location('Jelly - Unlock 1')
+        slime_quest = self.world.get_location(data.events['EVENT_KREZVOLD_COMPLETE_SLIME_QUEST'].location_label)
+        letter = self.world.get_location(data.events['EVENT_KREZVOLD_GIVE_BLACKSMITH_LETTER'].location_label)
+        purchase = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_RUSTY_SWORD'].location_label)
+        sword = data.items['ITEM_LEARN_CREATE_PROGRESSIVE_SWORD'].label
+        # Isolate sword crafting while leaving the church available for hemp rope.
+        events = [location for location in self.multiworld.get_locations(self.player)
+                  if location is not purchase]
+        for item in self.multiworld.itempool:
+            if item.name != sword:
+                state.collect(item, prevent_sweep=True)
+        state.sweep_for_advancements(events)
+
+        self.assertTrue(letter.can_reach(state))
+        self.assertFalse(slime_quest.can_reach(state))
+        self.assertFalse(jelly.can_reach(state))
+        state.collect(self.world.create_item(sword), prevent_sweep=True)
+        state.sweep_for_advancements(events)
+        self.assertTrue(slime_quest.can_reach(state))
+        self.assertTrue(jelly.can_reach(state))
+
+    def test_jelly_accepts_a_bought_sword_without_progressive_sword(self):
+        multiworld = generate_worlds({'vendor_logic': 'always_available'})
+        world = multiworld.worlds[1]
+        state = CollectionState(multiworld)
+        state.collect(world.create_item('Extract: Flesh'), prevent_sweep=True)
+        jelly = world.get_location('Jelly - Unlock 1')
+        church = world.get_location(data.events['EVENT_CHURCH_OPEN'].location_label)
+        events = [location for location in multiworld.get_locations(world.player)
+                  if location is not church]
+        state.sweep_for_advancements(events)
+        self.assertFalse(jelly.can_reach(state))
+        letter = data.items['ITEM_LETTER_TO_THE_BLACKSMITH'].label
+        state.collect(world.create_item(letter), prevent_sweep=True)
+        state.sweep_for_advancements(events)
+        self.assertFalse(state.has(data.events['EVENT_CHURCH_OPEN'].item_label, world.player))
+        self.assertTrue(jelly.can_reach(state))
+
+    def test_house_cellar_hatch_requires_gerrys_key(self):
+        state = CollectionState(self.multiworld)
+        hatch = self.world.get_entrance('Sweet Home -> Cellar')
+        self.assertFalse(hatch.access_rule(state))
+        gerry = data.events['EVENT_GERRY_RETURN_FROM_VILLAGE'].location_label
+        state.collect(self.world.get_location(gerry).item, prevent_sweep=True)
+        self.assertTrue(hatch.access_rule(state))
+
+    def test_nectar_requires_horadric_happiness_and_can_precede_the_beer_quest(self):
+        state = CollectionState(self.multiworld)
+        nectar = self.world.get_location('Nectar of the Gods - Unlock 1')
+        happiness = data.items['ITEM_HORADRIC_HAPPINESS_10'].label
+        for _ in range(2):
+            state.collect(self.world.create_item(happiness), prevent_sweep=True)
+        self.assertFalse(nectar.can_reach(state))
+        state.collect(self.world.create_item(happiness), prevent_sweep=True)
+        self.assertTrue(nectar.can_reach(state))
+        beer_quest = data.events['EVENT_HORADRIC_GIVE_GOLD_BEER'].location_label
+        self.assertFalse(self.world.get_location(beer_quest).can_reach(state))
+
+    def test_game_of_crone_technologies_only_generate_with_the_dlc(self):
+        catalogue = load_json_data('technologies.json')
+        sources = load_json_data('logic/technology_unlock_sources.json')['quests']
+        technologies = {tech_id for quest, tech_ids in sources.items()
+                        if data.events[quest].dlc.name == 'GAME_OF_CRONE' for tech_id in tech_ids}
+        self.assertEqual(22, len(technologies))
+        without_dlc = generate_worlds({'game_of_crone': False}).worlds[1]
+        enabled = {location.name for location in self.world.get_locations()}
+        disabled = {location.name for location in without_dlc.get_locations()}
+        for tech_id in technologies:
+            with self.subTest(technology=tech_id):
+                self.assertEqual('GAME_OF_CRONE', catalogue[tech_id]['dlc'])
+                checks = set(catalogue[tech_id]['locations'])
+                self.assertTrue(checks <= enabled)
+                self.assertTrue(checks.isdisjoint(disabled))
 
     def test_human_soul_healing_requires_native_research_access(self):
         technology = load_json_data('technologies.json')['soul_sins_2']
