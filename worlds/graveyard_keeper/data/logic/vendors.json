@@ -1,4 +1,10 @@
 {
+  "VENDOR_MISS_CHAIN": {
+    "region": "REGION_THE_DEAD_HORSE",
+    "selling": {
+      "level_1": ["recipe_Sweet", "recipe_Pies", "recipe_Veg", "recipe_delicacies"]
+    }
+  },
   "VENDOR_ADAM": {
     "region": "REGION_THE_VILLAGE",
     "selling": {

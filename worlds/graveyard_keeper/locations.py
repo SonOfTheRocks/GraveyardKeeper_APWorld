@@ -58,33 +58,11 @@ def create_all_locations(world: GraveyardKeeperWorld, regions: dict[str, Region]
 
 
 def create_location_name_to_id_dict() -> dict[str, int]:
-    # Preserve the established ordering. Events have no network address.
-    index: int = 1
-    label_to_id_dict: dict[str, int] = {}
-
-    for region_key, region_data in data.regions.items():
-        if not region_key.startswith("REGION_TECH_TREE"):
-            for location_key in region_data.locations:
-                if location_key not in data.locations:
-                    continue
-                label_to_id_dict[data.locations[location_key].label] = index
-                index += 1
-
-    for tech_tree_name in [
-        "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY",
-        "REGION_TECH_TREE_THEOLOGY",
-        "REGION_TECH_TREE_BOOK_WRITING",
-        "REGION_TECH_TREE_FARMING_AND_NATURE",
-        "REGION_TECH_TREE_SMITHING",
-        "REGION_TECH_TREE_BUILDING",
-        "REGION_TECH_TREE_COOKERY",
-        "REGION_TECH_TREE_SPIRITUALISM"
-    ]:
-        for region_key, region_data in data.regions.items():
-            if region_key.startswith(tech_tree_name) and '/' in region_key:
-                for location_key in region_data.locations:
-                    label = data.locations[location_key].label
-                    label_to_id_dict[label] = index
-                    index += 1
-
-    return label_to_id_dict
+    # Assign new IDs in the registry so removing or reordering checks preserves existing addresses.
+    ids = load_json_data("location_ids.json")
+    location_keys = {key for region in data.regions.values() for key in region.locations}
+    if ids.keys() != location_keys:
+        raise ValueError(f"Location ID registry mismatch: {sorted(ids.keys() ^ location_keys)}")
+    if any(type(address) is not int or address <= 0 for address in ids.values()) or len(set(ids.values())) != len(ids):
+        raise ValueError("Location IDs must be unique positive integers")
+    return {data.locations[key].label: address for key, address in ids.items()}

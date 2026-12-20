@@ -31,7 +31,7 @@ class TestResearchSources(GraveyardKeeperTestBase):
         locations = [location for location in self.multiworld.get_locations(self.player)
                      if location.address is not None]
         names = {location.name for location in locations}
-        self.assertEqual(773, len(locations))
+        self.assertEqual(833, len(locations))
         self.assertEqual(len(locations), len(self.multiworld.itempool))
         for technology in load_json_data('technologies.json').values():
             expected = set(technology['locations']) & active_research_locations()
@@ -45,16 +45,7 @@ class TestResearchSources(GraveyardKeeperTestBase):
         for location in self.multiworld.get_locations(self.player):
             if location.address is not None:
                 self.assertEqual(self.world.location_name_to_id[location.name], location.address)
-        for technology in load_json_data('technologies.json').values():
-            if 'recipe_item' in technology:
-                for index in (2, 3):
-                    removed = technology['locations'][0].replace(' - Unlock 1', f' - Unlock {index}')
-                    self.assertNotIn(removed, self.world.location_name_to_id)
-                    self.assertNotIn(removed, {location.label for location in data.locations.values()})
-            elif 'quest_reward' in technology:
-                label = data.regions[technology['region']].label
-                for index in (1, 2, 3):
-                    self.assertNotIn(f'{label} - Unlock {index}', self.world.location_name_to_id)
+        self.assertFalse(any(name.startswith('Use Scroll - ') for name in generated))
 
     def test_quest_roots_and_descendants_require_the_native_quest_source(self):
         technologies = load_json_data('technologies.json')
@@ -272,10 +263,27 @@ class TestResearchSources(GraveyardKeeperTestBase):
         gerry = data.events['EVENT_GERRY_RETURN_FROM_VILLAGE']
         self.assertFalse(state.has(gerry.item_label, self.player))
         self.assertTrue(self.world.get_region('Cellar').can_reach(state))
-        scroll = data.locations['LOCATION_USE_SCROLL_FROM_CELLAR_TRUNK'].label
-        self.assertTrue(self.world.get_location(scroll).can_reach(state))
-        self.assertTrue(self.world.get_location('Simple and Tasty - Unlock 1').can_reach(state))
+        for name in load_json_data('technologies.json')['2min']['locations']:
+            self.assertTrue(self.world.get_location(name).can_reach(state), name)
         self.assertFalse(self.world.get_location('Bread - Unlock 1').can_reach(state))
+
+    def test_miss_chain_recipe_checks_follow_vendor_logic(self):
+        catalogue = load_json_data('technologies.json')
+        checks = [name for key in ('Sweet baking', 'Pies', 'Vegetable bowl', 'Fish delicous')
+                  for name in catalogue[key]['locations']]
+        for option in ('out_of_logic', 'require_money_source', 'always_available'):
+            with self.subTest(vendor_logic=option):
+                multiworld = generate_worlds({'vendor_logic': option})
+                world = multiworld.worlds[1]
+                state = CollectionState(multiworld)
+                self.assertTrue(world.get_region('The Dead Horse').can_reach(state))
+                for name in checks:
+                    self.assertEqual(option == 'always_available', world.get_location(name).can_reach(state), name)
+                if option != 'always_available':
+                    church = world.get_location(data.events['EVENT_CHURCH_OPEN'].location_label)
+                    state.collect(church.item, prevent_sweep=True)
+                    for name in checks:
+                        self.assertTrue(world.get_location(name).can_reach(state), name)
 
     def test_nectar_requires_horadric_happiness_and_can_precede_the_beer_quest(self):
         state = CollectionState(self.multiworld)
