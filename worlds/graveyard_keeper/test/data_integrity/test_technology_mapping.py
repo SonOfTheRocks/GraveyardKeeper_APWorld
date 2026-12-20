@@ -34,29 +34,35 @@ class TestTechnologyMapping(unittest.TestCase):
     def test_each_recipe_item_has_three_active_checks(self):
         technologies = load_json_data("technologies.json")
         books = {key: value for key, value in technologies.items() if "recipe_item" in value}
-        self.assertEqual(27, len(books))
-        self.assertEqual(27, len({value["recipe_item"] for value in books.values()}))
+        self.assertEqual(26, len(books))
+        self.assertEqual(26, len({value["recipe_item"] for value in books.values()}))
         active = active_research_locations()
         self.assertEqual(552, len(active))
         for technology in books.values():
             self.assertEqual(3, len(set(technology["locations"]) & active))
         self.assertEqual("recipe_2min", books["2min"]["recipe_item"])
         self.assertIn("Advanced gravestones", books)
-        self.assertIn("tech_bag_alchemy", books)
+        self.assertNotIn("tech_bag_alchemy", books)
 
     def test_self_researched_technologies_keep_three_checks(self):
         ordinary = [technology for technology in load_json_data("technologies.json").values()
-                    if not {"recipe_item", "quest_reward", "quest_unlock"} & technology.keys()]
-        self.assertEqual(151, len(ordinary))
+                    if technology.get("manual_research")
+                    or not {"recipe_item", "quest_reward", "quest_unlock"} & technology.keys()]
+        self.assertEqual(132, len(ordinary))
         self.assertTrue(all(len(technology["locations"]) == 3 for technology in ordinary))
 
     def test_direct_quest_unlocks_keep_the_existing_research_checks(self):
         technologies = load_json_data("technologies.json")
-        self.assertEqual({"Garden beds": [f"Garden Beds - Unlock {index}" for index in range(1, 4)],
-                          "Jelly": [f"Jelly - Unlock {index}" for index in range(1, 4)],
-                          "Honey cake": [f"Honey Cake - Unlock {index}" for index in range(1, 4)]},
-                         {game_id: technology["locations"] for game_id, technology in technologies.items()
-                          if technology.get("quest_unlock")})
+        for game_id, prefix in (
+            ("Jelly", "Jelly"), ("Vegetable dishes", "Vegetable Dishes"),
+            ("Fish", "Fish Dishes"), ("French cuisine", "Egg Dishes"),
+            ("Honey cake", "Honey Cake"), ("tech_bag_alchemy", "Alchemists Bag"),
+        ):
+            with self.subTest(game_id=game_id):
+                technology = technologies[game_id]
+                self.assertTrue(technology["quest_unlock"])
+                self.assertEqual([f"{prefix} - Unlock {index}" for index in range(1, 4)],
+                                 technology["locations"])
 
     def test_native_parent_ids_exist_and_do_not_form_a_cycle(self):
         technologies = load_json_data("technologies.json")
@@ -71,7 +77,8 @@ class TestTechnologyMapping(unittest.TestCase):
     def test_root_technologies_declare_a_source_or_branch_unlock(self):
         sources = load_json_data("logic/technology_unlock_sources.json")
         reveals = load_json_data("logic/technology_reveals.json")
-        mapped = {game_id for group in (sources["quests"], sources["book_regions"], reveals)
+        mapped = {game_id for group in (reveals, *(sources[category] for category in
+                  ("quests", "quest_locations", "book_regions", "book_quests", "refugee_books")))
                   for game_ids in group.values() for game_id in game_ids}
         mapped.update(sources["book_purchases"])
         technologies = load_json_data("technologies.json")

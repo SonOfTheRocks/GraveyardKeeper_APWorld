@@ -76,6 +76,8 @@ class TestQuestLocationTriggers(unittest.TestCase):
                     allowed = required_fields[trigger["type"]] | {"type"}
                     if trigger["type"].startswith("flow_"):
                         allowed.add("answer_index")
+                    if trigger["type"] == "flow_relation_reward":
+                        allowed.add("preserve_vanilla")
                     self.assertFalse(required_fields[trigger["type"]] - trigger.keys())
                     self.assertFalse(trigger.keys() - allowed)
                     string_fields = required_fields[trigger["type"]] - {"runtime_node_id"}
@@ -88,6 +90,8 @@ class TestQuestLocationTriggers(unittest.TestCase):
                     if "answer_index" in trigger:
                         self.assertIs(type(trigger["answer_index"]), int)
                         self.assertGreaterEqual(trigger["answer_index"], 0)
+                    if "preserve_vanilla" in trigger:
+                        self.assertIs(trigger["preserve_vanilla"], True)
 
     def test_relation_and_non_relation_flow_rewards_remain_distinguishable(self):
         trigger_types = {

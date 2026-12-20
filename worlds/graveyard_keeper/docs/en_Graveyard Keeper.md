@@ -13,6 +13,9 @@ Every research node awards three checks together, through manual research, a
 recipe book or a direct quest unlock. First Slice, Grave Plate and Iron also award
 their existing quest rewards. Miss Chain's four recipe books follow the vendor
 logic option. Simple and Tasty is available for free in the cellar trunk.
+When a node has two research sources, either source awards its checks once.
+In Game of Crone, Teodoro offers research books after the refugee rescue,
+based on your progress with the camp Cook, Tanner, and Coffin Maker.
 
 Research that costs points requires a repeatable source of each listed color.
 The logic counts sawing flitch for red, making berry juice or preparing flour
