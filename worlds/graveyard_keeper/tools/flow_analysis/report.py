@@ -123,7 +123,8 @@ def render_readme(analyses: list[GraphAnalysis], parse_errors: list[str], filter
              f"- Erkannte required_quests aus Phrases: {sum(len(summary.required_quests) for summary in all_summaries)}",
              "", "## Begleitindizes", "", "- [Node- und Verbindungsinventar](INVENTORY.md)",
              "- [Graphübergreifender Setter-Index](SETTER_INDEX.md)",
-             "- [Interaktiver gerichteter Questgraph](QUEST_GRAPH.html)", ""]
+             "- [Interaktiver gerichteter Questgraph](QUEST_GRAPH.html)",
+             "- [Technologieaktionen](TECHNOLOGY_ACTIONS.md)", ""]
     if parse_errors:
         lines += ["## Nicht lesbare Dateien", ""] + [f"- {error}" for error in parse_errors] + [""]
     lines += ["## Berichte", ""]
@@ -198,6 +199,35 @@ def render_setter_index(analyses: list[GraphAnalysis]) -> str:
     return "\n".join(lines)
 
 
+def render_technology_actions(analyses: list[GraphAnalysis]) -> str:
+    labels = {
+        "Flow_RevealTech": "Sichtbar machen",
+        "Flow_UnlockTech": "Direkt erforschen",
+        "Flow_UnlockTechBranch": "Technologiezweig freischalten",
+    }
+    lines = ["# Technologieaktionen", "",
+             "Die Pfade belegen den lokalen Ablauf. Die Erreichbarkeit eines Einstiegs im Spiel "
+             "muss separat geprüft werden.", ""]
+    for analysis in sorted(analyses, key=lambda entry: entry.graph.name):
+        for action in sorted(analysis.technology_actions, key=lambda entry: entry.node_id.zfill(12)):
+            lines += [f"## {analysis.graph.name}:{action.node_id}", "",
+                      f"- Aktion: {labels[action.node_type]} (`{action.node_type}`)",
+                      f"- Ziel: `{action.target}`" if action.target is not None else "- Ziel: ungeklärt"]
+            silent = True if action.node_type == "Flow_UnlockTechBranch" else action.silent
+            trigger = {True: "sofort beim Ausführen", False: "beim Bestätigen des Dialogs",
+                       None: "ungeklärt"}[silent]
+            lines.append(f"- Auslösung: {trigger}")
+            lines.extend(f"- Prüfen: {issue}" for issue in action.issues)
+            for path in action.paths:
+                trace = " | ".join(path.evidence) or " → ".join(path.node_ids)
+                lines.append(f"- Pfad ab `{path.entry}`: `{trace}`")
+                lines.extend(f"  - Voraussetzung: {condition.text}" for condition in path.conditions)
+                lines.extend(f"  - Kosten: {cost}" for cost in path.costs)
+                lines.extend(f"  - Prüfen: {reason}" for reason in path.incomplete_reasons)
+            lines.append("")
+    return "\n".join(lines)
+
+
 def write_reports(output_dir: Path, analyses: list[GraphAnalysis], parse_errors: list[str], apworld: APWorldIndex,
                   filters: dict[str, str | None], *, details: bool = False,
                   phrase_unlocks: dict[str, list[str]] | None = None,
@@ -205,7 +235,7 @@ def write_reports(output_dir: Path, analyses: list[GraphAnalysis], parse_errors:
                   node_names: dict[str, str] | None = None) -> set[str]:
     output_dir.mkdir(parents=True, exist_ok=True)
     phrase_unlocks = phrase_unlocks if phrase_unlocks is not None else build_phrase_unlock_index(analyses)
-    written = {"README.md", "INVENTORY.md", "SETTER_INDEX.md"}
+    written = {"README.md", "INVENTORY.md", "SETTER_INDEX.md", "TECHNOLOGY_ACTIONS.md"}
     for analysis in analyses:
         report = render_graph(analysis, apworld, item=filters.get("item"), node=filters.get("node"),
                               target_type=filters.get("target_type"), phrase_unlocks=phrase_unlocks,
@@ -220,6 +250,8 @@ def write_reports(output_dir: Path, analyses: list[GraphAnalysis], parse_errors:
                                               encoding="utf-8", newline="\n")
     (output_dir / "SETTER_INDEX.md").write_text(render_setter_index(analyses),
                                                  encoding="utf-8", newline="\n")
+    (output_dir / "TECHNOLOGY_ACTIONS.md").write_text(render_technology_actions(analyses),
+                                                      encoding="utf-8", newline="\n")
     written.add(write_quest_graph_html(
         output_dir, analyses, phrase_unlocks, game_data_scripts, node_names))
     return written

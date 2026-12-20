@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Any, Iterable
 
 from .model import (Condition, DialogueOption, Effect, Graph, GraphAnalysis, PathAlternative,
-                    RewardFinding, SourceRef, SymbolicValue, display_value)
+                    RewardFinding, SourceRef, SymbolicValue, TechnologyAction, display_value)
 from .parser import unwrap_content
 from .values import ValueResolver, extract_options
 
@@ -39,10 +39,16 @@ CONDITION_TYPES = {
     "Flow_RendomFlow",
 }
 
+TECHNOLOGY_ACTION_PORTS = {
+    "Flow_RevealTech": "tech id",
+    "Flow_UnlockTech": "tech id",
+    "Flow_UnlockTechBranch": "Branch Type",
+}
+
 EFFECT_TYPES = {
     "Flow_SetPlayerParam", "Flow_AddPlayerParam", "Flow_SetWGOParam", "Flow_AddWGOParam",
     "Flow_SetTaskState", "Flow_AddRelation", "Flow_DropItem", "Flow_RemoveItemFromInventory",
-}
+} | TECHNOLOGY_ACTION_PORTS.keys()
 
 
 def _usable_smart_res(value: SymbolicValue | None) -> bool:
@@ -484,7 +490,33 @@ def analyze_graph(graph: Graph, limits: AnalysisLimits | None = None) -> GraphAn
         finding.issues.extend(message for message in resolver.issues if message not in finding.issues)
         if messages:
             finding.issues.extend(messages)
+    technology_actions = []
+    for node in graph.nodes.values():
+        port = TECHNOLOGY_ACTION_PORTS.get(node.type_name)
+        if port is None:
+            continue
+        value = resolver.resolve_input(node.id, port)
+        target = value.value if isinstance(value, SymbolicValue) and value.kind == "literal" else None
+        valid = type(target) is int if port == "Branch Type" else isinstance(target, str) and bool(target.strip())
+        issues = [] if valid else [f"{port} unresolved: {getattr(value, 'reason', None) or 'missing or nonliteral value'}"]
+
+        silent = None
+        if port == "tech id":
+            silent = False  # The native bool input defaults to false.
+            if "silent?" in node.inputs or (node.id, "silent?") in graph.incoming_data:
+                flag = resolver.resolve_input(node.id, "silent?")
+                silent = flag.value if isinstance(flag, SymbolicValue) and type(flag.value) is bool else None
+                if silent is None:
+                    issues.append("silent? unresolved")
+
+        paths, messages = _backward_paths(graph, node.id, limits, resolver, options_by_edge=options_by_edge)
+        if not paths or any(graph.nodes[path.node_ids[0]].type_name not in ENTRY_TYPES for path in paths):
+            issues.append("Flow entry not verified")
+        limits_hit.extend(messages)
+        technology_actions.append(TechnologyAction(node.id, node.type_name, target if valid else None,
+                                                   silent, paths, issues + messages))
+
     supported = PASS_THROUGH_TYPES | CONDITION_TYPES | EFFECT_TYPES
     unsupported = {node.type_name for node in graph.nodes.values() if node.type_name not in supported}
     findings.sort(key=lambda item: (item.node_id.zfill(12), item.option.index if item.option else -1, item.kind))
-    return GraphAnalysis(graph, findings, options, unsupported, sorted(set(limits_hit)))
+    return GraphAnalysis(graph, findings, options, unsupported, sorted(set(limits_hit)), technology_actions)

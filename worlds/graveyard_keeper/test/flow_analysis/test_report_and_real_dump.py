@@ -12,7 +12,7 @@ from ...tools.flow_analysis.graph_report import (
 )
 from ...tools.flow_analysis.mapping import APWorldIndex
 from ...tools.flow_analysis.parser import parse_graph
-from ...tools.flow_analysis.report import render_graph, render_readme
+from ...tools.flow_analysis.report import render_graph, render_readme, render_technology_actions
 from ...tools.flow_analysis.summaries import build_phrase_unlock_index, build_quest_summaries
 from ...tools.flow_analysis.values import ValueResolver, extract_options
 from ..flow_dump import FLOW_DUMP_ROOT
@@ -33,6 +33,39 @@ QUEST_NODE_NAMES = Path(__file__).parents[2] / "tools" / "flow_analysis" / "data
 
 
 class TestFlowGraphReports(FlowAnalysisTestCase):
+    def test_technology_report_distinguishes_actions_and_flags_unresolved_inputs(self) -> None:
+        graph = parse_graph(self.write_graph([
+            node(1, "CustomEvent"),
+            node(2, "Flow_RevealTech", {"tech id": stored("Second chance"),
+                                        "silent?": stored(True, "System.Boolean")}),
+            node(3, "Flow_UnlockTech", {"tech id": stored("Vegetable dishes")}),
+            node(4, "Flow_UnlockTechBranch", {"Branch Type": stored(8, "System.Int32")}),
+            node(5, "Flow_UnlockTech", {"tech id": stored("stale default")}),
+            node(6, "UnknownDataSource"),
+        ], [
+            edge(1, "Out", 2, "In"), edge(2, "Out", 3, "In"), edge(3, "Out", 4, "In"),
+            edge(6, "Value", 5, "tech id", "System.String"),
+        ], name="research"))
+        analysis = analyze_graph(graph)
+
+        self.assertEqual({"UnknownDataSource"}, analysis.unsupported_types)
+        self.assertEqual([], analysis.findings)
+        reveal, research, branch, dynamic = analysis.technology_actions
+        self.assertEqual(("Second chance", True), (reveal.target, reveal.silent))
+        self.assertEqual(("Vegetable dishes", False), (research.target, research.silent))
+        self.assertEqual(["1", "2", "3"], research.paths[0].node_ids)
+        self.assertEqual((8, None), (branch.target, branch.silent))
+        self.assertIsNone(dynamic.target)
+        self.assertIn("Flow entry not verified", dynamic.issues)
+
+        report = render_technology_actions([analysis])
+        self.assertIn("Sichtbar machen (`Flow_RevealTech`)", report)
+        self.assertIn("Direkt erforschen (`Flow_UnlockTech`)", report)
+        self.assertIn("Technologiezweig freischalten (`Flow_UnlockTechBranch`)", report)
+        self.assertIn("beim Bestätigen des Dialogs", report)
+        self.assertIn("2.Out -> 3.In", report)
+        self.assertIn("Ziel: ungeklärt", report)
+
     def test_cli_loads_curated_names_without_apworld_data(self) -> None:
         input_dir = self.temporary_path / "input"
         output_dir = self.temporary_path / "output"
