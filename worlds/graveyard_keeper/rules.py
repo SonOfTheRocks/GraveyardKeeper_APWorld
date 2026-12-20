@@ -108,6 +108,7 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
         for region_key, technology_ids in unlock_sources["book_regions"].items()
         for technology_id in technology_ids
     }
+    book_purchases = set(unlock_sources["book_purchases"])
     reveal_locations = {
         technology_id: data.locations[location_key].label
         for location_key, technology_ids in load_json_data("logic/technology_reveals.json").items()
@@ -127,6 +128,8 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
             requirements.append(CanReachLocation(reveal_locations[technology_id]))
         if technology_id in quest_unlocks:
             requirements.append(CanReachLocation(quest_unlocks[technology_id]))
+        if technology_id in book_purchases:
+            requirements.append(CanBuy(technology["recipe_item"]))
         if technology_id in book_regions:
             requirements.append(CanReachRegion(book_regions[technology_id]))
         world.set_rule(world.get_entrance(f"{tree_region.label} -> {tech_region.label}"),

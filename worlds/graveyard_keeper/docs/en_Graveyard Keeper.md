@@ -9,10 +9,10 @@ This integration is under development. Use matching APWorld and GraveyardKeepela
 client versions, and install every DLC enabled in your seed. The client currently
 supports Graveyard Keeper on Windows with BepInEx 5.x x64.
 
-Ordinary self-researched technologies deliberately award three checks together.
-Using a recipe book awards its single check. Some technologies grant checks when the
-quest researches them, such as Jelly from Krezvold's slime quest. First Slice, Grave
-Plate, and Iron use their existing quest reward checks.
+Every research node awards three checks together, through manual research, a
+recipe book or a direct quest unlock. First Slice, Grave Plate and Iron also award
+their existing quest rewards. Miss Chain's four recipe books follow the vendor
+logic option. Simple and Tasty is available for free in the cellar trunk.
 
 Research that costs points requires a repeatable source of each listed color.
 The logic counts sawing flitch for red, making berry juice or preparing flour

@@ -30,9 +30,9 @@
   "branches": {
     "REGION_TECH_TREE_SPIRITUALISM": "EVENT_SMILER_APPEARS"
   },
+  "book_purchases": ["Sweet baking", "Pies", "Vegetable bowl", "Fish delicous"],
   "book_regions": {
     "REGION_CELLAR": ["2min"],
-    "REGION_THE_DEAD_HORSE": ["Sweet baking", "Pies", "Vegetable bowl", "Fish delicous"],
     "REGION_THE_DEAD_HORSE_UPSTAIRS": ["Alcohol cook"]
   }
 }

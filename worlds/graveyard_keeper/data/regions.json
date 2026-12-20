@@ -18,9 +18,7 @@
   "REGION_CELLAR": {
     "label": "Cellar",
     "dlc": "BASE_GAME",
-    "locations": [
-      "LOCATION_USE_SCROLL_FROM_CELLAR_TRUNK"
-    ],
+    "locations": [],
     "events": [],
     "exits": [
       "REGION_SWEET_HOME",
@@ -556,10 +554,6 @@
     "label": "The Dead Horse",
     "dlc": "BASE_GAME",
     "locations": [
-      "LOCATION_USE_SCROLL_FROM_MISS_CHAIN_1",
-      "LOCATION_USE_SCROLL_FROM_MISS_CHAIN_2",
-      "LOCATION_USE_SCROLL_FROM_MISS_CHAIN_3",
-      "LOCATION_USE_SCROLL_FROM_MISS_CHAIN_4",
       "LOCATION_HORADRIC_REWARD_ASK_ABOUT_KITCHEN_GARDEN",
       "LOCATION_HORADRIC_REWARD_GET_BLACKSMITH_LETTER",
       "LOCATION_HORADRIC_REWARD_COLLECT_SLIME_QUEST_REWARD_1",
@@ -1351,7 +1345,11 @@
   "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FIRST_SLICE": {
     "label": "First Slice",
     "dlc": "BASE_GAME",
-    "locations": [],
+    "locations": [
+      "LOCATION_FIRST_SLICE_UNLOCK_1",
+      "LOCATION_FIRST_SLICE_UNLOCK_2",
+      "LOCATION_FIRST_SLICE_UNLOCK_3"
+    ],
     "events": [],
     "exits": [
       "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY"
@@ -1504,7 +1502,9 @@
     "label": "Alchemists Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_ALCHEMISTS_BAG_UNLOCK_1"
+      "LOCATION_ALCHEMISTS_BAG_UNLOCK_1",
+      "LOCATION_ALCHEMISTS_BAG_UNLOCK_2",
+      "LOCATION_ALCHEMISTS_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1632,7 +1632,9 @@
     "label": "Farmers Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_FARMERS_BAG_UNLOCK_1"
+      "LOCATION_FARMERS_BAG_UNLOCK_1",
+      "LOCATION_FARMERS_BAG_UNLOCK_2",
+      "LOCATION_FARMERS_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1656,7 +1658,9 @@
     "label": "Fishermans Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_FISHERMANS_BAG_UNLOCK_1"
+      "LOCATION_FISHERMANS_BAG_UNLOCK_1",
+      "LOCATION_FISHERMANS_BAG_UNLOCK_2",
+      "LOCATION_FISHERMANS_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1667,7 +1671,9 @@
     "label": "Tool Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_TOOL_BAG_UNLOCK_1"
+      "LOCATION_TOOL_BAG_UNLOCK_1",
+      "LOCATION_TOOL_BAG_UNLOCK_2",
+      "LOCATION_TOOL_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1678,7 +1684,9 @@
     "label": "Universal Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_UNIVERSAL_BAG_UNLOCK_1"
+      "LOCATION_UNIVERSAL_BAG_UNLOCK_1",
+      "LOCATION_UNIVERSAL_BAG_UNLOCK_2",
+      "LOCATION_UNIVERSAL_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1689,7 +1697,9 @@
     "label": "Potion Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_POTION_BAG_UNLOCK_1"
+      "LOCATION_POTION_BAG_UNLOCK_1",
+      "LOCATION_POTION_BAG_UNLOCK_2",
+      "LOCATION_POTION_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1700,7 +1710,9 @@
     "label": "Builders Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_BUILDERS_BAG_UNLOCK_1"
+      "LOCATION_BUILDERS_BAG_UNLOCK_1",
+      "LOCATION_BUILDERS_BAG_UNLOCK_2",
+      "LOCATION_BUILDERS_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1711,7 +1723,9 @@
     "label": "Food Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_FOOD_BAG_UNLOCK_1"
+      "LOCATION_FOOD_BAG_UNLOCK_1",
+      "LOCATION_FOOD_BAG_UNLOCK_2",
+      "LOCATION_FOOD_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1722,7 +1736,9 @@
     "label": "Big Universal Bag",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_BIG_UNIVERSAL_BAG_UNLOCK_1"
+      "LOCATION_BIG_UNIVERSAL_BAG_UNLOCK_1",
+      "LOCATION_BIG_UNIVERSAL_BAG_UNLOCK_2",
+      "LOCATION_BIG_UNIVERSAL_BAG_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -1745,7 +1761,11 @@
   "REGION_TECH_TREE_THEOLOGY/HUMBLE_MARKER": {
     "label": "Humble Marker",
     "dlc": "BASE_GAME",
-    "locations": [],
+    "locations": [
+      "LOCATION_HUMBLE_MARKER_UNLOCK_1",
+      "LOCATION_HUMBLE_MARKER_UNLOCK_2",
+      "LOCATION_HUMBLE_MARKER_UNLOCK_3"
+    ],
     "events": [],
     "exits": [
       "REGION_TECH_TREE_THEOLOGY"
@@ -2015,7 +2035,9 @@
     "label": "Advanced Gravestones",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_ADVANCED_GRAVESTONES_UNLOCK_1"
+      "LOCATION_ADVANCED_GRAVESTONES_UNLOCK_1",
+      "LOCATION_ADVANCED_GRAVESTONES_UNLOCK_2",
+      "LOCATION_ADVANCED_GRAVESTONES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -2052,7 +2074,9 @@
     "label": "Advanced Gravestones 2",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_ADVANCED_GRAVESTONES_2_UNLOCK_1"
+      "LOCATION_ADVANCED_GRAVESTONES_2_UNLOCK_1",
+      "LOCATION_ADVANCED_GRAVESTONES_2_UNLOCK_2",
+      "LOCATION_ADVANCED_GRAVESTONES_2_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -2063,7 +2087,9 @@
     "label": "Stone Statues",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_STONE_STATUES_UNLOCK_1"
+      "LOCATION_STONE_STATUES_UNLOCK_1",
+      "LOCATION_STONE_STATUES_UNLOCK_2",
+      "LOCATION_STONE_STATUES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -2074,7 +2100,9 @@
     "label": "Marble Statues",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_MARBLE_STATUES_UNLOCK_1"
+      "LOCATION_MARBLE_STATUES_UNLOCK_1",
+      "LOCATION_MARBLE_STATUES_UNLOCK_2",
+      "LOCATION_MARBLE_STATUES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -2085,7 +2113,9 @@
     "label": "Marble Fences",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_MARBLE_FENCES_UNLOCK_1"
+      "LOCATION_MARBLE_FENCES_UNLOCK_1",
+      "LOCATION_MARBLE_FENCES_UNLOCK_2",
+      "LOCATION_MARBLE_FENCES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -2576,7 +2606,11 @@
   "REGION_TECH_TREE_SMITHING/IRON": {
     "label": "Iron",
     "dlc": "BASE_GAME",
-    "locations": [],
+    "locations": [
+      "LOCATION_IRON_UNLOCK_1",
+      "LOCATION_IRON_UNLOCK_2",
+      "LOCATION_IRON_UNLOCK_3"
+    ],
     "events": [],
     "exits": [
       "REGION_TECH_TREE_SMITHING"
@@ -3197,7 +3231,9 @@
     "label": "Simple and Tasty",
     "dlc": "BASE_GAME",
     "locations": [
-      "LOCATION_SIMPLE_AND_TASTY_UNLOCK_1"
+      "LOCATION_SIMPLE_AND_TASTY_UNLOCK_1",
+      "LOCATION_SIMPLE_AND_TASTY_UNLOCK_2",
+      "LOCATION_SIMPLE_AND_TASTY_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3221,7 +3257,9 @@
     "label": "Jelly",
     "dlc": "BASE_GAME",
     "locations": [
-      "LOCATION_JELLY_UNLOCK_1"
+      "LOCATION_JELLY_UNLOCK_1",
+      "LOCATION_JELLY_UNLOCK_2",
+      "LOCATION_JELLY_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3258,7 +3296,9 @@
     "label": "Pastries",
     "dlc": "BASE_GAME",
     "locations": [
-      "LOCATION_PASTRIES_UNLOCK_1"
+      "LOCATION_PASTRIES_UNLOCK_1",
+      "LOCATION_PASTRIES_UNLOCK_2",
+      "LOCATION_PASTRIES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3321,7 +3361,9 @@
     "label": "Pies",
     "dlc": "BASE_GAME",
     "locations": [
-      "LOCATION_PIES_UNLOCK_1"
+      "LOCATION_PIES_UNLOCK_1",
+      "LOCATION_PIES_UNLOCK_2",
+      "LOCATION_PIES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3332,7 +3374,9 @@
     "label": "Tasty and Healthy",
     "dlc": "BASE_GAME",
     "locations": [
-      "LOCATION_TASTY_AND_HEALTHY_UNLOCK_1"
+      "LOCATION_TASTY_AND_HEALTHY_UNLOCK_1",
+      "LOCATION_TASTY_AND_HEALTHY_UNLOCK_2",
+      "LOCATION_TASTY_AND_HEALTHY_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3369,7 +3413,9 @@
     "label": "Fish Delicacies",
     "dlc": "BASE_GAME",
     "locations": [
-      "LOCATION_FISH_DELICACIES_UNLOCK_1"
+      "LOCATION_FISH_DELICACIES_UNLOCK_1",
+      "LOCATION_FISH_DELICACIES_UNLOCK_2",
+      "LOCATION_FISH_DELICACIES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3393,7 +3439,9 @@
     "label": "Simple Snacks",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_SIMPLE_SNACKS_UNLOCK_1"
+      "LOCATION_SIMPLE_SNACKS_UNLOCK_1",
+      "LOCATION_SIMPLE_SNACKS_UNLOCK_2",
+      "LOCATION_SIMPLE_SNACKS_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3404,7 +3452,9 @@
     "label": "Nectar of the Gods",
     "dlc": "BASE_GAME",
     "locations": [
-      "LOCATION_NECTAR_OF_THE_GODS_UNLOCK_1"
+      "LOCATION_NECTAR_OF_THE_GODS_UNLOCK_1",
+      "LOCATION_NECTAR_OF_THE_GODS_UNLOCK_2",
+      "LOCATION_NECTAR_OF_THE_GODS_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3415,7 +3465,9 @@
     "label": "Vegetable Set",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_VEGETABLE_SET_UNLOCK_1"
+      "LOCATION_VEGETABLE_SET_UNLOCK_1",
+      "LOCATION_VEGETABLE_SET_UNLOCK_2",
+      "LOCATION_VEGETABLE_SET_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3426,7 +3478,9 @@
     "label": "Milk Processing",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_MILK_PROCESSING_UNLOCK_1"
+      "LOCATION_MILK_PROCESSING_UNLOCK_1",
+      "LOCATION_MILK_PROCESSING_UNLOCK_2",
+      "LOCATION_MILK_PROCESSING_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3437,7 +3491,9 @@
     "label": "In Lentil We Trust",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_IN_LENTIL_WE_TRUST_UNLOCK_1"
+      "LOCATION_IN_LENTIL_WE_TRUST_UNLOCK_1",
+      "LOCATION_IN_LENTIL_WE_TRUST_UNLOCK_2",
+      "LOCATION_IN_LENTIL_WE_TRUST_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3448,7 +3504,9 @@
     "label": "Patties",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_PATTIES_UNLOCK_1"
+      "LOCATION_PATTIES_UNLOCK_1",
+      "LOCATION_PATTIES_UNLOCK_2",
+      "LOCATION_PATTIES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3459,7 +3517,9 @@
     "label": "Cheese Dishes",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_CHEESE_DISHES_UNLOCK_1"
+      "LOCATION_CHEESE_DISHES_UNLOCK_1",
+      "LOCATION_CHEESE_DISHES_UNLOCK_2",
+      "LOCATION_CHEESE_DISHES_UNLOCK_3"
     ],
     "events": [],
     "exits": [
@@ -3470,7 +3530,9 @@
     "label": "Jelly Desserts",
     "dlc": "GAME_OF_CRONE",
     "locations": [
-      "LOCATION_JELLY_DESSERTS_UNLOCK_1"
+      "LOCATION_JELLY_DESSERTS_UNLOCK_1",
+      "LOCATION_JELLY_DESSERTS_UNLOCK_2",
+      "LOCATION_JELLY_DESSERTS_UNLOCK_3"
     ],
     "events": [],
     "exits": [

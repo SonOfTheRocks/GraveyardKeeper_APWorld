@@ -97,8 +97,7 @@ def load_locations(regions: Dict[str, RegionData]) -> Dict[str, LocationData]:
     ''' disabled for now
     '''
 
-    # Shared metadata contains exactly the authored checks: three for ordinary
-    # research, one for recipe books, and none for existing quest rewards.
+    # Each technology declares three research checks in the shared catalog.
     for technology in load_json_data("technologies.json").values():
         tech_region_name = technology["region"]
         tech_region_subname = tech_region_name.split('/')[-1]
