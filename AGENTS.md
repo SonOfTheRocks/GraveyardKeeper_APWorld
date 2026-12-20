@@ -111,6 +111,11 @@ Local multiworld command:
 python MultiServer.py <archive_filename> --log_network
 ```
 
+For playtests, open **Universal Tracker** from the **Archipelago Launcher**.
+It is the tracker component of the AP installation. Connect it to the running
+test server with the seed's port and slot name. Launch the named component
+directly so the launcher does not open a file picker.
+
 For WebHost work, follow `/docs` and copy `docs/webhost configuration sample.yaml` to root `config.yaml`.
 
 ## Completion checklist
