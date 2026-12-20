@@ -267,6 +267,41 @@ class TestResearchSources(GraveyardKeeperTestBase):
             self.assertTrue(self.world.get_location(name).can_reach(state), name)
         self.assertFalse(self.world.get_location('Bread - Unlock 1').can_reach(state))
 
+    def test_tutorial_unlocks_garden_dialogue_and_weekly_quest_checks(self):
+        state = CollectionState(self.multiworld)
+        catalogue = load_json_data('technologies.json')
+        names = [
+            data.locations['LOCATION_HORADRIC_REWARD_ASK_ABOUT_KITCHEN_GARDEN'].label,
+            *catalogue['Garden beds']['locations'],
+            data.locations['LOCATION_INQUISITOR_REWARD_ATTEND_FIRST_BURNING'].label,
+            data.locations['LOCATION_MERCHANT_REWARD_ACCEPT_LOAN'].label,
+            data.locations['LOCATION_MERCHANT_REWARD_HICCUP_CURE'].label,
+        ]
+        state.sweep_for_advancements()
+        for name in names:
+            self.assertFalse(self.world.get_location(name).can_reach(state), name)
+        self.assertTrue(self.world.get_region('The Dead Horse').can_reach(state))
+
+        state.collect(self.world.create_item('Extract: Flesh'), prevent_sweep=True)
+        state.sweep_for_advancements()
+        for name in names:
+            self.assertTrue(self.world.get_location(name).can_reach(state), name)
+
+    def test_citizenship_and_loan_repayment_need_a_money_source(self):
+        state = CollectionState(self.multiworld)
+        state.collect(self.world.create_item('Extract: Flesh'), prevent_sweep=True)
+        state.sweep_for_advancements()
+        accepted = data.locations['LOCATION_MERCHANT_REWARD_ACCEPT_LOAN'].label
+        self.assertTrue(self.world.get_location(accepted).can_reach(state))
+        paid_checks = [
+            data.locations[key].label for key in
+            ('LOCATION_ROYAL_SERVICES_REWARD_BUY_CITIZENSHIP', 'LOCATION_MERCHANT_REWARD_REPAY_LOAN')
+        ]
+        all_items = self.multiworld.get_all_state()
+        for name in paid_checks:
+            self.assertFalse(self.world.get_location(name).can_reach(state), name)
+            self.assertTrue(self.world.get_location(name).can_reach(all_items), name)
+
     def test_miss_chain_recipe_checks_follow_vendor_logic(self):
         catalogue = load_json_data('technologies.json')
         checks = [name for key in ('Sweet baking', 'Pies', 'Vegetable bowl', 'Fish delicous')

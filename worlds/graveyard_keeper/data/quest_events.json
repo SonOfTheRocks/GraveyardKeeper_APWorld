@@ -24,7 +24,7 @@
   },
 
   "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE": {
-    "comment": "npc_bishop:75:option:9 (bishop_2_1d) leads to nodes 124 and 125 in the crafting tutorial. The craft_tut flag prevents replay.",
+    "comment": "npc_bishop:75:option:9 (bishop_2_1d) gives the wood and stone tutorial. Nodes 326 and 328 unlock the technologies, 330 sets craft_tut, and 314 enables time once take_tools_from_grave_chest is set by the Bishop introduction.",
     "location_label": "Ask the Bishop about wood and stone",
     "item_label": "Asked the Bishop about wood and stone",
     "dlc": "BASE_GAME",
@@ -157,11 +157,11 @@
   },
 
   "EVENT_ROYAL_SERVICES_BUY_CITIZENSHIP": {
-    "comment": "Flow: npc_royal_box:40:option:0 (mailbox_1a_1_al); the initial citizen-status payment rewards +30 Royal Services happiness",
+    "comment": "Flow: npc_royal_box:40:option:0 takes 10 bronze (node 164) and rewards +30 Royal Services happiness. Opening the church is the modeled repeatable money source.",
     "location_label": "Buy citizen status from Royal Services",
     "item_label": "Bought citizen status from Royal Services",
     "dlc": "BASE_GAME",
-    "required_quests": [],
+    "required_quests": ["EVENT_CHURCH_OPEN"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
@@ -257,11 +257,11 @@
   },
 
   "EVENT_INQUISITOR_MEET": {
-    "comment": "Flow: npc_inquisitor first_meet_under_mountains sets met_inquisitor before the unavoidable first witch-burning sequence",
+    "comment": "The Inquisitor's weekly visit sets inquisitor_waits_under_mountains at npc_inquisitor:87. The hill entrance checks this flag before firing first_meet_under_mountains. The Bishop's wood and stone tutorial starts the calendar.",
     "location_label": "Meet the Inquisitor",
     "item_label": "Met the Inquisitor",
     "dlc": "BASE_GAME",
-    "required_quests": [],
+    "required_quests": ["EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
@@ -515,18 +515,18 @@
   },
 
   "EVENT_INSPECT_KITCHEN_GARDEN": {
-    "comment": "Flow: garden_builddesk_broken:2 broken_info unlocks @horadric_2_1d and records saw_garden",
+    "comment": "garden_builddesk_broken is disabled in the tutorial (interactive_in_tutorial=false). The Bishop's introduction clears in_tutorial. Inspecting the board fires broken_info, which unlocks @horadric_2_1d at node 9 and sets saw_garden at node 11.",
     "location_label": "Inspect the abandoned kitchen garden",
     "item_label": "Inspected the abandoned kitchen garden",
     "dlc": "BASE_GAME",
-    "required_quests": [],
+    "required_quests": ["EVENT_TUTORIAL_FINISH"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
     "rewards": []
   },
   "EVENT_HORADRIC_ASK_ABOUT_KITCHEN_GARDEN": {
-    "comment": "Flow: npc_tavern owner:13:option:2; normally drops scroll_garden_prop and unlocks @merchant_2b",
+    "comment": "npc_tavern owner:13:option:2 drops scroll_garden_prop, directly researches Garden beds at Flow_UnlockTech node 86, and unlocks @merchant_2b.",
     "location_label": "Ask Horadric about the kitchen garden",
     "item_label": "Asked Horadric about the kitchen garden",
     "dlc": "BASE_GAME",
@@ -537,11 +537,11 @@
     "rewards": ["LOCATION_HORADRIC_REWARD_ASK_ABOUT_KITCHEN_GARDEN"]
   },
   "EVENT_MERCHANT_ACCEPT_VEGETABLE_DEAL": {
-    "comment": "Flow: npc_merchant:127:option:0; the barter path makes merchant_garden visible and unlocks both @merchant_favore and @merchant_2e",
+    "comment": "The Merchant visits on his weekday after the Bishop starts the calendar. Horadric unlocks @merchant_2b. In npc_merchant:127:option:0 the barter path makes merchant_garden visible and unlocks @merchant_favore and @merchant_2e.",
     "location_label": "Accept the Merchant's vegetable deal",
     "item_label": "Accepted the Merchant's vegetable deal",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_HORADRIC_ASK_ABOUT_KITCHEN_GARDEN"],
+    "required_quests": ["EVENT_HORADRIC_ASK_ABOUT_KITCHEN_GARDEN", "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
@@ -618,18 +618,18 @@
     "rewards": ["LOCATION_MERCHANT_REWARD_ACCEPT_LOAN"]
   },
   "EVENT_MERCHANT_REPAY_LOAN": {
-    "comment": "Flow: npc_merchant:190:option:5 (@merchant_2e_1f); Answer.price is money x10 and Answer.reward is +10 Merchant happiness",
+    "comment": "Flow: npc_merchant:190:option:5 takes 10 silver and grants +10 Merchant happiness. The vanilla loan pays 5 silver, so repayment also requires the modeled repeatable money source.",
     "location_label": "Repay the Merchant's loan",
     "item_label": "Repaid the Merchant's loan",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_MERCHANT_ACCEPT_LOAN"],
+    "required_quests": ["EVENT_MERCHANT_ACCEPT_LOAN", "EVENT_CHURCH_OPEN"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
     "rewards": ["LOCATION_MERCHANT_REWARD_REPAY_LOAN"]
   },
   "EVENT_MERCHANT_ASK_FOR_HICCUP_CURE": {
-    "comment": "Flow: npc_merchant:38:option:5 (@merchant_favore); the phrase is unlocked as soon as the vegetable barter is accepted",
+    "comment": "npc_merchant:144 unlocks @merchant_favore immediately on accepting the vegetable barter. Paying for the garden and the forgiveness path also unlock it, through nodes 1463 and 312. The free barter offers the same access without completing the vegetable turn-ins.",
     "location_label": "Ask the Merchant about his hiccups",
     "item_label": "Asked the Merchant about his hiccups",
     "dlc": "BASE_GAME",

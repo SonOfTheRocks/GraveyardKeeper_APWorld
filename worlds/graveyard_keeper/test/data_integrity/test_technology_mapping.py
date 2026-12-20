@@ -47,12 +47,13 @@ class TestTechnologyMapping(unittest.TestCase):
     def test_self_researched_technologies_keep_three_checks(self):
         ordinary = [technology for technology in load_json_data("technologies.json").values()
                     if not {"recipe_item", "quest_reward", "quest_unlock"} & technology.keys()]
-        self.assertEqual(152, len(ordinary))
+        self.assertEqual(151, len(ordinary))
         self.assertTrue(all(len(technology["locations"]) == 3 for technology in ordinary))
 
     def test_direct_quest_unlocks_keep_the_existing_research_checks(self):
         technologies = load_json_data("technologies.json")
-        self.assertEqual({"Jelly": [f"Jelly - Unlock {index}" for index in range(1, 4)],
+        self.assertEqual({"Garden beds": [f"Garden Beds - Unlock {index}" for index in range(1, 4)],
+                          "Jelly": [f"Jelly - Unlock {index}" for index in range(1, 4)],
                           "Honey cake": [f"Honey Cake - Unlock {index}" for index in range(1, 4)]},
                          {game_id: technology["locations"] for game_id, technology in technologies.items()
                           if technology.get("quest_unlock")})
