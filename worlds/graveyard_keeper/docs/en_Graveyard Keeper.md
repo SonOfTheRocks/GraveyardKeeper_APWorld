@@ -39,6 +39,10 @@ wood and stone to start the calendar for the Merchant and Inquisitor visits.
 The logic counts the church as the repeatable money source for buying citizen
 status and repaying the Merchant's loan.
 
+To earn Gerry's village-return rewards, visit the tavern after the Bishop
+sends you there, then return to Gerry. Horadric can discuss the stamp or give
+the blacksmith letter on an earlier visit.
+
 The goal is either restoring the portal on Witch Hill or reaching the graveyard rating
 chosen in the seed. Optional traps spawn bats or green slimes near the player.
 
