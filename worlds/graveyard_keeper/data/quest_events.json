@@ -36,15 +36,18 @@
   },
 
   "EVENT_GERRY_RETURN_FROM_VILLAGE": {
-    "comment": "on_enter_tavern_zone sets test_tavern on the first visit. on_enter_skull_back_zone then checks that flag and opens Gathering and Bread before setting key_to_cellar.",
+    "comment": "npc_bishop sets goto_tavern in the crafting tutorial after his introduction. on_enter_tavern_zone requires that flag before setting test_tavern. On the way back, on_enter_skull_back_zone checks test_tavern and researches Gathering and Bread before setting key_to_cellar.",
     "location_label": "Talk to Gerry after returning from the village",
     "item_label": "Talked to Gerry after returning from the village",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_TUTORIAL_FINISH"],
+    "required_quests": ["EVENT_TUTORIAL_FINISH", "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
-    "rewards": []
+    "rewards": [
+      "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_1",
+      "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_2"
+    ]
   },
 
   "EVENT_HORADRIC_NOTICE_FIRST_ONION": {
@@ -2117,22 +2120,22 @@
   },
 
   "EVENT_HORADRIC_ASK_ABOUT_SELLING_FLESH": {
-    "comment": "Ask about buying flesh, learn about stamp",
+    "comment": "The unconditionally available horadric_2_1a option explains the stamp. The first Horadric interaction also reaches this menu, independently of goto_tavern and the Bishop tutorial.",
     "location_label": "Ask Horadric about selling flesh",
     "item_label": "Asked Horadric about selling flesh",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_TUTORIAL_FINISH"],
+    "required_quests": [],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
     "rewards": []
   },
   "EVENT_HORADRIC_GET_BLACKSMITH_LETTER": {
-    "comment": "Flow: npc_tavern owner:377 drops bs_letter and node 381 unlocks @blacksmith_2_1a during the first Horadric conversation",
+    "comment": "Flow: the first Horadric menu can award bs_letter on Trade or Leave while letter_to_bs is unset. The drop at npc_tavern owner:377 and unlock of @blacksmith_2_1a are independent of goto_tavern and first flesh.",
     "location_label": "Talk to Horadric about the blacksmith",
     "item_label": "Talked to Horadric about the blacksmith",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_TUTORIAL_FINISH"],
+    "required_quests": [],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],

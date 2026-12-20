@@ -849,7 +849,8 @@ class TestAllQuestEvents(unittest.TestCase):
         ask_ore = data.events["EVENT_KREZVOLD_ASK_ABOUT_METAL_ORE"]
         slimes = data.events["EVENT_KREZVOLD_COMPLETE_SLIME_QUEST"]
 
-        self.assertEqual(["EVENT_TUTORIAL_FINISH"], list(get_letter.required_quests))
+        self.assertFalse(get_letter.required_quests)
+        self.assertFalse(data.events["EVENT_HORADRIC_ASK_ABOUT_SELLING_FLESH"].required_quests)
         self.assertEqual(
             ["LOCATION_HORADRIC_REWARD_GET_BLACKSMITH_LETTER"],
             list(get_letter.rewards),

@@ -258,6 +258,36 @@ class TestResearchSources(GraveyardKeeperTestBase):
         self.assertFalse(state.has(data.events['EVENT_CHURCH_OPEN'].item_label, world.player))
         self.assertTrue(jelly.can_reach(state))
 
+    def test_gerrys_return_checks_require_bishop_tutorial_and_tavern(self):
+        gerry = data.events['EVENT_GERRY_RETURN_FROM_VILLAGE']
+        event = self.world.get_location(gerry.location_label)
+        checks = [self.world.get_location(f'Gerry Reward - Come back from the village ({i})') for i in (1, 2)]
+        tavern = data.regions['REGION_THE_DEAD_HORSE'].label
+
+        for can_extract, visited_tavern in ((False, False), (False, True), (True, False), (True, True)):
+            with self.subTest(can_extract=can_extract, tavern=visited_tavern):
+                state = CollectionState(self.multiworld)
+                if can_extract:
+                    state.collect(self.world.create_item('Extract: Flesh'), prevent_sweep=True)
+                original_reach = state.can_reach_region
+                with patch.object(state, 'can_reach_region', side_effect=lambda name, player:
+                                  visited_tavern if name == tavern else original_reach(name, player)):
+                    state.sweep_for_advancements()
+                    expected = can_extract and visited_tavern
+                    self.assertEqual(expected, event.can_reach(state))
+                    for check in checks:
+                        self.assertEqual(expected, check.can_reach(state), check.name)
+
+    def test_horadric_can_discuss_the_stamp_and_give_the_letter_before_first_flesh(self):
+        state = CollectionState(self.multiworld)
+        state.sweep_for_advancements()
+        self.assertFalse(state.has('Extract: Flesh', self.player))
+        letter = data.locations['LOCATION_HORADRIC_REWARD_GET_BLACKSMITH_LETTER'].label
+        self.assertTrue(self.world.get_location(letter).can_reach(state))
+        for index in (1, 2):
+            check = self.world.get_location(f'Gerry Reward - Come back from the village ({index})')
+            self.assertFalse(check.can_reach(state))
+
     def test_cellar_trunk_checks_are_available_before_gerrys_introduction(self):
         # TutorialAccessPolicy bypasses the client's key_to_cellar door check.
         state = CollectionState(self.multiworld)
