@@ -73,7 +73,7 @@
   "Paper production": ["RED", "GREEN"],
   "A simple printing press": ["RED", "BLUE"],
   "Complex printing press": ["RED", "BLUE"],
-  "Garden beds": ["GREEN"],
+  "Garden beds": [],
   "Gathering": ["GREEN"],
   "Improvement": ["RED"],
   "The master gathering": ["GREEN", "BLUE"],

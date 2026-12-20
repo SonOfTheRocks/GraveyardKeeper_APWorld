@@ -507,7 +507,7 @@ class TestAllQuestEvents(unittest.TestCase):
         aristocrat = data.events["EVENT_ROYAL_SERVICES_BUY_ARISTOCRAT_STATUS"]
         aristocrat_papers = data.events["EVENT_ROYAL_SERVICES_CLAIM_ARISTOCRAT_PAPERS"]
 
-        self.assertEqual([], list(citizen.required_quests))
+        self.assertEqual(["EVENT_CHURCH_OPEN"], list(citizen.required_quests))
         self.assertEqual(1, len(citizen.rewards))
         for citizen_purchase in (stamp, building, rightful):
             self.assertEqual(
@@ -563,9 +563,12 @@ class TestAllQuestEvents(unittest.TestCase):
         beets = data.events["EVENT_MERCHANT_GIVE_BEETS"]
         complete = data.events["EVENT_MERCHANT_COMPLETE_VEGETABLE_DEAL"]
 
-        self.assertEqual([], list(inspect.required_quests))
+        self.assertEqual(["EVENT_TUTORIAL_FINISH"], list(inspect.required_quests))
         self.assertEqual(["EVENT_INSPECT_KITCHEN_GARDEN"], list(horadric.required_quests))
-        self.assertEqual(["EVENT_HORADRIC_ASK_ABOUT_KITCHEN_GARDEN"], list(deal.required_quests))
+        self.assertCountEqual(
+            ["EVENT_HORADRIC_ASK_ABOUT_KITCHEN_GARDEN", "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"],
+            deal.required_quests,
+        )
         for turn_in, item_key in (
             (carrots, "ITEM_CARROT"),
             (cabbages, "ITEM_CABBAGE"),
@@ -606,7 +609,7 @@ class TestAllQuestEvents(unittest.TestCase):
 
         self.assertEqual(["EVENT_MERCHANT_ASK_FOR_LOAN"], list(accept.required_quests))
         self.assertEqual(["LOCATION_MERCHANT_REWARD_ACCEPT_LOAN"], list(accept.rewards))
-        self.assertEqual(["EVENT_MERCHANT_ACCEPT_LOAN"], list(repay.required_quests))
+        self.assertCountEqual(["EVENT_MERCHANT_ACCEPT_LOAN", "EVENT_CHURCH_OPEN"], repay.required_quests)
         self.assertFalse(any(
             "EVENT_MERCHANT_ACCEPT_LOAN" in event.required_quests
             for key, event in data.events.items()
@@ -681,7 +684,7 @@ class TestAllQuestEvents(unittest.TestCase):
         dark_intestine = data.events["EVENT_INQUISITOR_GIVE_DARK_INTESTINE"]
         evidence = data.events["EVENT_INQUISITOR_RESPOND_TO_FAILED_DARK_ORGAN_EVIDENCE"]
 
-        self.assertEqual([], list(meet.required_quests))
+        self.assertEqual(["EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"], list(meet.required_quests))
         self.assertEqual([], list(meet.rewards))
         self.assertEqual(["EVENT_INQUISITOR_MEET"], list(first_burning.required_quests))
         self.assertEqual(1, len(first_burning.rewards))
