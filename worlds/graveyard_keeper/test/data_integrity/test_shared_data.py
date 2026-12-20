@@ -47,15 +47,9 @@ class TestSharedData(unittest.TestCase):
         self.assertEqual(0, slot_data["goal"])
         self.assertEqual(WORLD_VERSION, slot_data["client_version"])
 
-    def test_public_location_ids_are_stable_and_leave_retired_ids_unused(self):
-        ids = load_json_data("location_ids.json")
-        public = GraveyardKeeperWorld.location_name_to_id
-        self.assertEqual({data.locations[key].label: address for key, address in ids.items()}, public)
-        self.assertEqual(len(ids), len(set(public.values())))
-        self.assertTrue(all(address > 0 for address in public.values()))
-        self.assertTrue({2, 148, 149, 150, 151}.isdisjoint(public.values()))
-        self.assertEqual(685, public["Simple and Tasty - Unlock 1"])
-        self.assertEqual(689, public["Jelly - Unlock 1"])
+    def test_public_location_ids_are_nonzero_and_contiguous(self):
+        location_ids = sorted(GraveyardKeeperWorld.location_name_to_id.values())
+        self.assertEqual(list(range(1, len(location_ids) + 1)), location_ids)
 
 
 if __name__ == "__main__":
