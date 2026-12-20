@@ -2,6 +2,10 @@
 
 This developer tool reads Graveyard Keeper FlowGraph JSON exports and writes deterministic Markdown reports. It does not modify quest data or generate production IDs.
 
+`TECHNOLOGY_ACTIONS.md` lists `Flow_RevealTech`, `Flow_UnlockTech`, and `Flow_UnlockTechBranch` separately. It records the resolved target, the native trigger timing, and local paths with conditions and unresolved evidence. The report supports manual review of the production technology catalogue.
+
+The catalogue audit verifies how each technology can be researched and records any alternative routes. Research sources include manual research, obtainable recipe books, and direct quest research.
+
 The optional tests against real exports use the directory set in GK_FLOWGRAPH_DUMP_DIR.
 The default is worlds/graveyard_keeper/dumps/FlowGraphExports.
 Tests requiring absent exports are skipped.

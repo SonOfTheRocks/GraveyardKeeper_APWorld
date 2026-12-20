@@ -163,9 +163,20 @@ class RewardFinding:
 
 
 @dataclass
+class TechnologyAction:
+    node_id: str
+    node_type: str
+    target: str | int | None
+    silent: bool | None
+    paths: list[PathAlternative]
+    issues: list[str]
+
+
+@dataclass
 class GraphAnalysis:
     graph: Graph
     findings: list[RewardFinding]
     options: list[DialogueOption]
     unsupported_types: set[str] = field(default_factory=set)
     limits_hit: list[str] = field(default_factory=list)
+    technology_actions: list[TechnologyAction] = field(default_factory=list)
