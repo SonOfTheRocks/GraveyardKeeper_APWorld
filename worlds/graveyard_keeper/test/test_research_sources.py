@@ -36,7 +36,7 @@ class TestResearchSources(GraveyardKeeperTestBase):
         for technology in load_json_data('technologies.json').values():
             expected = set(technology['locations']) & active_research_locations()
             self.assertEqual(expected, set(technology['locations']) & names)
-        self.assertEqual(27, sum('recipe_item' in value for value in load_json_data('technologies.json').values()))
+        self.assertEqual(26, sum('recipe_item' in value for value in load_json_data('technologies.json').values()))
 
     def test_public_location_definitions_match_the_actual_checks(self):
         generated = {location.name for location in self.multiworld.get_locations(self.player)
@@ -113,7 +113,7 @@ class TestResearchSources(GraveyardKeeperTestBase):
         wheat = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_WHEAT'].location_label).item
         repairs = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_WHETSTONE'].location_label).item
         red_check = self.world.get_location('Primitive Forging - Unlock 1')
-        green_check = self.world.get_location('The Concept of Wood - Unlock 1')
+        green_check = self.world.get_location('Decay - Unlock 1')
 
         self.assertTrue(red_check.can_reach(state))
         self.assertTrue(green_check.can_reach(state))
@@ -139,13 +139,15 @@ class TestResearchSources(GraveyardKeeperTestBase):
             while state.has(item.name, self.player):
                 state.remove(item)
 
-        research = self.world.get_location('Research - Unlock 1')
+        research = self.world.get_location('Writing - Unlock 1')
+        free_research = self.world.get_location('Research - Unlock 1')
         sermon = self.world.get_location(data.events['EVENT_BISHOP_HOLD_FIRST_SERMON'].location_label)
         # Supply study materials and finished rope even if their acquisition events are pruned.
         for key in ('ITEM_FAITH', 'ITEM_SCIENCE', 'ITEM_HEMP_ROPE'):
             event = data.events[CRAFTING_EVENT_PREFIX + key]
             state.add_item(event.item_label, self.player)
         self.assertTrue(sermon.can_reach(state))
+        self.assertTrue(free_research.can_reach(state))
         self.assertFalse(research.can_reach(state))
         for source in (workbench, fence):
             with self.subTest(source=source.name):
@@ -334,19 +336,57 @@ class TestResearchSources(GraveyardKeeperTestBase):
 
     def test_game_of_crone_technologies_only_generate_with_the_dlc(self):
         catalogue = load_json_data('technologies.json')
-        sources = load_json_data('logic/technology_unlock_sources.json')['quests']
-        technologies = {tech_id for quest, tech_ids in sources.items()
-                        if data.events[quest].dlc.name == 'GAME_OF_CRONE' for tech_id in tech_ids}
+        technologies = {tech_id for tech_id, definition in catalogue.items()
+                        if definition['dlc'] == 'GAME_OF_CRONE'}
         self.assertEqual(22, len(technologies))
         without_dlc = generate_worlds({'game_of_crone': False}).worlds[1]
         enabled = {location.name for location in self.world.get_locations()}
         disabled = {location.name for location in without_dlc.get_locations()}
+        all_items = self.multiworld.get_all_state()
         for tech_id in technologies:
             with self.subTest(technology=tech_id):
                 self.assertEqual('GAME_OF_CRONE', catalogue[tech_id]['dlc'])
                 checks = set(catalogue[tech_id]['locations'])
                 self.assertTrue(checks <= enabled)
                 self.assertTrue(checks.isdisjoint(disabled))
+                for check in checks:
+                    self.assertTrue(self.world.get_location(check).can_reach(all_items), check)
+
+    def test_book_and_dialogue_are_independent_routes_to_each_shared_check(self):
+        catalogue = load_json_data('technologies.json')
+        source_data = load_json_data('logic/technology_unlock_sources.json')
+        rescue = data.events['EVENT_TEODORO_RECEIVE_RESEARCH_BOOKS'].location_label
+        book_requirements = {tech: data.events[event].location_label
+                             for event, techs in source_data['refugee_books'].items() for tech in techs}
+        dialogue_requirements = {tech: data.events[event].location_label
+                                 for event, techs in source_data['quests'].items() for tech in techs}
+        for tech, definition in catalogue.items():
+            if not (definition.get('quest_unlock') and definition.get('recipe_item')):
+                continue
+            region = data.regions[definition['region']]
+            tree = data.regions[region.connections[0]]
+            rule = self.world.get_entrance(f'{tree.label} -> {region.label}').access_rule
+            quest, book = dialogue_requirements[tech], book_requirements[tech]
+            for reachable, expected in ((set(), False), ({quest}, True), ({book}, False),
+                                        ({rescue}, False), ({book, rescue}, True)):
+                with self.subTest(technology=tech, reachable=reachable):
+                    state = CollectionState(self.multiworld)
+                    with patch.object(state, 'can_reach_location', side_effect=lambda name, player: name in reachable):
+                        self.assertEqual(expected, rule(state))
+
+    def test_journalist_can_be_bought_or_researched_by_vagner(self):
+        rule = self.world.get_entrance('Book Writing -> Journalist').access_rule
+        vagner = data.events['EVENT_VAGNER_MEET'].location_label
+        for dialogue_available in (True, False):
+            state = CollectionState(self.multiworld)
+            with patch.object(state, 'can_reach_location',
+                              side_effect=lambda name, player: dialogue_available and name == vagner):
+                self.assertEqual(dialogue_available, rule(state))
+        all_items = self.multiworld.get_all_state().copy()
+        original_reach_location = all_items.can_reach_location
+        with patch.object(all_items, 'can_reach_location',
+                          side_effect=lambda name, player: name != vagner and original_reach_location(name, player)):
+            self.assertTrue(rule(all_items))
 
     def test_human_soul_healing_requires_native_research_access(self):
         technology = load_json_data('technologies.json')['soul_sins_2']

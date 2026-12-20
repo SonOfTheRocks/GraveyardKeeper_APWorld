@@ -3656,6 +3656,17 @@
     "required_craft_items": ["ITEM_BLOOD"],
     "rewards": ["LOCATION_ALARICH_REWARD_REVIVE_WITH_BLOOD"]
   },
+  "EVENT_TEODORO_RECEIVE_RESEARCH_BOOKS": {
+    "comment": "Flow: take Koukol's refugee rescue route through refugee_ev_s50 and refugee_ev_s51, then speak to Horadric. npc_captain option 0 requires a golden_apple and unlocks @refugee_s53. Teodoro runs refugee_ev_s53_try_give_tech_scrolls, whose relationship thresholds are modeled per book.",
+    "location_label": "Receive the rescued refugees' research books from Teodoro",
+    "item_label": "Received the rescued refugees' research books from Teodoro",
+    "dlc": "GAME_OF_CRONE",
+    "required_quests": ["EVENT_TEODORO_REPORT_CAMP_FATE"],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": ["ITEM_GOLDEN_APPLE"],
+    "rewards": []
+  },
   "EVENT_TEODORO_UPGRADE_DEPOT_CAMPFIRE_AND_BUILD_SIXTH_TENT": {
     "comment": "Flow: Alarich's refugees_s14 conversation and Teodoro's event_city_1_fin each add one to beatrice_should_come_count. sleep starts refugee_ev_s15_1 only at a count of two, so both EVENT_ALARICH_REVIVE_WITH_BLOOD and EVENT_TEODORO_GROW_CAMP_TO_SEVEN_RESIDENTS are mandatory before @refugees_city_2_1 is unlocked. That rewardless conversation unlocks the depot upgrade, campfire upgrade, and sixth Residential Tent. Their completion scripts each call macro__check_city_2_2_start; only its third call adds event_city_2_2, which grants +10 Teodoro relation. GameData requires flitch and silk for the depot, flitch and ordinary stone (stone_plate_1, not polished stone) for the campfire, wooden sticks and silk for the tent, and at most 8 current Refugee Camp happiness. Renewable quantities are intentionally not modeled.",
     "location_label": "Upgrade the depot and campfire and build the sixth tent for Teodoro",
@@ -4073,7 +4084,7 @@
     "rewards": ["LOCATION_REFUGEE_COOK_REWARD_UPGRADE_KITCHEN"]
   },
   "EVENT_REFUGEE_COOK_BUILD_BEEHIVES": {
-    "comment": "Flow: place_refugee_hive increments hives_build_count and unlocks npc_refugee_cook:15:option:2 (@refugee_cook_4) at 2, granting +30 Cook relation and the final recipes. Each GameData beehive craft requires flitch, bees, and 2 current Refugee Camp happiness; quantities of renewable inputs and repeated builds are intentionally not modeled.",
+    "comment": "Flow: place_refugee_hive increments hives_build_count and unlocks npc_refugee_cook:15:option:2 (@refugee_cook_4) at 2, granting +30 Cook relation and enabling four direct research options. Each GameData beehive craft requires flitch, bees, and 2 current Refugee Camp happiness; quantities of renewable inputs and repeated builds are intentionally not modeled.",
     "location_label": "Build two beehives for the Refugee Cook",
     "item_label": "Built two beehives for the Refugee Cook",
     "dlc": "GAME_OF_CRONE",
@@ -4114,7 +4125,7 @@
     "rewards": ["LOCATION_REFUGEE_TANNER_REWARD_BUILD_FARM_FENCE"]
   },
   "EVENT_REFUGEE_TANNER_ARRANGE_LIVESTOCK": {
-    "comment": "Flow: paying the Egg Seller for chickens and the Shepherd's Wife for cows each increments refugee_tanner_4_1_start_count; macro__check_and_set_refugee_tanner_4_1_start unlocks @refugee_tanner_4_1 only after both, and npc_refugee_tanner:15:option:2 grants +30 Tanner relation and the three bag technologies. Both purchases are mandatory quest actions and are modeled by this event; only their monetary prices are intentionally not AP item requirements.",
+    "comment": "Flow: paying the Egg Seller for chickens and the Shepherd's Wife for cows each increments refugee_tanner_4_1_start_count; macro__check_and_set_refugee_tanner_4_1_start unlocks @refugee_tanner_4_1 only after both, and npc_refugee_tanner:15:option:2 grants +30 Tanner relation and enables the Alchemy, Farming, and Fishing Bag research options. Both purchases are mandatory quest actions and are modeled by this event; only their monetary prices are intentionally not AP item requirements.",
     "location_label": "Arrange cows and chickens for the Refugee Tanner",
     "item_label": "Arranged cows and chickens for the Refugee Tanner",
     "dlc": "GAME_OF_CRONE",
@@ -4125,7 +4136,7 @@
     "rewards": ["LOCATION_REFUGEE_TANNER_REWARD_ARRANGE_LIVESTOCK"]
   },
   "EVENT_REFUGEE_COFFIN_MAKER_GIVE_IRON_CHISELS": {
-    "comment": "Source: RefugeeCampData makes the Coffin Maker the ninth camp resident. The initial four residents plus two residents in each of the first two additional tents mean reaching her requires building the third additional tent and repeatedly using the New refugee craft; those shared rewardless steps are folded into both first rewarded supply events. The third additional tent unlocks only after Alarich is revived and the seven-resident milestone; these milestones are explicit prerequisites, without requiring the parallel depot/campfire upgrade. Flow: giving five chisel:chisel_1 at npc_refugee_coffin_maker:15:option:0 grants +30 relation and increments undertaker_event_1_count. Quantities of craftable items are intentionally not modeled.",
+    "comment": "Source: RefugeeCampData makes the Coffin Maker the ninth camp resident. The initial four residents plus two residents in each of the first two additional tents mean reaching her requires building the third additional tent and repeatedly using the New refugee craft; those shared rewardless steps are folded into both first rewarded supply events. The third additional tent unlocks only after Alarich is revived and the seven-resident milestone; these milestones are explicit prerequisites, without requiring the parallel depot/campfire upgrade. Flow: giving five chisel:chisel_1 at npc_refugee_coffin_maker:15:option:0 increments undertaker_event_1_count. Quantities of craftable items are intentionally not modeled.",
     "location_label": "Give iron chisels to the Refugee Coffin Maker",
     "item_label": "Gave iron chisels to the Refugee Coffin Maker",
     "dlc": "GAME_OF_CRONE",
@@ -4137,7 +4148,7 @@
     "rewards": ["LOCATION_REFUGEE_COFFIN_MAKER_REWARD_GIVE_IRON_CHISELS"]
   },
   "EVENT_REFUGEE_COFFIN_MAKER_GIVE_WOOD_WEDGES": {
-    "comment": "Source: RefugeeCampData makes the Coffin Maker the ninth camp resident. The initial four residents plus two residents in each of the first two additional tents mean reaching her requires building the third additional tent and repeatedly using the New refugee craft; those shared rewardless steps are folded into both first rewarded supply events. The third additional tent unlocks only after Alarich is revived and the seven-resident milestone; these milestones are explicit prerequisites, without requiring the parallel depot/campfire upgrade. Flow: giving ten spike_1 wood wedges at npc_refugee_coffin_maker:15:option:1 grants +30 relation and increments undertaker_event_1_count. Quantities of craftable items are intentionally not modeled.",
+    "comment": "Source: RefugeeCampData makes the Coffin Maker the ninth camp resident. The initial four residents plus two residents in each of the first two additional tents mean reaching her requires building the third additional tent and repeatedly using the New refugee craft; those shared rewardless steps are folded into both first rewarded supply events. The third additional tent unlocks only after Alarich is revived and the seven-resident milestone; these milestones are explicit prerequisites, without requiring the parallel depot/campfire upgrade. Flow: giving ten spike_1 wood wedges at npc_refugee_coffin_maker:15:option:1 increments undertaker_event_1_count. Quantities of craftable items are intentionally not modeled.",
     "location_label": "Give wood wedges to the Refugee Coffin Maker",
     "item_label": "Gave wood wedges to the Refugee Coffin Maker",
     "dlc": "GAME_OF_CRONE",
@@ -4149,7 +4160,7 @@
     "rewards": ["LOCATION_REFUGEE_COFFIN_MAKER_REWARD_GIVE_WOOD_WEDGES"]
   },
   "EVENT_REFUGEE_COFFIN_MAKER_OPEN_SHOP": {
-    "comment": "Flow: npc_refugee_coffin_maker spawns vendor_refugee_undertaker_1 at node 128 after both supply requests increment undertaker_event_1_count. The first shop inventory carries the Advanced Gravestones recipe.",
+    "comment": "Flow: npc_refugee_coffin_maker spawns vendor_refugee_undertaker_1 at node 128 after both supply requests increment undertaker_event_1_count. Node 122 grants the first +30 relation after both supplies are delivered, qualifying the player for Teodoro's Advanced Gravestones book on the rescue route.",
     "location_label": "Finish supplying the Refugee Coffin Maker",
     "item_label": "Finished supplying the Refugee Coffin Maker",
     "dlc": "GAME_OF_CRONE",
@@ -4178,7 +4189,7 @@
     "rewards": ["LOCATION_REFUGEE_COFFIN_MAKER_REWARD_BUILD_WORKPLACE"]
   },
   "EVENT_REFUGEE_COFFIN_MAKER_GIVE_GOLD_STEEL_CHISELS": {
-    "comment": "Flow: building the workplace unlocks @refugee_undertaker_4; giving five gold-quality steel chisels (chisel:chisel_2:3) at npc_refugee_coffin_maker:15:option:3 grants +30 relation and unlocks the advanced gravestone inventories. Quantities of craftable items are intentionally not modeled.",
+    "comment": "Flow: building the workplace unlocks @refugee_undertaker_4; giving five gold-quality steel chisels (chisel:chisel_2:3) at npc_refugee_coffin_maker:15:option:3 grants +30 relation and enables both advanced gravestone research dialogues. Quantities of craftable items are intentionally not modeled.",
     "location_label": "Give gold-quality steel chisels to the Refugee Coffin Maker",
     "item_label": "Gave gold-quality steel chisels to the Refugee Coffin Maker",
     "dlc": "GAME_OF_CRONE",

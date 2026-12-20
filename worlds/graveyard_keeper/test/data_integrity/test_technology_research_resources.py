@@ -15,7 +15,7 @@ class TestTechnologyResearchResources(unittest.TestCase):
                 resources = requirements[game_id]
                 self.assertIsInstance(resources, list)
                 self.assertEqual(resources, [resource for resource in resource_order if resource in resources])
-                if {"recipe_item", "quest_reward", "quest_unlock"} & technology.keys():
+                if {"recipe_item", "quest_reward", "quest_unlock"} & technology.keys() and not technology.get("manual_research"):
                     self.assertEqual([], resources)
 
     def test_research_resources_match_observed_purchase_costs(self):

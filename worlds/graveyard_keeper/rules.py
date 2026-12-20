@@ -72,8 +72,6 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
         build_collection_rule("EVENT_HATCH_REPAIRED")
     )
 
-    # Research follows native parent technologies, rather than obsolete AP group items.
-    # Forced quest technologies use their existing quest check as their source.
     technologies = load_json_data("technologies.json")
     research_costs = load_json_data("logic/technology_research_resources.json")
     tool_repairs = CanGet("ITEM_WHETSTONE")
@@ -98,17 +96,22 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
         "SOUL_GRATITUDE": CanGet("ITEM_SOUL_GRATITUDE"),
     }
     unlock_sources = load_json_data("logic/technology_unlock_sources.json")
-    quest_unlocks = {
-        technology_id: data.events[event_key].location_label
-        for event_key, technology_ids in unlock_sources["quests"].items()
-        for technology_id in technology_ids
-    }
-    book_regions = {
-        technology_id: data.regions[region_key].label
-        for region_key, technology_ids in unlock_sources["book_regions"].items()
-        for technology_id in technology_ids
-    }
-    book_purchases = set(unlock_sources["book_purchases"])
+    routes = {technology_id: [] for technology_id in technologies}
+    for technology_id in unlock_sources["book_purchases"]:
+        routes[technology_id].append(CanBuy(technologies[technology_id]["recipe_item"]))
+    rescued_books = CanReachLocation(data.events["EVENT_TEODORO_RECEIVE_RESEARCH_BOOKS"].location_label)
+    for category, definitions, reach in (
+        ("quests", data.events, lambda event: CanReachLocation(event.location_label)),
+        ("quest_locations", data.locations, lambda location: CanReachLocation(location.label)),
+        ("book_regions", data.regions, lambda region: CanReachRegion(region.label)),
+        ("book_quests", data.events, lambda event: CanReachLocation(event.location_label)),
+        ("refugee_books", data.events, lambda event: And(rescued_books, CanReachLocation(event.location_label))),
+    ):
+        for source_key, technology_ids in unlock_sources[category].items():
+            source_rule = reach(definitions[source_key])
+            for technology_id in technology_ids:
+                routes[technology_id].append(source_rule)
+
     reveal_locations = {
         technology_id: data.locations[location_key].label
         for location_key, technology_ids in load_json_data("logic/technology_reveals.json").items()
@@ -119,21 +122,19 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
         if tech_region.label not in active_regions:
             continue
         tree_region = data.regions[tech_region.connections[0]]
-        requirements = [CanReachRegion(data.regions[technologies[parent]["region"]].label)
-                        for parent in technology["parents"]]
-        requirements.extend(resource_rules[resource] for resource in research_costs[technology_id])
+        sources = routes[technology_id]
         if "quest_reward" in technology:
-            requirements.append(CanReachLocation(technology["quest_reward"]))
-        if technology_id in reveal_locations:
-            requirements.append(CanReachLocation(reveal_locations[technology_id]))
-        if technology_id in quest_unlocks:
-            requirements.append(CanReachLocation(quest_unlocks[technology_id]))
-        if technology_id in book_purchases:
-            requirements.append(CanBuy(technology["recipe_item"]))
-        if technology_id in book_regions:
-            requirements.append(CanReachRegion(book_regions[technology_id]))
+            sources.append(CanReachLocation(technology["quest_reward"]))
+        # Reveal, parent and point requirements apply only to manual research.
+        if technology.get("manual_research") or not {"quest_unlock", "quest_reward", "recipe_item"} & technology.keys():
+            requirements = [CanReachRegion(data.regions[technologies[parent]["region"]].label)
+                            for parent in technology["parents"]]
+            requirements.extend(resource_rules[resource] for resource in research_costs[technology_id])
+            if technology_id in reveal_locations:
+                requirements.append(CanReachLocation(reveal_locations[technology_id]))
+            sources.append(And(*requirements))
         world.set_rule(world.get_entrance(f"{tree_region.label} -> {tech_region.label}"),
-                       And(*requirements))
+                       Or(*sources))
 
     for branch_key, event_key in unlock_sources["branches"].items():
         branch = data.regions[branch_key].label

@@ -16,23 +16,36 @@
     "EVENT_DIG_GIVE_HONEY_FOR_RECIPE": ["Desert"],
     "EVENT_GYPSY_BARON_GIVE_SILVER_FISH_FILLETS": ["Fish shish kebab"],
     "EVENT_KREZVOLD_COMPLETE_SLIME_QUEST": ["Jelly"],
+    "EVENT_SMILER_APPEARS": ["soul_sins_1"],
+    "EVENT_REFUGEE_TANNER_ARRANGE_LIVESTOCK": ["tech_bag_alchemy", "tech_bag_farming", "tech_bag_fishing"],
+    "EVENT_REFUGEE_COFFIN_MAKER_GIVE_GOLD_STEEL_CHISELS": ["Advanced gravestones", "Advanced gravestones II"],
+    "EVENT_REFUGEE_COOK_BUILD_BEEHIVES": ["Vegetable set", "Milk processing", "In Lentil We Trust", "Honey cake"]
+  },
+  "quest_locations": {
+    "LOCATION_FARMER_ASK_ABOUT_FARMING": ["Vegetable dishes"],
+    "LOCATION_LIGHTHOUSE_KEEPER_ASK_ABOUT_FISH_DISHES": ["Fish"],
+    "LOCATION_THE_VILLAGE_LOOK_AT_EGGS": ["French cuisine"]
+  },
+  "branches": {
+    "REGION_TECH_TREE_SPIRITUALISM": "EVENT_SMILER_APPEARS"
+  },
+  "book_regions": {
+    "REGION_CELLAR": ["2min"],
+    "REGION_THE_DEAD_HORSE_UPSTAIRS": ["Alcohol cook"]
+  },
+  "book_purchases": ["Sweet baking", "Pies", "Vegetable bowl", "Fish delicous"],
+  "book_quests": {
     "EVENT_TEODORO_GROW_CAMP_TO_ELEVEN_RESIDENTS": ["tech_bag_universal"],
-    "EVENT_TEODORO_BUILD_OBSERVATION_TOWER": ["tech_bag_universal_big"],
-    "EVENT_REFUGEE_TANNER_BUILD_FARM_FENCE": ["tech_bag_alchemy", "tech_bag_farming", "tech_bag_fishing", "tech_bag_tools"],
+    "EVENT_TEODORO_BUILD_OBSERVATION_TOWER": ["tech_bag_universal_big"]
+  },
+  "refugee_books": {
+    "EVENT_REFUGEE_TANNER_BUILD_FARM_FENCE": ["tech_bag_farming", "tech_bag_fishing", "tech_bag_tools"],
     "EVENT_REFUGEE_TANNER_ARRANGE_LIVESTOCK": ["tech_bag_potions", "tech_bag_builder", "tech_bag_food"],
     "EVENT_REFUGEE_COFFIN_MAKER_OPEN_SHOP": ["Advanced gravestones"],
     "EVENT_REFUGEE_COFFIN_MAKER_BUILD_WORKPLACE": ["Advanced gravestones II", "Stone statues"],
     "EVENT_REFUGEE_COFFIN_MAKER_GIVE_GOLD_STEEL_CHISELS": ["Marble statues", "Marble fences"],
     "EVENT_REFUGEE_COOK_BUILD_KITCHEN": ["Simple snacks"],
     "EVENT_REFUGEE_COOK_UPGRADE_KITCHEN": ["Vegetable set", "Milk processing", "In Lentil We Trust"],
-    "EVENT_REFUGEE_COOK_BUILD_BEEHIVES": ["Patties", "Cheese dishes", "Jelly desserts", "Honey cake"]
-  },
-  "branches": {
-    "REGION_TECH_TREE_SPIRITUALISM": "EVENT_SMILER_APPEARS"
-  },
-  "book_purchases": ["Sweet baking", "Pies", "Vegetable bowl", "Fish delicous"],
-  "book_regions": {
-    "REGION_CELLAR": ["2min"],
-    "REGION_THE_DEAD_HORSE_UPSTAIRS": ["Alcohol cook"]
+    "EVENT_REFUGEE_COOK_BUILD_BEEHIVES": ["Patties", "Cheese dishes", "Jelly desserts"]
   }
 }
