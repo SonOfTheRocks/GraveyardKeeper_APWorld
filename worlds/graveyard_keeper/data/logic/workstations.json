@@ -175,9 +175,13 @@
 
   "CRAFTING_STATION_STONE_CUTTER": {
     "regions": [
-      "REGION_WORKYARD"
+      "REGION_WORKYARD",
+      "REGION_QUARRY"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_QUARRY_BUILD_DESK",
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_STONE_CUTTER",
     "materials_required": [
       "ITEM_FLITCH"
@@ -187,7 +191,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_STONE_CUTTER_2",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -199,7 +205,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_FURNACE",
     "materials_required": [
       "ITEM_FLITCH",
@@ -210,7 +218,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_FURNACE_2",
     "materials_required": [
       "ITEM_A_PIECE_OF_STONE",
@@ -222,7 +232,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_FURNACE_3",
     "materials_required": [
       "ITEM_A_PIECE_OF_STONE",
@@ -234,7 +246,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_WOODEN_ANVIL",
     "materials_required": [
       "ITEM_WOOD_BILLET"
@@ -244,7 +258,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ANVIL",
     "materials_required": [
       "ITEM_IRON_INGOT"
@@ -254,7 +270,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ANVIL_2",
     "materials_required": [
       "ITEM_IRON_INGOT",
@@ -265,7 +283,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CARPENTERS_WORKBENCH",
     "materials_required": [
       "ITEM_FLITCH",
@@ -276,7 +296,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CARPENTERS_WORKBENCH_2",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -289,7 +311,10 @@
       "REGION_WORKYARD",
       "REGION_CELLAR"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CELLAR_BUILD_DESK",
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_VINE_PRESS",
     "materials_required": [
       "ITEM_FLITCH",
@@ -301,7 +326,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_SAWHORSE",
     "materials_required": [
       "ITEM_WOODEN_STICK"
@@ -311,7 +338,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CIRCULAR_SAW",
     "materials_required": [
       "ITEM_COMPLEX_IRON_PARTS",
@@ -323,7 +352,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CHOPPING_SPOT",
     "materials_required": [
       "ITEM_WOOD_BILLET"
@@ -333,7 +364,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_POTTERS_WHEEL",
     "materials_required": [
       "ITEM_FLITCH",
@@ -345,7 +378,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_PAPER_PRESS",
     "materials_required": [
       "ITEM_FLITCH",
@@ -357,7 +392,9 @@
     "regions": [
       "REGION_WORKYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_WORKYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_JEWELRY_TABLE",
     "materials_required": [
       "ITEM_JOINTING",
@@ -388,7 +425,7 @@
 
   "CRAFTING_STATION_PREPARATION_PLACE": {
     "regions": [
-      "REGION_MORTUARY"
+      "REGION_MORGUE"
     ],
     "crafting_stations": [],
     "recipe_required": "",
@@ -396,9 +433,11 @@
   },
   "CRAFTING_STATION_PREPARATION_PLACE_2": {
     "regions": [
-      "REGION_MORTUARY"
+      "REGION_MORGUE"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_MORGUE_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_PREPARATION_PLACE_2",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -408,9 +447,11 @@
   },
   "CRAFTING_STATION_EMBALMING_TABLE": {
     "regions": [
-      "REGION_MORTUARY"
+      "REGION_MORGUE"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_MORGUE_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_EMBALMING_TABLE",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -420,9 +461,11 @@
   },
   "CRAFTING_STATION_EMBALMING_TABLE_2": {
     "regions": [
-      "REGION_MORTUARY"
+      "REGION_MORGUE"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_MORGUE_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_EMBALMING_TABLE_2",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -432,9 +475,11 @@
   },
   "CRAFTING_STATION_RESURRECTION_TABLE": {
     "regions": [
-      "REGION_MORTUARY"
+      "REGION_MORGUE"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_MORGUE_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_RESURRECTION_TABLE",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -446,7 +491,9 @@
     "regions": [
       "REGION_SOULS_ROOM"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ORGAN_WORKBENCH",
     "materials_required": [
       "ITEM_FLITCH",
@@ -458,7 +505,9 @@
     "regions": [
       "REGION_SOULS_ROOM"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_WALL_CREMATORIUM",
     "materials_required": [
       "ITEM_COMPLEX_IRON_PARTS",
@@ -483,6 +532,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_EXTRACTOR"
     ],
     "recipe_required": "ITEM_BP_SOUL_EXTRACTOR_2",
@@ -497,6 +549,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_EXTRACTOR_2"
     ],
     "recipe_required": "ITEM_BP_SOUL_EXTRACTOR_3",
@@ -533,6 +588,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_HEALER"
     ],
     "recipe_required": "ITEM_BP_EXTENSION_HEALING_FROM_PRIDE",
@@ -546,6 +604,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_HEALER"
     ],
     "recipe_required": "ITEM_BP_EXTENSION_HEALING_FROM_WRATH",
@@ -559,6 +620,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_HEALER"
     ],
     "recipe_required": "ITEM_BP_EXTENSION_HEALING_FROM_GLUTTONY",
@@ -572,6 +636,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_HEALER"
     ],
     "recipe_required": "ITEM_BP_EXTENSION_HEALING_FROM_SLOTH",
@@ -585,6 +652,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_HEALER"
     ],
     "recipe_required": "ITEM_BP_EXTENSION_HEALING_FROM_LUST",
@@ -598,6 +668,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_HEALER"
     ],
     "recipe_required": "ITEM_BP_EXTENSION_HEALING_FROM_ENVY",
@@ -611,6 +684,9 @@
       "REGION_SOULS_ROOM"
     ],
     "crafting_stations": [
+      "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK"
+    ],
+    "required_stations": [
       "CRAFTING_STATION_SOUL_HEALER"
     ],
     "recipe_required": "ITEM_BP_HUMAN_SOUL_HEALING",
@@ -642,7 +718,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ALCHEMY_WORKBENCH",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -654,7 +732,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ALCHEMY_WORKBENCH_2",
     "materials_required": [
       "ITEM_JOINTING",
@@ -666,7 +746,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_HAND_MIXER",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -678,7 +760,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ALCHEMY_MILL",
     "materials_required": [
       "ITEM_A_POLISHED_BRICK_OF_STONE",
@@ -690,7 +774,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_DISTILLATION_CUBE",
     "materials_required": [
       "ITEM_A_PIECE_OF_STONE",
@@ -701,7 +787,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_DISTILLATION_CUBE_2",
     "materials_required": [
       "ITEM_A_PIECE_OF_STONE",
@@ -713,7 +801,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CHURCH_WORKBENCH",
     "materials_required": [
       "ITEM_FLITCH",
@@ -725,7 +815,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_DESK",
     "materials_required": [
       "ITEM_FLITCH",
@@ -736,7 +828,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_DESK_2",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -748,7 +842,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_PRINTING_PRESS",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -760,7 +856,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_PRINTING_PRESS_2",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -772,7 +870,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_RANDOM_TEXT_GENERATOR",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -784,7 +884,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_ALCHEMY_DECOMPOSER",
     "materials_required": [
       "ITEM_A_POLISHED_BRICK_OF_STONE",
@@ -796,7 +898,9 @@
     "regions": [
       "REGION_ALCHEMY_LAB"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ALCHEMY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_ALCHEMY_WORKBENCH",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -809,7 +913,9 @@
     "regions": [
       "REGION_ORCHARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ORCHARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_PLACE_FOR_THE_BERRY_BUSH",
     "materials_required": [
       "ITEM_BERRY_BUSH_SEEDLING",
@@ -821,7 +927,9 @@
     "regions": [
       "REGION_ORCHARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_ORCHARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_PLACE_FOR_THE_APPLE_TREE",
     "materials_required": [
       "ITEM_APPLE_TREE_SEEDLING",
@@ -834,7 +942,9 @@
     "regions": [
       "REGION_KITCHEN_GARDEN"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_KITCHEN_GARDEN_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_EMPTY_GARDEN_BED",
     "materials_required": []
   },
@@ -842,7 +952,9 @@
     "regions": [
       "REGION_KITCHEN_GARDEN"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_KITCHEN_GARDEN_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_GARDEN_BED_WITH_STICKS",
     "materials_required": [
       "ITEM_WOODEN_STICK"
@@ -852,7 +964,9 @@
     "regions": [
       "REGION_KITCHEN_GARDEN"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_KITCHEN_GARDEN_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_COMPOST_HEAP",
     "materials_required": [
       "ITEM_WOODEN_STICK"
@@ -862,7 +976,9 @@
     "regions": [
       "REGION_KITCHEN_GARDEN"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_KITCHEN_GARDEN_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_FARM",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -899,7 +1015,9 @@
     "regions": [
       "REGION_VINEYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_VINEYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_VINE_TRELLIS",
     "materials_required": [
       "ITEM_WOODEN_STICK"
@@ -909,7 +1027,9 @@
     "regions": [
       "REGION_VINEYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_VINEYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_VINEYARD",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -946,7 +1066,7 @@
     "regions": [
       "REGION_APIARY"
     ],
-    "crafting_stations": [],
+    "crafting_stations": ["CRAFTING_STATION_APIARY_BUILD_DESK"],
     "recipe_required": "ITEM_BP_BEEHIVE",
     "materials_required": [
       "ITEM_FLITCH",
@@ -958,7 +1078,9 @@
     "regions": [
       "REGION_CELLAR"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CELLAR_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_BREWING_STAND",
     "materials_required": [
       "ITEM_A_PIECE_OF_STONE",
@@ -969,7 +1091,9 @@
     "regions": [
       "REGION_CELLAR"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CELLAR_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_WINE_MAKING_BARREL",
     "materials_required": [
       "ITEM_FLITCH",
@@ -981,7 +1105,9 @@
     "regions": [
       "REGION_CELLAR"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CELLAR_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ALCOHOL_DISTILLER",
     "materials_required": [
       "ITEM_A_PIECE_OF_STONE",
@@ -993,7 +1119,9 @@
     "regions": [
       "REGION_CELLAR"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CELLAR_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_FERMENTATION_BARREL",
     "materials_required": [
       "ITEM_FLITCH",
@@ -1004,7 +1132,9 @@
     "regions": [
       "REGION_CELLAR"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CELLAR_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_BREWERY",
     "materials_required": [
       "ITEM_A_PIECE_OF_STONE",
@@ -1016,7 +1146,9 @@
     "regions": [
       "REGION_CELLAR"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CELLAR_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_WINERY",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -1037,7 +1169,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CONFESSIONAL",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -1049,7 +1183,9 @@
     "regions": [
       "REGION_CREMATORIUM"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CREMATORIUM_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_PLACE_FOR_BURNING_CORPSES",
     "materials_required": [
       "ITEM_WOOD_BILLET"
@@ -1072,7 +1208,9 @@
     "regions": [
       "REGION_QUARRY"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_QUARRY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_STONE_QUARRY",
     "materials_required": [
       "ITEM_FLITCH",
@@ -1084,7 +1222,9 @@
     "regions": [
       "REGION_QUARRY"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_QUARRY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_MARBLE_QUARRY",
     "materials_required": [
       "ITEM_FLITCH",
@@ -1096,7 +1236,9 @@
     "regions": [
       "REGION_QUARRY"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_QUARRY_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_ZOMBIE_ORE_MINE",
     "materials_required": [
       "ITEM_FLITCH",

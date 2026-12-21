@@ -1,0 +1,47 @@
+{
+  "CRAFTING_STATION_APIARY_BUILD_DESK": {
+    "region": "REGION_APIARY",
+    "materials_required": ["ITEM_WOODEN_PLANK", "ITEM_SIMPLE_IRON_PARTS", "ITEM_CLEAN_PAPER"],
+    "required_technologies": ["The domestication of bees"]
+  },
+  "CRAFTING_STATION_ALCHEMY_BUILD_DESK": {
+    "region": "REGION_ALCHEMY_LAB"
+  },
+  "CRAFTING_STATION_CELLAR_BUILD_DESK": {
+    "region": "REGION_CELLAR"
+  },
+  "CRAFTING_STATION_CHURCH_BUILD_DESK": {
+    "region": "REGION_CHURCH",
+    "required_quests": ["EVENT_CHURCH_OPEN"]
+  },
+  "CRAFTING_STATION_CREMATORIUM_BUILD_DESK": {
+    "region": "REGION_CREMATORIUM"
+  },
+  "CRAFTING_STATION_GRAVEYARD_BUILD_DESK": {
+    "region": "REGION_OLD_GRAVEYARD"
+  },
+  "CRAFTING_STATION_KITCHEN_GARDEN_BUILD_DESK": {
+    "region": "REGION_KITCHEN_GARDEN",
+    "required_item": "ITEM_GARDEN_CERTIFICATE"
+  },
+  "CRAFTING_STATION_MORGUE_BUILD_DESK": {
+    "region": "REGION_MORGUE",
+    "materials_required": ["ITEM_FLITCH", "ITEM_SIMPLE_IRON_PARTS"]
+  },
+  "CRAFTING_STATION_ORCHARD_BUILD_DESK": {
+    "region": "REGION_ORCHARD"
+  },
+  "CRAFTING_STATION_QUARRY_BUILD_DESK": {
+    "region": "REGION_QUARRY"
+  },
+  "CRAFTING_STATION_SOULS_ROOM_BUILD_DESK": {
+    "region": "REGION_SOULS_ROOM"
+  },
+  "CRAFTING_STATION_VINEYARD_BUILD_DESK": {
+    "region": "REGION_VINEYARD",
+    "required_quests": ["EVENT_INQUISITOR_ATTEND_SECOND_BURNING"]
+  },
+  "CRAFTING_STATION_WORKYARD_BUILD_DESK": {
+    "region": "REGION_WORKYARD"
+  }
+}

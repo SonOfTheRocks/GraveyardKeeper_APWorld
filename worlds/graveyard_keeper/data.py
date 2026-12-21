@@ -4,9 +4,9 @@ import orjson
 from typing import List, Dict, Union, Any, Tuple, Set
 
 from BaseClasses import ItemClassification
-from worlds.graveyard_keeper.models import DLCType, EventData, RegionData, LocationData, ItemData, VendorData, \
+from .models import DLCType, EventData, RegionData, LocationData, ItemData, VendorData, \
     RecipeData, UnlockData, GraveyardKeeperData, ReverseItemData, QualityRecipeData, SimpleRecipeData, QuestEventData, \
-    HappinessData, AreaPointData
+    HappinessData, AreaPointData, BuildDeskRecipeData
 
 CRAFTING_REGION_KEY = "REGION_CRAFTING"
 CRAFTING_EVENT_PREFIX = "EVENT_CAN_GET_"
@@ -257,9 +257,26 @@ def load_recipes() -> Dict[str, List[RecipeData]]:
                     frozenset(workstation_recipe["crafting_stations"]),
                     recipe_required,
                     frozenset(workstation_recipe["materials_required"]),
-                    frozenset(workstation_recipe["regions"])
+                    frozenset(workstation_recipe["regions"]),
+                    required_stations=frozenset(workstation_recipe.get("required_stations", ())),
                 )
             ]
+
+    for desk_key, desk in load_json_data("logic/build_desks.json").items():
+        if desk_key in all_recipes:
+            raise ValueError(f"Duplicate build desk recipe for {desk_key!r}")
+        all_recipes[desk_key] = [
+            BuildDeskRecipeData(
+                desk_key,
+                0,
+                frozenset(),
+                desk.get("required_item"),
+                frozenset(desk.get("materials_required", ())),
+                frozenset({desk["region"]}),
+                frozenset(desk.get("required_quests", ())),
+                frozenset(desk.get("required_technologies", ())),
+            )
+        ]
 
     return all_recipes
 

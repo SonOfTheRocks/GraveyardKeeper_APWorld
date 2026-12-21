@@ -5,8 +5,8 @@ from __future__ import annotations
 from functools import cache
 from typing import Collection, TYPE_CHECKING
 
-from ..data import data
-from ..models import RecipeData
+from ..data import data, load_json_data
+from ..models import BuildDeskRecipeData, DLCType, QuestEventData, RecipeData
 
 if TYPE_CHECKING:
     from ..world import GraveyardKeeperWorld
@@ -44,7 +44,27 @@ def recipe_requirements_are_available(
             for workstation in recipe.workstations
         )
     )
-    return has_recipe_unlock and has_all_ingredients and has_any_workstation
+    has_required_stations = all(station in available_item_keys for station in recipe.required_stations)
+    return has_recipe_unlock and has_all_ingredients and has_any_workstation and has_required_stations
+
+
+@cache
+def _technology_dlcs() -> dict[str, DLCType]:
+    return {
+        key: data.regions[technology["region"]].dlc
+        for key, technology in load_json_data("technologies.json").items()
+    }
+
+
+def build_desk_is_enabled(recipe: BuildDeskRecipeData, allowed_dlcs: set[DLCType]) -> bool:
+    return (
+        all(data.regions[key].dlc in allowed_dlcs for key in recipe.regions)
+        and all(_technology_dlcs()[key] in allowed_dlcs for key in recipe.required_technologies)
+        and all(
+            not isinstance(event, QuestEventData) or event.dlc in allowed_dlcs
+            for event in (data.events[key] for key in recipe.required_quests)
+        )
+    )
 
 
 @cache
@@ -134,7 +154,8 @@ def get_option_acquirable_item_keys(world: GraveyardKeeperWorld) -> frozenset[st
         newly_available = {
             key for key in pending - available
             if any(
-                recipe_requirements_are_available(recipe, available)
+                (not isinstance(recipe, BuildDeskRecipeData) or build_desk_is_enabled(recipe, allowed_dlcs))
+                and recipe_requirements_are_available(recipe, available)
                 for recipe in data.recipes.get(key, ())
             ) or any(substitute in available for substitute in get_higher_quality_substitutes(key))
         }
