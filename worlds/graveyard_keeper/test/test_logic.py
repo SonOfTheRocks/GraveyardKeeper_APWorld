@@ -460,12 +460,9 @@ class TestCalculateGraveyardPoints(unittest.TestCase):
         state = FakeState([])
         result = get_max_possible_graveyard_points(state, world)
 
-        self.assertEqual(1594 + 840 + 48 + 2, result)
-        # see https://graveyardkeeper.fandom.com/wiki/The_Graveyard#Maximum_Rating
-        # + 10 more per grave (84 graves)
-        # + 6 more per columbarium (replaced by grave, 8 columbariums)
-        # + 1 for longer lawns occupying freed space from shrinking columbariums to graves (2 lawns can be stretched)
-        # = 840 + 48 + 2
+        # 92 graves, nine lanterns, nine short lawns or flagstones,
+        # two long lawns in the lower corners, the statue, and the stone fence.
+        self.assertEqual(92 * 26 + 9 * 4 + 9 * 3 + 2 * 4 + 5 + 20, result)
 
 
 '''

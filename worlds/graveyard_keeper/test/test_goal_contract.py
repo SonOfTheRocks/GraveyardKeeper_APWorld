@@ -15,11 +15,12 @@ from .test_progression import ALL_DLCS, generate_worlds
 DLC_COMBINATIONS = list(product((False, True), repeat=3))
 
 
-def test_clamped_graveyard_goal_can_be_filled_and_completed():
-    multiworld = generate_worlds(ALL_DLCS | {"goal": 1, "graveyard_goal_rating": 2484})
+@pytest.mark.parametrize(("dlcs", "effective_rating"), ((ALL_DLCS, 2488), ({}, 1258)))
+def test_graveyard_goal_can_be_filled_and_completed(dlcs, effective_rating):
+    multiworld = generate_worlds(dlcs | {"goal": 1, "graveyard_goal_rating": 2488})
     world = multiworld.worlds[1]
     world.generate_basic()
-    assert 0 < world.options.graveyard_goal_rating.value < 2484
+    assert world.fill_slot_data()["graveyard_goal_rating"] == effective_rating
     distribute_items_restrictive(multiworld)
     assert not multiworld.get_unfilled_locations(1)
     assert multiworld.can_beat_game()
@@ -38,7 +39,7 @@ def test_graveyard_goal_accepts_boundary_and_clamps_larger_targets(dlcs, caplog)
     options = dict(zip(ALL_DLCS, dlcs)) | {"goal": 1}
     probe = generate_worlds(options).worlds[1]
     maximum = GraveyardPointCalculator(probe.multiworld.get_all_state(), probe).calculate()
-    assert 500 <= maximum < 2484
+    assert maximum == (2488 if options["better_save_soul"] else 1594 if options["game_of_crone"] else 1258)
 
     reachable = generate_worlds(options | {"graveyard_goal_rating": maximum}).worlds[1]
     reachable.generate_basic()
@@ -46,7 +47,8 @@ def test_graveyard_goal_accepts_boundary_and_clamps_larger_targets(dlcs, caplog)
     assert not caplog.records
     assert reachable.multiworld.completion_condition[1](reachable.multiworld.get_all_state())
 
-    for requested in (maximum + 1, 2484):
+    over_limit_targets = {maximum + 1, 2488} if maximum < 2488 else set()
+    for requested in sorted(over_limit_targets):
         capped = generate_worlds(options | {"graveyard_goal_rating": requested}).worlds[1]
         capped.generate_basic()
         assert capped.options.graveyard_goal_rating.value == maximum
@@ -72,10 +74,10 @@ def test_zero_graveyard_goal_preserves_rating_check_for_every_dlc_combination(dl
 @pytest.mark.parametrize("dlcs", DLC_COMBINATIONS)
 def test_portal_goal_ignores_an_unreachable_graveyard_target(dlcs):
     world = generate_worlds(dict(zip(ALL_DLCS, dlcs)) | {
-        "goal": 0, "graveyard_goal_rating": 2484,
+        "goal": 0, "graveyard_goal_rating": 2488,
     }).worlds[1]
     world.generate_basic()
-    assert world.fill_slot_data()["graveyard_goal_rating"] == 2484
+    assert world.fill_slot_data()["graveyard_goal_rating"] == 2488
     assert world.multiworld.completion_condition[1](world.multiworld.get_all_state())
 
 

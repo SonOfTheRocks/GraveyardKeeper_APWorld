@@ -68,7 +68,11 @@ The original scene's `World/ZONES/Graveyard_Buildzone/graveyard_buildzone` and
 `graveyard_buildzone_2` colliders confirm the small corner areas and the
 8 x 10, 7 x 10, 8 x 6, 7 x 6 and 15 x 6 main rectangles. The eastern side
 provides the original nine patches; the received document enables the western
-nine. Mirror configurations and their regression scores remain unchanged.
+nine. The two upper outer patches on the west side allow two 3-point pavestones
+or lawns alongside six graves and a lantern. The two outer lower corners each
+hold four graves and a 4-point lawn. With Better Save Soul, 92 graves at 26
+points, nine lanterns, nine 3-point decorations, two 4-point lawns, the statue
+and the stone fence add up to 2488.
 
 This is the best score among the authored layouts, not a new exhaustive packing
 solver. The previous layout assumption of cleared vegetation is retained:
@@ -92,15 +96,11 @@ An older Graveyard seed without `graveyard_goal_rating` must be regenerated;
 the client must not silently choose its own target, even when the shared-data
 version matches. Older Portal slots do not require this key.
 
-The option's accepted input range remains 0–2484. Not every value is reachable
-with every DLC combination under the current authored layouts and corpse model.
-After every player's item pool, rules and entrances exist, `generate_basic`
-collects all available items and sweeps only reachable events. An unreachable
-Graveyard target is reduced to the modeled reachable maximum before item placement
-or output. A warning logs the requested and effective targets, player and selected
-DLCs. Both the completion rule and the rating serialized to the client use the
-effective target. The modeled maximum describes
-the implemented model, not an exhaustive proof of the native game's maximum.
+The option accepts 0–2488. After every player's item pool, rules and entrances
+exist, `generate_basic` collects the available items and sweeps reachable events.
+It reduces an unreachable target to the modeled maximum before item placement
+and logs the player, selected DLCs, requested rating and effective rating. Both
+the completion rule and slot data use the effective target.
 
 The supported Archipelago core starts at 0.6.9, the version against which the
 Rule Builder behavior and generation tests are verified. Older cores are not

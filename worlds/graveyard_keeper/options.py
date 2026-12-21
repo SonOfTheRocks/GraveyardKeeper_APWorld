@@ -32,7 +32,7 @@ class GraveyardGoalRating(Range):
     """
     display_name = "Graveyard Goal Rating"
     range_start = 0
-    range_end = 2484
+    range_end = 2488
     default = 500
 
 
