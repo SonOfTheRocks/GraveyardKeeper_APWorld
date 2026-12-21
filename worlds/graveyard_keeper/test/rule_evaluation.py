@@ -127,6 +127,7 @@ def _build_acquisition_graph() -> dict[str, tuple[AcquisitionEdge, ...]]:
         for recipe in recipes:
             dependencies = [
                 *((workstation, "workstation") for workstation in recipe.workstations),
+                *((station, "required station") for station in recipe.required_stations),
                 *((ingredient, "ingredient") for ingredient in recipe.ingredients),
             ]
             if recipe.required_recipe_item:
@@ -313,7 +314,7 @@ def find_acquisition_cycle(
 
     next_stack = (*stack, item_key)
     for recipe in data.recipes.get(item_key, ()):
-        dependencies = [*recipe.workstations, *recipe.ingredients]
+        dependencies = [*recipe.workstations, *recipe.required_stations, *recipe.ingredients]
         if recipe.required_recipe_item:
             dependencies.append(recipe.required_recipe_item)
         for dependency in dependencies:

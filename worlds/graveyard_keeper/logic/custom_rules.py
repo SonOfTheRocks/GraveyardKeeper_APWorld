@@ -11,11 +11,12 @@ from ..data import data, CRAFTING_EVENT_PREFIX, load_json_data
 from ..options import VendorLogic
 from ..regions import enabled_dlcs
 from ..models import (
+    BuildDeskRecipeData,
     RecipeData,
     QualityRecipeData,
     CraftingGroup, HappinessData,
 )
-from .acquisition import get_higher_quality_substitutes, get_vendor_item_keys
+from .acquisition import build_desk_is_enabled, get_higher_quality_substitutes, get_vendor_item_keys
 
 if TYPE_CHECKING:
     from ..world import GraveyardKeeperWorld
@@ -43,6 +44,18 @@ class CanCraftRecipe(GKRule, game="Graveyard Keeper"):
     def _instantiate(self, world: "GraveyardKeeperWorld") -> Rule.Resolved:
         requirements: list[Rule] = []
 
+        if isinstance(self.recipe, BuildDeskRecipeData):
+            if not build_desk_is_enabled(self.recipe, enabled_dlcs(world)):
+                return False_().resolve(world)
+            requirements.extend(CanReachRegion(data.regions[key].label) for key in self.recipe.regions)
+            requirements.extend(CanGet(key) for key in sorted(self.recipe.required_quests))
+            if self.recipe.required_technologies:
+                technologies = load_json_data("technologies.json")
+                requirements.extend(
+                    CanReachRegion(data.regions[technologies[key]["region"]].label)
+                    for key in sorted(self.recipe.required_technologies)
+                )
+
         if self.recipe.required_recipe_item:
             recipe_key, _ = resolve_item_key(self.recipe.required_recipe_item)
             if data.items[recipe_key].dlc not in enabled_dlcs(world):
@@ -51,9 +64,11 @@ class CanCraftRecipe(GKRule, game="Graveyard Keeper"):
         if self.recipe.workstations:
             workstation_requirement = Or(*(
                 CanGet(workstation)
-                for workstation in self.recipe.workstations
+                for workstation in sorted(self.recipe.workstations)
             ))
             requirements.append(workstation_requirement)
+
+        requirements.extend(CanGet(station) for station in sorted(self.recipe.required_stations))
 
         if self.recipe.required_recipe_item:
             requirements.append(CanGet(self.recipe.required_recipe_item))

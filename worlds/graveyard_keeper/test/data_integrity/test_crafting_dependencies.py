@@ -1,6 +1,7 @@
 import unittest
 
 from ...data import data
+from ...logic.acquisition import get_structurally_acquirable_item_keys
 from ...models import QuestEventData
 from ..rule_evaluation import find_acquisition_cycle, find_all_acquisition_cycle_groups
 
@@ -25,12 +26,17 @@ class TestCraftingDependencies(unittest.TestCase):
             f"{diagnostics}",
         )
 
-    def test_quest_crafting_requirements_have_no_dependency_cycles(self):
+    def test_quest_crafting_requirements_have_no_blocking_dependency_cycles(self):
+        # A quest can use an independent recipe even if another recipe loops
+        # through a downstream product (e.g. paper -> apiary -> wax -> paint).
+        obtainable = get_structurally_acquirable_item_keys()
         affected_requirements: dict[tuple[str, ...], list[str]] = {}
         for event_key, event in data.events.items():
             if not isinstance(event, QuestEventData):
                 continue
             for item_key in event.required_craft_items:
+                if item_key in obtainable:
+                    continue
                 cycle = find_acquisition_cycle(item_key)
                 if cycle is None:
                     continue

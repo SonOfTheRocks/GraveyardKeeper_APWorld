@@ -64,8 +64,10 @@
     "regions": [
       "REGION_OLD_GRAVEYARD"
     ],
-    "crafting_stations": [],
-    "recipe_required": "ITEM_BP_PLACE_FOR_LANTERN",
+    "crafting_stations": [
+      "CRAFTING_STATION_GRAVEYARD_BUILD_DESK"
+    ],
+    "recipe_required": "ITEM_BP_LANTERN",
     "materials_required": [
       "ITEM_A_PIECE_OF_STONE",
       "ITEM_SIMPLE_IRON_PARTS",
@@ -76,7 +78,9 @@
     "regions": [
       "REGION_OLD_GRAVEYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_GRAVEYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_WOODEN_PRAYER_STATION",
     "materials_required": [
       "ITEM_FLITCH",
@@ -88,7 +92,9 @@
     "regions": [
       "REGION_OLD_GRAVEYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_GRAVEYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_STONE_PRAYER_STATION",
     "materials_required": [
       "ITEM_A_POLISHED_BRICK_OF_STONE",
@@ -100,7 +106,9 @@
     "regions": [
       "REGION_OLD_GRAVEYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_GRAVEYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_STONE_COLUMBARIUM",
     "materials_required": [
       "ITEM_WOODEN_BEAM",
@@ -112,7 +120,9 @@
     "regions": [
       "REGION_OLD_GRAVEYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_GRAVEYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_MARBLE_COLUMBARIUM",
     "materials_required": [
       "ITEM_A_POLISHED_BRICK_OF_MARBLE",
@@ -148,7 +158,9 @@
     "regions": [
       "REGION_OLD_GRAVEYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_GRAVEYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_LAWN",
     "materials_required": [
       "ITEM_PEAT",
@@ -159,7 +171,9 @@
     "regions": [
       "REGION_OLD_GRAVEYARD"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_GRAVEYARD_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_MARBLE_FLAGSTONES",
     "materials_required": [
       "ITEM_A_PIECE_OF_MARBLE"
@@ -182,7 +196,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CANDELABRA_1",
     "materials_required": [
       "ITEM_SIMPLE_IRON_PARTS"
@@ -192,7 +208,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CANDELABRA_1",
     "materials_required": [
       "ITEM_SIMPLE_IRON_PARTS"
@@ -202,7 +220,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CANDELABRA_2",
     "materials_required": [
       "ITEM_SIMPLE_IRON_PARTS",
@@ -213,7 +233,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CANDELABRA_2",
     "materials_required": [
       "ITEM_SIMPLE_IRON_PARTS",
@@ -224,7 +246,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CANDELABRA_3",
     "materials_required": [
       "ITEM_COMPLEX_IRON_PARTS",
@@ -235,7 +259,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CANDELABRA_3",
     "materials_required": [
       "ITEM_COMPLEX_IRON_PARTS",
@@ -246,7 +272,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CHURCH_BENCH",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -257,7 +285,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_SOFT_CHURCH_BENCH",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -269,7 +299,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CONFESSIONAL",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -280,7 +312,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_CONFESSIONAL_2",
     "materials_required": [
       "ITEM_WOODEN_PLANK",
@@ -292,7 +326,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_WOODEN_CHURCH_SHINRE",
     "materials_required": [
       "ITEM_WOODEN_BEAM",
@@ -304,7 +340,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_STONE_CHURCH_SHRINE",
     "materials_required": [
       "ITEM_WOODEN_BEAM",
@@ -316,7 +354,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_INCENSE_BURNER",
     "materials_required": [
       "ITEM_A_POLISHED_BRICK_OF_STONE",
@@ -327,7 +367,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_INCENSE_BURNER_2",
     "materials_required": [
       "ITEM_SIMPLE_IRON_PARTS",
@@ -339,7 +381,9 @@
     "regions": [
       "REGION_CHURCH"
     ],
-    "crafting_stations": [],
+    "crafting_stations": [
+      "CRAFTING_STATION_CHURCH_BUILD_DESK"
+    ],
     "recipe_required": "ITEM_BP_STAINED_GLASS_WINDOW",
     "materials_required": [
       "ITEM_GLASS",

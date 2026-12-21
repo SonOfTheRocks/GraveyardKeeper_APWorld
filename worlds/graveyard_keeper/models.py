@@ -142,6 +142,7 @@ class RecipeData(ABC):
     required_recipe_item: str
     ingredients: FrozenSet[str]
     regions: FrozenSet[str]
+    required_stations: FrozenSet[str] = field(default_factory=frozenset, kw_only=True)
 
     @property
     @abstractmethod
@@ -158,6 +159,8 @@ class SimpleRecipeData(RecipeData):
             required_recipe_item: str,
             ingredients: FrozenSet[str],
             regions: FrozenSet[str],
+            *,
+            required_stations: FrozenSet[str] = frozenset(),
     ) -> None:
         super().__init__(
             name,
@@ -165,12 +168,19 @@ class SimpleRecipeData(RecipeData):
             workstations,
             required_recipe_item,
             ingredients,
-            regions
+            regions,
+            required_stations=required_stations,
         )
 
     @property
     def is_quality(self):
         return False
+
+
+@dataclass
+class BuildDeskRecipeData(SimpleRecipeData):
+    required_quests: FrozenSet[str]
+    required_technologies: FrozenSet[str]
 
 
 class QualityRecipeData(RecipeData):

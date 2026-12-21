@@ -92,19 +92,14 @@ class TestChurchRating(TestCase):
         for key in CHURCH_UPGRADES.values():
             self.assertIn(data.events[key].item_label, dependencies)
 
-    def test_furniture_needs_blueprint_and_each_material(self):
+    def test_furniture_needs_build_desk_blueprint_and_each_material(self):
         for key in CHURCH_RATING["furniture"]:
             with self.subTest(furniture=key):
                 recipe, = data.recipes[key]
                 self.assertEqual(frozenset({"REGION_CHURCH"}), recipe.regions)
                 rules = CanCraftRecipe(recipe).resolve(FakeWorld())
-                inputs = [recipe.required_recipe_item, *recipe.ingredients]
-                labels = {}
-                for item in inputs:
-                    # Ownership items use their progressive stage; materials use obtainable events.
-                    resolved = resolve_item_labels(item) if item == recipe.required_recipe_item else {
-                        (data.events[CRAFTING_EVENT_PREFIX + item].item_label, 1)}
-                    labels[item] = dict(resolved)
+                inputs = ["CRAFTING_STATION_CHURCH_BUILD_DESK", recipe.required_recipe_item, *recipe.ingredients]
+                labels = {item: dict(resolve_item_labels(item)) for item in inputs}
                 all_counts = {name: count for values in labels.values() for name, count in values.items()}
                 self.assertTrue(rules(FakeState(counts=all_counts)))
                 for missing, values in labels.items():

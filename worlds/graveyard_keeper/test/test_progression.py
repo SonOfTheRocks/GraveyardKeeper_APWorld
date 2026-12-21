@@ -109,6 +109,24 @@ def test_progressive_recipe_stages_share_the_required_classification():
     assert all(item.advancement for item in copies)
 
 
+def test_apiary_repair_and_beehive_are_independently_reachable_without_vendors():
+    multiworld = generate_worlds({"vendor_logic": 0})
+    world = multiworld.worlds[1]
+    blueprint = data.items["ITEM_BP_BEEHIVE"].label
+    desk = data.events[CRAFTING_EVENT_PREFIX + "CRAFTING_STATION_APIARY_BUILD_DESK"]
+    hive = data.events[CRAFTING_EVENT_PREFIX + "CRAFTING_STATION_BEE_HIVE"]
+    state = CollectionState(multiworld)
+    for item in multiworld.itempool:
+        if item.name != blueprint:
+            state.collect(item, prevent_sweep=True)
+    state.sweep_for_advancements()
+    assert state.has(desk.item_label, 1)
+    assert not state.has(hive.item_label, 1)
+    state.collect(world.create_item(blueprint), prevent_sweep=True)
+    state.sweep_for_advancements()
+    assert state.has(hive.item_label, 1)
+
+
 @pytest.mark.parametrize("option", ("start_inventory", "start_inventory_from_pool"))
 def test_start_inventory_is_reclassified_and_still_supplies_required_recipes(option):
     required = data.items["ITEM_BP_PROGRESSIVE_FURNACE"].label
