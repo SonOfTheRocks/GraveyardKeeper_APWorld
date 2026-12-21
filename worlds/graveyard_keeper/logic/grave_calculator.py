@@ -149,7 +149,9 @@ class GravePointCalculator:
 
         if self._has("ITEM_LEARN_EXTRACT_FAT") and not self._can_craft("ITEM_MODIFIED_FAT"):
             white += 1; red -= 1
-        if self._has("ITEM_LEARN_EXTRACT_BLOOD") and not self._can_craft("ITEM_MODIFIED_BLOOD"):
+        if self._can_craft("ITEM_MODIFIED_BLOOD"):
+            white += 3
+        elif self._has("ITEM_LEARN_EXTRACT_BLOOD"):
             white += 1; red -= 1
 
         _injection("ITEM_LYE_INJECTION", +1, +1)

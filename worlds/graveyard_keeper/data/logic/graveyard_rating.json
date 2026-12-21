@@ -59,6 +59,11 @@
         },
         {
           "grave": 6,
+          "lawn 2x4": 2,
+          "lantern": 1
+        },
+        {
+          "grave": 6,
           "lawn 2x6": 1,
           "lantern": 1
         },
@@ -218,6 +223,11 @@
         },
         {
           "columbarium": 4
+        },
+        {
+          "grave": 6,
+          "lawn 2x4": 2,
+          "lantern": 1
         },
         {
           "grave": 6,
