@@ -865,13 +865,11 @@
   },
 
   "EVENT_BISHOP_MEET": {
-    "comment": "Flow: after first flesh, on_skull_talk_autopsi leads through Gerry's forced shovel and first-burial tutorial; npc_bishop intro then enables donat_box.bishop_intro, whose dialogue drops the starting axe. The introduction also unlocks Grave plate and the Bishop portrait, sets met_bishop and in_tutorial=0, and starts bishop_5_qual. The donation-box axe is therefore folded into this forced tutorial event rather than modeled as a separate quest event.",
+    "comment": "After first flesh and burial, the active npc_bishop intro researches Grave plate, unlocks the Bishop portrait and sets take_tools_from_grave_chest at node 407 (runtime 162). That tool access reports the existing third tutorial check. If the Bishop leaves before his introduction, going_home instead enables donat_box.bishop_intro, whose axe drop reports the same check. Both routes set met_bishop and open the tutorial progression.",
     "location_label": "Meet the Bishop",
     "item_label": "Met the Bishop",
     "dlc": "BASE_GAME",
-    "required_quests": [
-      "EVENT_TUTORIAL_GET_FIRST_FLESH"
-    ],
+    "required_quests": ["EVENT_TUTORIAL_GET_FIRST_FLESH"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
