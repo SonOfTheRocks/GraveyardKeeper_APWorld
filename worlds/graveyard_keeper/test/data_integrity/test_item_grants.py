@@ -82,6 +82,7 @@ class TestItemGrants(unittest.TestCase):
             {"red", "green", "blue"},
             {grant["color"] for grant in research_grants.values()},
         )
+        self.assertEqual({25}, {grant["amount"] for grant in research_grants.values()})
 
     def test_list_grant_fields_contain_only_unique_strings(self):
         list_fields = {
