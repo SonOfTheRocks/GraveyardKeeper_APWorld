@@ -382,27 +382,6 @@ class TestResearchSources(GraveyardKeeperTestBase):
                 for check in checks:
                     self.assertTrue(self.world.get_location(check).can_reach(all_items), check)
 
-    def test_book_and_dialogue_are_independent_routes_to_each_shared_check(self):
-        catalogue = load_json_data('technologies.json')
-        source_data = load_json_data('logic/technology_unlock_sources.json')
-        rescue = data.events['EVENT_TEODORO_RECEIVE_RESEARCH_BOOKS'].location_label
-        book_requirements = {tech: data.events[event].location_label
-                             for event, techs in source_data['refugee_books'].items() for tech in techs}
-        dialogue_requirements = {tech: data.events[event].location_label
-                                 for event, techs in source_data['quests'].items() for tech in techs}
-        for tech, definition in catalogue.items():
-            if not (definition.get('quest_unlock') and definition.get('recipe_item')):
-                continue
-            region = data.regions[definition['region']]
-            tree = data.regions[region.connections[0]]
-            rule = self.world.get_entrance(f'{tree.label} -> {region.label}').access_rule
-            quest, book = dialogue_requirements[tech], book_requirements[tech]
-            for reachable, expected in ((set(), False), ({quest}, True), ({book}, False),
-                                        ({rescue}, False), ({book, rescue}, True)):
-                with self.subTest(technology=tech, reachable=reachable):
-                    state = CollectionState(self.multiworld)
-                    with patch.object(state, 'can_reach_location', side_effect=lambda name, player: name in reachable):
-                        self.assertEqual(expected, rule(state))
 
     def test_journalist_can_be_bought_or_researched_by_vagner(self):
         rule = self.world.get_entrance('Book Writing -> Journalist').access_rule
@@ -429,3 +408,56 @@ class TestResearchSources(GraveyardKeeperTestBase):
             self.assertFalse(rule(state))
         with patch.object(state, 'can_reach_region', return_value=True):
             self.assertTrue(rule(state))
+
+    def test_missable_camp_research_is_only_in_logic_after_the_ending(self):
+        catalogue = load_json_data('technologies.json')
+        sources = load_json_data('logic/technology_unlock_sources.json')
+        optional_camp_sources = {
+            tech_id for category in ('quests', 'refugee_books')
+            for event, tech_ids in sources[category].items()
+            if event.startswith('EVENT_REFUGEE_') for tech_id in tech_ids
+        }
+        marked = {tech_id for tech_id, definition in catalogue.items() if definition.get('campfire_research')}
+        self.assertEqual(optional_camp_sources, marked)
+        self.assertEqual(20, len(marked))
+
+        ending = data.events['EVENT_COMPLETE_GAME_OF_CRONE'].location_label
+        camp = data.regions['REGION_REFUGEE_CAMP'].label
+        early_sources = {
+            data.events[event].location_label for category in ('quests', 'refugee_books')
+            for event, tech_ids in sources[category].items() if marked.intersection(tech_ids)
+        }
+        early_sources.add(data.events['EVENT_TEODORO_RECEIVE_RESEARCH_BOOKS'].location_label)
+        for tech_id in marked:
+            definition = catalogue[tech_id]
+            region = data.regions[definition['region']]
+            tree = data.regions[region.connections[0]]
+            rule = self.world.get_entrance(f'{tree.label} -> {region.label}').access_rule
+            self.assertEqual(3, len(definition['locations']))
+            for in_camp, reachable, expected in (
+                (True, early_sources, False),
+                (False, {ending}, False),
+                (True, {ending}, True),
+            ):
+                with self.subTest(technology=tech_id, in_camp=in_camp, reachable=reachable):
+                    state = CollectionState(self.multiworld)
+                    with patch.object(state, 'can_reach_location', side_effect=lambda name, player: name in reachable), \
+                         patch.object(state, 'can_reach_region', side_effect=lambda name, player: in_camp and name == camp):
+                        self.assertEqual(expected, rule(state))
+
+    def test_mandatory_camp_recipe_books_remain_in_logic_before_the_ending(self):
+        catalogue = load_json_data('technologies.json')
+        ending = data.events['EVENT_COMPLETE_GAME_OF_CRONE'].location_label
+        for tech_id, quest in (
+            ('tech_bag_universal', 'EVENT_TEODORO_GROW_CAMP_TO_ELEVEN_RESIDENTS'),
+            ('tech_bag_universal_big', 'EVENT_TEODORO_BUILD_OBSERVATION_TOWER'),
+        ):
+            source = data.events[quest].location_label
+            region = data.regions[catalogue[tech_id]['region']]
+            tree = data.regions[region.connections[0]]
+            rule = self.world.get_entrance(f'{tree.label} -> {region.label}').access_rule
+            for reachable, expected in ((source, True), (ending, False)):
+                with self.subTest(technology=tech_id, reachable=reachable):
+                    state = CollectionState(self.multiworld)
+                    with patch.object(state, 'can_reach_location', side_effect=lambda name, player: name == reachable):
+                        self.assertEqual(expected, rule(state))

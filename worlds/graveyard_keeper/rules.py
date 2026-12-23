@@ -99,13 +99,15 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
     routes = {technology_id: [] for technology_id in technologies}
     for technology_id in unlock_sources["book_purchases"]:
         routes[technology_id].append(CanBuy(technologies[technology_id]["recipe_item"]))
-    rescued_books = CanReachLocation(data.events["EVENT_TEODORO_RECEIVE_RESEARCH_BOOKS"].location_label)
+    campfire = And(
+        CanReachRegion(data.regions["REGION_REFUGEE_CAMP"].label),
+        CanReachLocation(data.events["EVENT_COMPLETE_GAME_OF_CRONE"].location_label),
+    )
     for category, definitions, reach in (
         ("quests", data.events, lambda event: CanReachLocation(event.location_label)),
         ("quest_locations", data.locations, lambda location: CanReachLocation(location.label)),
         ("book_regions", data.regions, lambda region: CanReachRegion(region.label)),
         ("book_quests", data.events, lambda event: CanReachLocation(event.location_label)),
-        ("refugee_books", data.events, lambda event: And(rescued_books, CanReachLocation(event.location_label))),
     ):
         for source_key, technology_ids in unlock_sources[category].items():
             source_rule = reach(definitions[source_key])
@@ -122,6 +124,12 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
         if tech_region.label not in active_regions:
             continue
         tree_region = data.regions[tech_region.connections[0]]
+        entrance = world.get_entrance(f"{tree_region.label} -> {tech_region.label}")
+        # Camp dialogues and books can award these checks early. Their guaranteed
+        # source for item placement is the campfire after the shared finale.
+        if technology.get("campfire_research"):
+            world.set_rule(entrance, campfire)
+            continue
         sources = routes[technology_id]
         if "quest_reward" in technology:
             sources.append(CanReachLocation(technology["quest_reward"]))
@@ -133,8 +141,7 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
             if technology_id in reveal_locations:
                 requirements.append(CanReachLocation(reveal_locations[technology_id]))
             sources.append(And(*requirements))
-        world.set_rule(world.get_entrance(f"{tree_region.label} -> {tech_region.label}"),
-                       Or(*sources))
+        world.set_rule(entrance, Or(*sources))
 
     for branch_key, event_key in unlock_sources["branches"].items():
         branch = data.regions[branch_key].label
@@ -359,4 +366,3 @@ def get_happiness(npc: str, state: CollectionState, world: GraveyardKeeperWorld)
         amount = int(key.split("_")[-1])
         happiness += count * amount
     return happiness
-
