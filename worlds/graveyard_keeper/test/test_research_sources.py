@@ -31,12 +31,13 @@ class TestResearchSources(GraveyardKeeperTestBase):
         locations = [location for location in self.multiworld.get_locations(self.player)
                      if location.address is not None]
         names = {location.name for location in locations}
-        self.assertEqual(833, len(locations))
+        self.assertEqual(825, len(locations))
         self.assertEqual(len(locations), len(self.multiworld.itempool))
         for technology in load_json_data('technologies.json').values():
             expected = set(technology['locations']) & active_research_locations()
             self.assertEqual(expected, set(technology['locations']) & names)
         self.assertEqual(26, sum('recipe_item' in value for value in load_json_data('technologies.json').values()))
+
 
     def test_public_location_definitions_match_the_actual_checks(self):
         generated = {location.name for location in self.multiworld.get_locations(self.player)
@@ -50,19 +51,22 @@ class TestResearchSources(GraveyardKeeperTestBase):
     def test_quest_roots_and_descendants_require_the_native_quest_source(self):
         technologies = load_json_data('technologies.json')
         # Steel also requires blue points, so use a red-only child to isolate Iron.
-        for root, descendant in [('First slice', 'Hardspares'), ('Iron', 'Primitive forging')]:
+        for root, descendant, quest in (
+            ('First slice', 'Hardspares', 'EVENT_TUTORIAL_ENTER_MORGUE_WITH_CORPSE'),
+            ('Iron', 'Primitive forging', 'EVENT_KREZVOLD_ASK_ABOUT_METAL_ORE'),
+        ):
             with self.subTest(root=root):
-                state = self.multiworld.get_all_state().copy()
+                source = data.events[quest].location_label
                 region = data.regions[technologies[descendant]['region']].label
-                source = technologies[root]['quest_reward']
-                reward_key = next(key for key, value in data.locations.items() if value.label == source)
-                event = next(value for value in data.events.values()
-                             if reward_key in getattr(value, 'rewards', ()))
-                event_item = self.world.get_location(event.location_label).item
-                state.remove(event_item)
-                self.assertFalse(state.can_reach(region, 'Region', self.player))
-                state.collect(event_item, prevent_sweep=True)
-                self.assertTrue(state.can_reach(region, 'Region', self.player))
+                all_items = self.multiworld.get_all_state()
+                self.assertTrue(all_items.can_reach(region, 'Region', self.player))
+                state = CollectionState(self.multiworld)
+                state.prog_items = {player: items.copy() for player, items in all_items.prog_items.items()}
+                original_reach = state.can_reach_location
+                with patch.object(state, 'can_reach_location',
+                                  side_effect=lambda name, player: name != source and original_reach(name, player)):
+                    self.assertFalse(state.can_reach(region, 'Region', self.player))
+
 
     def test_recipe_books_are_not_gated_by_obsolete_group_items(self):
         state = CollectionState(self.multiworld)
@@ -102,9 +106,10 @@ class TestResearchSources(GraveyardKeeperTestBase):
         state = CollectionState(self.multiworld)
         state.collect(self.world.create_item('Extract: Flesh'), prevent_sweep=True)
         state.sweep_for_advancements()
-        self.assertTrue(self.world.get_location('Tutorial - Enter Morgue with Corpse').can_reach(state))
+        self.assertTrue(self.world.get_location('First Slice - Unlock 1').can_reach(state))
         self.assertFalse(self.world.get_location('Softspares - Unlock 1').can_reach(state))
         self.assertFalse(self.world.get_location('Anatomy 2 - Unlock 1').can_reach(state))
+
 
     def test_red_and_green_research_each_require_their_own_repeatable_source(self):
         state = self.multiworld.get_all_state().copy()
@@ -261,7 +266,8 @@ class TestResearchSources(GraveyardKeeperTestBase):
     def test_gerrys_return_checks_require_bishop_tutorial_and_tavern(self):
         gerry = data.events['EVENT_GERRY_RETURN_FROM_VILLAGE']
         event = self.world.get_location(gerry.location_label)
-        checks = [self.world.get_location(f'Gerry Reward - Come back from the village ({i})') for i in (1, 2)]
+        checks = [self.world.get_location(name) for tech_id in ('Gathering', 'Bread')
+                  for name in load_json_data('technologies.json')[tech_id]['locations']]
         tavern = data.regions['REGION_THE_DEAD_HORSE'].label
 
         for can_extract, visited_tavern in ((False, False), (False, True), (True, False), (True, True)):
@@ -278,15 +284,17 @@ class TestResearchSources(GraveyardKeeperTestBase):
                     for check in checks:
                         self.assertEqual(expected, check.can_reach(state), check.name)
 
+
     def test_horadric_can_discuss_the_stamp_and_give_the_letter_before_first_flesh(self):
         state = CollectionState(self.multiworld)
         state.sweep_for_advancements()
         self.assertFalse(state.has('Extract: Flesh', self.player))
         letter = data.locations['LOCATION_HORADRIC_REWARD_GET_BLACKSMITH_LETTER'].label
         self.assertTrue(self.world.get_location(letter).can_reach(state))
-        for index in (1, 2):
-            check = self.world.get_location(f'Gerry Reward - Come back from the village ({index})')
-            self.assertFalse(check.can_reach(state))
+        for technology in ('Gathering', 'Bread'):
+            for name in load_json_data('technologies.json')[technology]['locations']:
+                self.assertFalse(self.world.get_location(name).can_reach(state))
+
 
     def test_cellar_trunk_checks_are_available_before_gerrys_introduction(self):
         # TutorialAccessPolicy bypasses the client's key_to_cellar door check.
@@ -461,3 +469,32 @@ class TestResearchSources(GraveyardKeeperTestBase):
                     state = CollectionState(self.multiworld)
                     with patch.object(state, 'can_reach_location', side_effect=lambda name, player: name == reachable):
                         self.assertEqual(expected, rule(state))
+
+    def test_research_only_dialogues_generate_just_their_three_checks(self):
+        catalogue = load_json_data('technologies.json')
+        for tech_id, dialogue, region_key, event_key in (
+            ('Vegetable dishes', 'Farmer - Ask about farming', 'REGION_WHEAT_FARM', None),
+            ('Fish', 'Lighthouse Keeper - Ask about fish dishes', 'REGION_LIGHTHOUSE', None),
+            ('French cuisine', 'The Village - Look at Eggs', 'REGION_THE_VILLAGE', None),
+            ('Gathering', 'Gerry Reward - Come back from the village (1)', None, 'EVENT_GERRY_RETURN_FROM_VILLAGE'),
+            ('Bread', 'Gerry Reward - Come back from the village (2)', None, 'EVENT_GERRY_RETURN_FROM_VILLAGE'),
+            ('First slice', 'Tutorial - Enter Morgue with Corpse', None, 'EVENT_TUTORIAL_ENTER_MORGUE_WITH_CORPSE'),
+            ('Grave plate', 'Tutorial - Talk to Bishop (1)', None, 'EVENT_BISHOP_MEET'),
+            ('Iron', 'Krezvold Reward - Ask about metal ore', None, 'EVENT_KREZVOLD_ASK_ABOUT_METAL_ORE'),
+        ):
+            with self.subTest(technology=tech_id):
+                self.assertNotIn(dialogue, self.world.location_name_to_id)
+                definition = catalogue[tech_id]
+                self.assertEqual(3, len(definition['locations']))
+                for name in definition['locations']:
+                    self.assertIsNotNone(self.world.get_location(name).address)
+                region = data.regions[definition['region']]
+                tree = data.regions[region.connections[0]]
+                rule = self.world.get_entrance(f'{tree.label} -> {region.label}').access_rule
+                source_region = data.regions[region_key].label if region_key else None
+                source_event = data.events[event_key].location_label if event_key else None
+                for reachable in (False, True):
+                    state = CollectionState(self.multiworld)
+                    with patch.object(state, 'can_reach_region', side_effect=lambda name, player: reachable and name == source_region), \
+                         patch.object(state, 'can_reach_location', side_effect=lambda name, player: reachable and name == source_event):
+                        self.assertEqual(reachable, rule(state))

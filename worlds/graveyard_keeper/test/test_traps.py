@@ -53,14 +53,14 @@ def test_only_specific_traps_exist_in_the_public_contract():
 
 
 def test_current_item_and_location_ids_are_deterministic():
-    # v11 removes only Berserk (Poison), ID 12; all surviving item IDs retain
-    # their existing assignments. The location snapshot pins the active checks
-    # and their addresses with shared data version 22.
+    # Version 24 removes eight research-only dialogue checks and compacts
+    # the remaining location addresses in their original order.
+    ids = GraveyardKeeperWorld.location_name_to_id
+    assert sorted(ids.values()) == list(range(1, len(ids) + 1))
     mappings = (
         ({item.label: ITEM_NAME_TO_ID[item.label] for item in data.items.values() if item.classification != ItemClassification.trap},
          "e15d33dbfb7c799f263f01a270d4ee512b77427d208e2cbb5395e320fb18ee55"),
-        (GraveyardKeeperWorld.location_name_to_id,
-         "63909a56060e603becc83e094bf7be59d15b45f733c881600416eeef81b8730b"),
+        (ids, "1d886fa9ba4b65079b1567e5aa2e16ed31d9d0ebd6e26f3362e87775a72ae5b8"),
     )
     for mapping, expected in mappings:
         serialized = json.dumps(mapping, sort_keys=True, separators=(",", ":")).encode()

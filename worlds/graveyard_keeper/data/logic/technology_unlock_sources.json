@@ -1,5 +1,8 @@
 {
   "quests": {
+    "EVENT_TUTORIAL_ENTER_MORGUE_WITH_CORPSE": ["First slice"],
+    "EVENT_BISHOP_MEET": ["Grave plate"],
+    "EVENT_KREZVOLD_ASK_ABOUT_METAL_ORE": ["Iron"],
     "EVENT_CLOTHO_MEET": ["The Beginning Of Alchemy"],
     "EVENT_CLOTHO_GIVE_SILVER_PUMPKIN": ["Vegetable soups"],
     "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE": ["The idea of the tree", "The idea of the stone"],
@@ -21,10 +24,10 @@
     "EVENT_REFUGEE_COFFIN_MAKER_GIVE_GOLD_STEEL_CHISELS": ["Advanced gravestones", "Advanced gravestones II"],
     "EVENT_REFUGEE_COOK_BUILD_BEEHIVES": ["Vegetable set", "Milk processing", "In Lentil We Trust", "Honey cake"]
   },
-  "quest_locations": {
-    "LOCATION_FARMER_ASK_ABOUT_FARMING": ["Vegetable dishes"],
-    "LOCATION_LIGHTHOUSE_KEEPER_ASK_ABOUT_FISH_DISHES": ["Fish"],
-    "LOCATION_THE_VILLAGE_LOOK_AT_EGGS": ["French cuisine"]
+  "dialogue_regions": {
+    "REGION_WHEAT_FARM": ["Vegetable dishes"],
+    "REGION_LIGHTHOUSE": ["Fish"],
+    "REGION_THE_VILLAGE": ["French cuisine"]
   },
   "branches": {
     "REGION_TECH_TREE_SPIRITUALISM": "EVENT_SMILER_APPEARS"

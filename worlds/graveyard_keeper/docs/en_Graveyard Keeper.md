@@ -10,15 +10,16 @@ client versions, and install every DLC enabled in your seed. The client currentl
 supports Graveyard Keeper on Windows with BepInEx 5.x x64.
 
 Every research node awards three checks together, through manual research, a
-recipe book or a direct quest unlock. First Slice, Grave Plate and Iron also award
-their existing quest rewards. Miss Chain's four recipe books follow the vendor
+recipe book or a direct quest unlock. Miss Chain's four recipe books follow the vendor
 logic option. Simple and Tasty is available for free in the cellar trunk.
-When a node has two research sources, either source awards its checks once.
+When a node has multiple research sources, the first one awards its checks.
 In Game of Crone, Teodoro offers research books after the refugee rescue,
 based on your progress with the camp Cook, Tanner, and Coffin Maker.
 After collecting the ending reward on any route, return to the campfire and
-choose **Reflect on the fate of the refugees** to research remaining optional
-camp technologies. Placement logic counts these checks after the ending.
+choose **Reflect on the fate of the refugees** to research any remaining
+technologies that could otherwise be lost when the refugees leave.
+Seed generation counts those checks as reachable once the ending reward
+is available and you can return to the camp.
 
 Research that costs points requires a repeatable source of each listed color.
 The logic counts sawing flitch for red, making berry juice or preparing flour
@@ -42,7 +43,7 @@ wood and stone to start the calendar for the Merchant and Inquisitor visits.
 The logic counts the church as the repeatable money source for buying citizen
 status and repaying the Merchant's loan.
 
-To earn Gerry's village-return rewards, visit the tavern after the Bishop
+To research Gathering and Bread with Gerry, visit the tavern after the Bishop
 sends you there, then return to Gerry. Horadric can discuss the stamp or give
 the blacksmith letter on an earlier visit.
 
