@@ -498,3 +498,27 @@ class TestResearchSources(GraveyardKeeperTestBase):
                     with patch.object(state, 'can_reach_region', side_effect=lambda name, player: reachable and name == source_region), \
                          patch.object(state, 'can_reach_location', side_effect=lambda name, player: reachable and name == source_event):
                         self.assertEqual(reachable, rule(state))
+
+    def test_astrologer_turn_ins_require_introduction_and_the_keepers_journal(self):
+        state = CollectionState(self.multiworld)
+        tools = data.items['ITEM_RESTORATION_TOOLS'].label
+        state.collect(self.world.create_item(tools), prevent_sweep=True)
+        state.sweep_for_advancements()
+        skull_check = self.world.get_location(data.events['EVENT_ASTROLOGER_GET_ASTROLOGER_SKULL'].location_label)
+        tools_check = self.world.get_location(data.events['EVENT_ASTROLOGER_GET_RESTORATION_TOOLS'].location_label)
+        self.assertFalse(skull_check.can_reach(state))
+        self.assertFalse(tools_check.can_reach(state))
+
+        # A fresh state with every AP item except the journal still cannot
+        # reach the acid or restoration-tools dialogues.
+        journal = data.items['ITEM_KEEPERS_JOURNAL'].label
+        state = CollectionState(self.multiworld)
+        for item in self.multiworld.itempool:
+            if item.name != journal:
+                state.collect(item, prevent_sweep=True)
+        state.sweep_for_advancements()
+        self.assertTrue(skull_check.can_reach(state))
+        for quest in ('EVENT_ASTROLOGER_GET_RESTORATION_TOOLS', 'EVENT_ASTROLOGER_GET_ASTROLOGER_ACID'):
+            check = self.world.get_location(data.events[quest].location_label)
+            self.assertFalse(check.can_reach(state), quest)
+            self.assertTrue(check.can_reach(self.multiworld.get_all_state()), quest)

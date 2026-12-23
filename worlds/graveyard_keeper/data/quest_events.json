@@ -40,10 +40,7 @@
     "location_label": "Talk to Gerry after returning from the village",
     "item_label": "Talked to Gerry after returning from the village",
     "dlc": "BASE_GAME",
-    "required_quests": [
-      "EVENT_TUTORIAL_FINISH",
-      "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"
-    ],
+    "required_quests": ["EVENT_TUTORIAL_FINISH", "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
@@ -1101,12 +1098,23 @@
     "rewards": ["LOCATION_BISHOP_REWARD_HAND_OVER_PORTAL_ARTIFACT"]
   },
 
+  "EVENT_ASTROLOGER_MEET": {
+    "comment": "npc_astrologer:36 refuses interaction while first_time is zero. Gerry's crafting_skull_3:149:option:2 and Vagner's npc_actor:17:option:3 both enable the Astrologer's intro interaction. npc_astrologer:338 then reaches node 349, which sets first_time=1. These free conversations and the introduction are folded into this rewardless event. Vagner is available after the tutorial; the weekly Astrologer visit also requires the calendar started by the Bishop.",
+    "location_label": "Hear about the Astrologer and introduce yourself",
+    "item_label": "Heard about the Astrologer and introduced yourself",
+    "dlc": "BASE_GAME",
+    "required_quests": ["EVENT_TUTORIAL_FINISH", "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"],
+    "required_happiness": [],
+    "required_quest_items": [],
+    "required_craft_items": [],
+    "rewards": []
+  },
   "EVENT_ASTROLOGER_GET_ASTROLOGER_SKULL": {
-    "comment": "Get skull for 10 relation",
+    "comment": "npc_astrologer:44:option:1 takes a skull for 10 relation. The introduction must have set first_time=1 before the dialogue menu opens.",
     "location_label": "Get Astrologer a skull",
     "item_label": "Got Astrologer a skull",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_TUTORIAL_FINISH"],
+    "required_quests": ["EVENT_ASTROLOGER_MEET"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": ["ITEM_SKULL"],
@@ -1135,22 +1143,22 @@
     "rewards": ["LOCATION_ASTROLOGER_REWARD_GET_ASTROLOGER_KEEPERS_JOURNAL"]
   },
   "EVENT_ASTROLOGER_GET_ASTROLOGER_ACID": {
-    "comment": "give acid, get 10 relation",
+    "comment": "npc_astrologer:234 unlocks @astrologer_acid after the Keeper's Journal turn-in. npc_astrologer:44:option:3 then takes acid for 10 relation.",
     "location_label": "Get Astrologer acid",
     "item_label": "Got Astrologer acid",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_TUTORIAL_FINISH"],
+    "required_quests": ["EVENT_ASTROLOGER_GET_ASTROLOGER_KEEPERS_JOURNAL"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": ["ITEM_ACID"],
     "rewards": ["LOCATION_ASTROLOGER_REWARD_GET_ASTROLOGER_ACID"]
   },
   "EVENT_ASTROLOGER_GET_RESTORATION_TOOLS": {
-    "comment": "give restoration tools, get 10 relation",
+    "comment": "The Keeper's Journal dialogue enables @astrologer_about_tools. Its free follow-up dialogue at npc_astrologer:507:option:1 reaches node 524, enabling @astrologer_tools. Only then can npc_astrologer:44:option:4 take restoration_instrument for 10 relation.",
     "location_label": "Get Astrologer restoration tools",
     "item_label": "Got Astrologer restoration tools",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_TUTORIAL_FINISH"],
+    "required_quests": ["EVENT_ASTROLOGER_GET_ASTROLOGER_KEEPERS_JOURNAL"],
     "required_happiness": [],
     "required_quest_items": ["ITEM_RESTORATION_TOOLS"],
     "required_craft_items": [],
@@ -1230,7 +1238,7 @@
     "location_label": "Ask Astrologer about mill fix",
     "item_label": "Asked Astrologer about mill fix",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_MILLER_ASK_TO_FIX_MILL"],
+    "required_quests": ["EVENT_MILLER_ASK_TO_FIX_MILL", "EVENT_ASTROLOGER_MEET"],
     "required_happiness": ["ASTROLOGER_60"],
     "required_quest_items": [],
     "required_craft_items": [],
@@ -1654,7 +1662,7 @@
     "location_label": "Ask Astrologer to help rescue Vagner",
     "item_label": "Asked Astrologer to help rescue Vagner",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_MS_CHARM_GIVE_SONG_LYRICS"],
+    "required_quests": ["EVENT_MS_CHARM_GIVE_SONG_LYRICS", "EVENT_ASTROLOGER_MEET"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
@@ -2163,12 +2171,8 @@
     "location_label": "Ask Krezvold where to find metal ore",
     "item_label": "Asked Krezvold where to find metal ore",
     "dlc": "BASE_GAME",
-    "required_quests": [
-      "EVENT_KREZVOLD_GIVE_BLACKSMITH_LETTER"
-    ],
-    "required_happiness": [
-      "KREZVOLD_10"
-    ],
+    "required_quests": ["EVENT_KREZVOLD_GIVE_BLACKSMITH_LETTER"],
+    "required_happiness": ["KREZVOLD_10"],
     "required_quest_items": [],
     "required_craft_items": [],
     "rewards": []
@@ -3539,7 +3543,7 @@
     "location_label": "Ask the Astrologer about his day",
     "item_label": "Asked the Astrologer about his day",
     "dlc": "BETTER_SAVE_SOUL",
-    "required_quests": ["EVENT_EURIC_HEAL_WRATH_AND_GLUTTONY"],
+    "required_quests": ["EVENT_EURIC_HEAL_WRATH_AND_GLUTTONY", "EVENT_ASTROLOGER_MEET"],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": ["ITEM_SIN_SHARD"],

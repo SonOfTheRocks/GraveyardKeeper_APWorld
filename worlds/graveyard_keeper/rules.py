@@ -283,7 +283,7 @@ def set_all_location_rules(world: GraveyardKeeperWorld) -> None:
     )
     world.set_rule(
         world.get_location(data.locations["LOCATION_ASTROLOGER_REWARD_ASK_ABOUT_HIS_DAY"].label),
-        build_collection_rule("ITEM_SIN_SHARD")
+        CanComplete("EVENT_ASTROLOGER_CHARGE_SLOTH_SHARD")
     )
     world.set_rule(
         world.get_location(data.locations["LOCATION_MS_CHARM_REWARD_PERSUADE_TO_DANCE"].label),

@@ -1,4 +1,8 @@
 {
+  "npc_astrologer:349": "Introduce yourself to the Astrologer after hearing about him",
+  "npc_astrologer:507:option:1": "Ask the Astrologer about the restoration tools",
+  "crafting_skull_3:149:option:2": "Ask Gerry about the Astrologer",
+  "npc_actor:17:option:3": "Ask Vagner about the Astrologer",
   "autopsi_enter:18": "Enter the morgue with the first corpse",
   "ghost_comes_after_players_sleep:48": "Meet Yorick after the first burial",
   "on_enter_skull_back_zone:28": "Talk to Gerry about gathering after returning from the village",
