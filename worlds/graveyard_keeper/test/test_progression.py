@@ -312,7 +312,7 @@ def test_first_flesh_and_bishop_require_the_extraction_recipe(enable_dlcs):
     multiworld = generate_worlds(dict.fromkeys(ALL_DLCS, enable_dlcs))
     world = multiworld.worlds[1]
     recipe = world.create_item(data.items["ITEM_LEARN_EXTRACT_FLESH"].label)
-    enter_morgue = world.get_location(data.locations["LOCATION_TUTORIAL_REWARD_ENTER_MORGUE_WITH_CORPSE"].label)
+    enter_morgue = world.get_location("First Slice - Unlock 1")
     first_flesh = world.get_location(data.locations["LOCATION_TUTORIAL_REWARD_GET_FIRST_FLESH"].label)
     bishop_checks = [world.get_location(data.locations[key].label)
                      for key in data.events["EVENT_BISHOP_MEET"].rewards]

@@ -40,14 +40,14 @@
     "location_label": "Talk to Gerry after returning from the village",
     "item_label": "Talked to Gerry after returning from the village",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_TUTORIAL_FINISH", "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"],
+    "required_quests": [
+      "EVENT_TUTORIAL_FINISH",
+      "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE"
+    ],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
-    "rewards": [
-      "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_1",
-      "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_2"
-    ]
+    "rewards": []
   },
 
   "EVENT_HORADRIC_NOTICE_FIRST_ONION": {
@@ -95,7 +95,7 @@
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
-    "rewards": ["LOCATION_TUTORIAL_REWARD_ENTER_MORGUE_WITH_CORPSE"]
+    "rewards": []
   },
   "EVENT_TUTORIAL_GET_FIRST_FLESH": {
     "comment": "The first corpse and preparation table are supplied by the tutorial. The randomized First slice check does not teach Extract: Flesh. A successful extraction emits item_flesh, whose one-time quest runs on_skull_talk_autopsi and leads to tutor_cemetery and the first burial.",
@@ -872,12 +872,13 @@
     "location_label": "Meet the Bishop",
     "item_label": "Met the Bishop",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_TUTORIAL_GET_FIRST_FLESH"],
+    "required_quests": [
+      "EVENT_TUTORIAL_GET_FIRST_FLESH"
+    ],
     "required_happiness": [],
     "required_quest_items": [],
     "required_craft_items": [],
     "rewards": [
-      "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_1",
       "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_2",
       "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_3",
       "LOCATION_BISHOP_REWARD_MEET"
@@ -2162,11 +2163,15 @@
     "location_label": "Ask Krezvold where to find metal ore",
     "item_label": "Asked Krezvold where to find metal ore",
     "dlc": "BASE_GAME",
-    "required_quests": ["EVENT_KREZVOLD_GIVE_BLACKSMITH_LETTER"],
-    "required_happiness": ["KREZVOLD_10"],
+    "required_quests": [
+      "EVENT_KREZVOLD_GIVE_BLACKSMITH_LETTER"
+    ],
+    "required_happiness": [
+      "KREZVOLD_10"
+    ],
     "required_quest_items": [],
     "required_craft_items": [],
-    "rewards": ["LOCATION_KREZVOLD_REWARD_ASK_ABOUT_METAL_ORE"]
+    "rewards": []
   },
   "EVENT_KREZVOLD_COMPLETE_SLIME_QUEST": {
     "comment": "Flow: npc_blacksmith:11:option:12 (@blacksmith_2_1e) takes two jelly_slug, awards five simple iron parts, and executes Flow_UnlockTech for Jelly at node 120 (runtime 46). The letter reward's broken sword and whetstone are randomized. Green jelly comes from a slime kill, so its acquisition requires a usable sword. Renewable quantities are intentionally not modeled.",

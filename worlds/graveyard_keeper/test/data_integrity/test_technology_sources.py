@@ -58,7 +58,7 @@ class TestTechnologySources(unittest.TestCase):
         book_routes.extend(sources["book_purchases"])
         self.assertCountEqual(declared_books.keys(), book_routes)
         self.assertEqual({key for key, node in self.catalogue.items() if node.get("quest_unlock")},
-                         {game_id for category in ("quests", "quest_locations")
+                         {game_id for category in ("quests", "dialogue_regions")
                           for group in sources[category].values() for game_id in group})
         reveals = load_json_data("logic/technology_reveals.json")
         self.assertEqual(evidence["reveal"].keys(), {game_id for group in reveals.values() for game_id in group})

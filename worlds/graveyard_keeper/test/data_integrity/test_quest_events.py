@@ -174,10 +174,7 @@ class TestAllQuestEvents(unittest.TestCase):
         finish = data.events["EVENT_TUTORIAL_FINISH"]
 
         self.assertEqual([], list(enter_morgue.required_quests))
-        self.assertEqual(
-            ["LOCATION_TUTORIAL_REWARD_ENTER_MORGUE_WITH_CORPSE"],
-            list(enter_morgue.rewards),
-        )
+        self.assertEqual([], list(enter_morgue.rewards))
         self.assertEqual(
             ["EVENT_TUTORIAL_ENTER_MORGUE_WITH_CORPSE"],
             list(first_flesh.required_quests),
@@ -186,7 +183,6 @@ class TestAllQuestEvents(unittest.TestCase):
         self.assertEqual(["EVENT_TUTORIAL_GET_FIRST_FLESH"], list(meet_bishop.required_quests))
         self.assertEqual(
             {
-                "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_1",
                 "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_2",
                 "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_3",
                 "LOCATION_BISHOP_REWARD_MEET",
@@ -198,8 +194,11 @@ class TestAllQuestEvents(unittest.TestCase):
         morgue = data.regions["REGION_MORGUE"]
         for event in (enter_morgue, first_flesh):
             with self.subTest(event=event.location_label):
-                self.assertIn(event.rewards[0], morgue.locations)
-                self.assertEqual("REGION_MORGUE", data.locations[event.rewards[0]].parent_region)
+                self.assertIn(next(key for key, value in data.events.items() if value is event), morgue.events)
+                for reward in event.rewards:
+                    self.assertIn(reward, morgue.locations)
+                    self.assertEqual("REGION_MORGUE", data.locations[reward].parent_region)
+
 
     def test_mill_fix_conversation_chain_matches_phrase_unlocks(self):
         farmer_event = data.events["EVENT_FARMER_ASK_ABOUT_ALISA"]
@@ -870,7 +869,8 @@ class TestAllQuestEvents(unittest.TestCase):
                 ["EVENT_KREZVOLD_GIVE_BLACKSMITH_LETTER"],
                 list(branch.required_quests),
             )
-            self.assertEqual(1, len(branch.rewards))
+            self.assertEqual([] if branch is ask_ore else ["LOCATION_KREZVOLD_REWARD_KILL_SLIMES"],
+                             list(branch.rewards))
         self.assertEqual(
             [HappinessData("KREZVOLD", 10)],
             list(ask_ore.required_happiness),
@@ -880,6 +880,7 @@ class TestAllQuestEvents(unittest.TestCase):
             ItemClassification.progression,
             data.items["ITEM_KREZVOLD_HAPPINESS_10"].classification,
         )
+
 
     def test_horadric_side_rewards_match_their_interaction_event_sources(self):
         slimes = data.events["EVENT_HORADRIC_COLLECT_SLIME_QUEST_REWARD"]
@@ -1013,7 +1014,7 @@ class TestAllQuestEvents(unittest.TestCase):
         artifact = data.events["EVENT_BISHOP_HAND_OVER_PORTAL_ARTIFACT"]
 
         self.assertEqual(["EVENT_TUTORIAL_GET_FIRST_FLESH"], list(meet.required_quests))
-        self.assertEqual(4, len(meet.rewards))
+        self.assertEqual(3, len(meet.rewards))
         self.assertEqual(["EVENT_BISHOP_MEET"], list(church_open.required_quests))
         self.assertEqual({AreaPointData("OLD_GRAVEYARD", 5)}, set(church_open.required_area_points))
         self.assertEqual(2, len(church_open.rewards))
@@ -1086,6 +1087,7 @@ class TestAllQuestEvents(unittest.TestCase):
         )
         self.assertEqual([HappinessData("BISHOP", 100)], list(artifact.required_happiness))
         self.assertEqual(1, len(artifact.rewards))
+
 
     def test_area_point_requirement_parser_rejects_invalid_values(self):
         for invalid_value in ("SACRIFICE_ZONE", "_20", "SACRIFICE_ZONE_0", "SACRIFICE_ZONE_-1"):

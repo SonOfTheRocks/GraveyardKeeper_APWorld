@@ -24,12 +24,12 @@ class TestTechnologyMapping(unittest.TestCase):
         self.assertEqual(len(all_locations), len(set(all_locations)))
         self.assertEqual(552, len(all_locations))
 
-    def test_tutorial_technologies_have_three_unlocks_and_a_separate_quest_reward(self):
+    def test_tutorial_technologies_have_only_three_unlocks(self):
         for game_id in ("First slice", "Grave plate", "Iron"):
             technology = load_json_data("technologies.json")[game_id]
             self.assertEqual(3, len(technology["locations"]))
-            self.assertNotIn(technology["quest_reward"], technology["locations"])
-            self.assertIn(technology["quest_reward"], {value.label for value in data.locations.values()})
+            self.assertNotIn("quest_reward", technology)
+            self.assertTrue(technology["quest_unlock"])
 
     def test_each_recipe_item_has_three_active_checks(self):
         technologies = load_json_data("technologies.json")
@@ -78,7 +78,7 @@ class TestTechnologyMapping(unittest.TestCase):
         sources = load_json_data("logic/technology_unlock_sources.json")
         reveals = load_json_data("logic/technology_reveals.json")
         mapped = {game_id for group in (reveals, *(sources[category] for category in
-                  ("quests", "quest_locations", "book_regions", "book_quests", "refugee_books")))
+                  ("quests", "dialogue_regions", "book_regions", "book_quests", "refugee_books")))
                   for game_ids in group.values() for game_id in game_ids}
         mapped.update(sources["book_purchases"])
         technologies = load_json_data("technologies.json")

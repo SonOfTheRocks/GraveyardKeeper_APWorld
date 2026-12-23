@@ -105,7 +105,7 @@ def set_all_entrance_rules(world: GraveyardKeeperWorld) -> None:
     )
     for category, definitions, reach in (
         ("quests", data.events, lambda event: CanReachLocation(event.location_label)),
-        ("quest_locations", data.locations, lambda location: CanReachLocation(location.label)),
+        ("dialogue_regions", data.regions, lambda region: CanReachRegion(region.label)),
         ("book_regions", data.regions, lambda region: CanReachRegion(region.label)),
         ("book_quests", data.events, lambda event: CanReachLocation(event.location_label)),
     ):
