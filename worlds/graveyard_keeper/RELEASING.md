@@ -52,8 +52,15 @@ The release title belongs only in GitHub's title field. There is no Validation
 section. Prerelease flags are inferred from the tag suffix; stable tags receive
 neither a prerelease flag nor a testing warning.
 
-The only release download is `graveyard_keeper.apworld`. `build-info.json` and
-generated notes stay in the internal Actions artifact (14-day retention), not in
+The release downloads are `graveyard_keeper.apworld` and `graveyard_keeper.yaml`.
+The YAML is generated with Archipelago's template generator from the tagged
+world's options, including the official option descriptions. Its game and world
+version are checked, and the generator's option parser verifies it before upload.
+Players can set their name and options in this file and submit it for multiworld
+generation. The template is generated anew for each release, not copied from an
+older version.
+
+`build-info.json` and generated notes stay in the internal Actions artifact (14-day retention), not in
 the release's assets. Item/location IDs, slot data and data versions are unchanged
 by release formatting. The shared manifest is the source of the data version.
 
@@ -67,7 +74,7 @@ Published releases cannot be rebuilt; existing assets are never overwritten.
 Formatting regression tests (after the required `python ModuleUpdate.py --yes`):
 
 ```powershell
-python -m unittest discover -s .github/scripts -p test_release_notes.py
+python -m unittest discover -s .github/scripts -p 'test_release_*.py'
 ```
 
 The formatter and its tests are mirrored in the companion client repository;
