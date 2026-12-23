@@ -28,6 +28,7 @@
   ],
   "ITEM_HICCUP_GRASS": [
     {
+      "required_regions": ["REGION_SWAMP"],
       "crafting_stations": [
         "CRAFTING_STATION_FORAGING"
       ],

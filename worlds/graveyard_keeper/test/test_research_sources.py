@@ -315,7 +315,6 @@ class TestResearchSources(GraveyardKeeperTestBase):
             *catalogue['Garden beds']['locations'],
             data.locations['LOCATION_INQUISITOR_REWARD_ATTEND_FIRST_BURNING'].label,
             data.locations['LOCATION_MERCHANT_REWARD_ACCEPT_LOAN'].label,
-            data.locations['LOCATION_MERCHANT_REWARD_HICCUP_CURE'].label,
         ]
         state.sweep_for_advancements()
         for name in names:
@@ -326,6 +325,7 @@ class TestResearchSources(GraveyardKeeperTestBase):
         state.sweep_for_advancements()
         for name in names:
             self.assertTrue(self.world.get_location(name).can_reach(state), name)
+
 
     def test_citizenship_and_loan_repayment_need_a_money_source(self):
         state = CollectionState(self.multiworld)
@@ -522,3 +522,19 @@ class TestResearchSources(GraveyardKeeperTestBase):
             check = self.world.get_location(data.events[quest].location_label)
             self.assertFalse(check.can_reach(state), quest)
             self.assertTrue(check.can_reach(self.multiworld.get_all_state()), quest)
+
+    def test_hiccup_cure_requires_access_to_the_grass_in_the_swamp(self):
+        swamp = data.regions['REGION_SWAMP'].label
+        pickup = self.world.get_location(data.events[CRAFTING_EVENT_PREFIX + 'ITEM_HICCUP_GRASS'].location_label)
+        reward = self.world.get_location(data.locations['LOCATION_MERCHANT_REWARD_HICCUP_CURE'].label)
+        for access in (False, True):
+            with self.subTest(swamp_access=access):
+                state = CollectionState(self.multiworld)
+                for item in self.multiworld.itempool:
+                    state.collect(item, prevent_sweep=True)
+                original_reach = state.can_reach_region
+                with patch.object(state, 'can_reach_region', side_effect=lambda name, player:
+                                  access if name == swamp else original_reach(name, player)):
+                    state.sweep_for_advancements()
+                    self.assertEqual(access, pickup.can_reach(state))
+                    self.assertEqual(access, reward.can_reach(state))

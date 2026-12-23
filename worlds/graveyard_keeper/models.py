@@ -143,6 +143,7 @@ class RecipeData(ABC):
     ingredients: FrozenSet[str]
     regions: FrozenSet[str]
     required_stations: FrozenSet[str] = field(default_factory=frozenset, kw_only=True)
+    required_regions: FrozenSet[str] = field(default_factory=frozenset, kw_only=True)
 
     @property
     @abstractmethod
@@ -161,6 +162,7 @@ class SimpleRecipeData(RecipeData):
             regions: FrozenSet[str],
             *,
             required_stations: FrozenSet[str] = frozenset(),
+            required_regions: FrozenSet[str] = frozenset(),
     ) -> None:
         super().__init__(
             name,
@@ -170,6 +172,7 @@ class SimpleRecipeData(RecipeData):
             ingredients,
             regions,
             required_stations=required_stations,
+            required_regions=required_regions,
         )
 
     @property
@@ -195,7 +198,9 @@ class QualityRecipeData(RecipeData):
             ingredients: FrozenSet[str],
             regions: FrozenSet[str],
             crafting_group: str,
-            base_modifier: float
+            base_modifier: float,
+            *,
+            required_regions: FrozenSet[str] = frozenset(),
     ) -> None:
         super().__init__(
             name,
@@ -203,7 +208,8 @@ class QualityRecipeData(RecipeData):
             workstations,
             required_recipe_item,
             ingredients,
-            regions
+            regions,
+            required_regions=required_regions,
         )
         match crafting_group:
             case "standard":
