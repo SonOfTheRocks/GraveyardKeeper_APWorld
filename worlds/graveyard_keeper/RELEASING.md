@@ -5,6 +5,21 @@ handles `vX.Y.Z` and `vX.Y.Z-beta.N` / `-rc.N` / other prerelease tags. Every ru
 creates or updates a **draft**. Publication remains manual. The inherited full
 Archipelago distribution workflow does not handle these v-prefixed tags.
 
+## Supported Archipelago base
+
+`.github/archipelago-base.json` pins the official release core used for tests,
+package builds and template generation (currently Archipelago 0.6.8). The workflow
+checks out that exact upstream commit separately and stages only this APWorld
+and its release tooling onto it. It refuses modified core files, mismatched
+minimum versions and existing destination paths. The fork's development history
+does not need to be rewritten or its `Utils.__version__` changed.
+
+Both `archipelago.json` and the generated YAML therefore describe the tested
+published version. Internal build information records the APWorld source commit,
+shared-data commit and official core commit separately. When changing the target,
+update the pin and minimum together and run the complete compatibility checks
+against that official core before replacing any release asset.
+
 ## Prepare a version
 
 1. Update `worlds/graveyard_keeper/archipelago.json` if the numeric version changes.

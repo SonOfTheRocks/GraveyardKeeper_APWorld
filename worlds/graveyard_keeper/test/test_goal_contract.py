@@ -83,4 +83,4 @@ def test_portal_goal_ignores_an_unreachable_graveyard_target(dlcs):
 
 def test_metadata_requires_the_verified_archipelago_core():
     metadata = json.loads((Path(__file__).parents[1] / "archipelago.json").read_text())
-    assert metadata["minimum_ap_version"] == "0.6.9"
+    assert metadata["minimum_ap_version"] == "0.6.8"

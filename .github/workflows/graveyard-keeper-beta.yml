@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 30
     outputs:
       prerelease: ${{ steps.notes.outputs.prerelease }}
+    defaults:
+      run:
+        working-directory: archipelago
     env:
       AP_TEST_WORLDS: graveyard_keeper
     steps:
@@ -35,6 +38,27 @@ jobs:
           ref: refs/tags/${{ env.RELEASE_TAG }}
           submodules: recursive
           persist-credentials: false
+          path: source
+      - name: Read pinned official Archipelago base
+        id: base
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref=$(jq -er '.ref' source/.github/archipelago-base.json)
+          version=$(jq -er '.version' source/.github/archipelago-base.json)
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          gh api "repos/ArchipelagoMW/Archipelago/releases/tags/$version" | jq -e --arg version "$version" '.tag_name == $version and .draft == false and .prerelease == false'
+          actual=$(gh api "repos/ArchipelagoMW/Archipelago/commits/$version" --jq '.sha')
+          [[ "$actual" == "$ref" ]] || exit 1
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6.0.2
+        with:
+          repository: ArchipelagoMW/Archipelago
+          ref: ${{ steps.base.outputs.ref }}
+          path: archipelago
+          persist-credentials: false
       - uses: actions/setup-python@v6.2.0
         with:
           python-version: '3.13'
@@ -42,7 +66,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python ModuleUpdate.py --yes
-          python -m pip install -r ci-requirements.txt
+          python -m pip install -r ../source/ci-requirements.txt
+      - name: Stage APWorld on the unmodified official core
+        id: prepare
+        working-directory: .
+        run: python source/.github/scripts/prepare_core.py --source source --core archipelago --github-output "$GITHUB_OUTPUT"
       - name: Test release tooling
         run: python -m unittest discover -s .github/scripts -p 'test_release_*.py'
       - name: Render release notes and validate version
@@ -57,17 +85,23 @@ jobs:
       - name: Verify packaged metadata and shared data
         env:
           RELEASE_VERSION: ${{ steps.notes.outputs.version }}
+          SOURCE_COMMIT: ${{ steps.prepare.outputs.source_commit }}
+          SHARED_DATA_COMMIT: ${{ steps.prepare.outputs.shared_data_commit }}
+          ARCHIPELAGO_COMMIT: ${{ steps.prepare.outputs.archipelago_commit }}
+          ARCHIPELAGO_VERSION: ${{ steps.prepare.outputs.archipelago_version }}
         run: |
           python - <<'PY'
           import json
           import os
           from pathlib import Path
-          import subprocess
           import zipfile
+          import Utils
 
           source = Path('worlds/graveyard_keeper')
           shared = source / 'data/shared'
           metadata = json.loads((source / 'archipelago.json').read_text())
+          assert Utils.__version__ == os.environ['ARCHIPELAGO_VERSION']
+          assert metadata['minimum_ap_version'] == Utils.__version__
           assert metadata['world_version'] == os.environ['RELEASE_VERSION'], metadata
           data_version = json.loads((shared / 'manifest.json').read_text())['data_version']
           assert type(data_version) is int and data_version > 0
@@ -81,22 +115,21 @@ jobs:
                   if not {'schemas', 'tests', '.github'}.intersection(file.relative_to(shared).parts):
                       name = 'graveyard_keeper/' + file.relative_to(source).as_posix()
                       assert archive.read(name) == file.read_bytes(), name
-          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-          data_commit = subprocess.check_output(
-              ['git', '-C', str(shared), 'rev-parse', 'HEAD'], text=True).strip()
           Path('build/apworlds/build-info.json').write_text(json.dumps({
-              'tag': os.environ['RELEASE_TAG'], 'commit': commit,
-              'shared_data_commit': data_commit, 'data_version': data_version,
+              'tag': os.environ['RELEASE_TAG'], 'commit': os.environ['SOURCE_COMMIT'],
+              'shared_data_commit': os.environ['SHARED_DATA_COMMIT'], 'data_version': data_version,
+              'archipelago_commit': os.environ['ARCHIPELAGO_COMMIT'],
+              'archipelago_version': Utils.__version__,
           }, indent=2) + '\n')
           PY
       - uses: actions/upload-artifact@v7.0.0
         with:
           name: graveyard-keeper-${{ env.RELEASE_TAG }}
           path: |
-            build/apworlds/graveyard_keeper.apworld
-            build/apworlds/graveyard_keeper.yaml
-            build/apworlds/build-info.json
-            build/apworlds/release-notes.md
+            archipelago/build/apworlds/graveyard_keeper.apworld
+            archipelago/build/apworlds/graveyard_keeper.yaml
+            archipelago/build/apworlds/build-info.json
+            archipelago/build/apworlds/release-notes.md
           if-no-files-found: error
           retention-days: 14
 
