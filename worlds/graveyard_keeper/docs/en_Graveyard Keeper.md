@@ -16,6 +16,9 @@ logic option. Simple and Tasty is available for free in the cellar trunk.
 When a node has two research sources, either source awards its checks once.
 In Game of Crone, Teodoro offers research books after the refugee rescue,
 based on your progress with the camp Cook, Tanner, and Coffin Maker.
+After collecting the ending reward on any route, return to the campfire and
+choose **Reflect on the fate of the refugees** to research remaining optional
+camp technologies. Placement logic counts these checks after the ending.
 
 Research that costs points requires a repeatable source of each listed color.
 The logic counts sawing flitch for red, making berry juice or preparing flour
