@@ -199,6 +199,26 @@ class TestAllQuestEvents(unittest.TestCase):
                     self.assertIn(reward, morgue.locations)
                     self.assertEqual("REGION_MORGUE", data.locations[reward].parent_region)
 
+    def test_all_astrologer_conversations_require_the_introduction(self):
+        def requires_introduction(key, visited=frozenset()):
+            if key == "EVENT_ASTROLOGER_MEET":
+                return True
+            if key in visited:
+                return False
+            return any(requires_introduction(parent, visited | {key})
+                       for parent in data.events[key].required_quests
+                       if parent in data.events)
+
+        introduction = data.events["EVENT_ASTROLOGER_MEET"]
+        self.assertEqual([], list(introduction.rewards))
+        self.assertIn("EVENT_ASTROLOGER_MEET", data.regions["REGION_LIGHTHOUSE"].events)
+        for key in data.events:
+            if key.startswith("EVENT_ASTROLOGER_"):
+                with self.subTest(quest=key):
+                    self.assertTrue(requires_introduction(key))
+        for key in ("EVENT_ASTROLOGER_GET_ASTROLOGER_ACID", "EVENT_ASTROLOGER_GET_RESTORATION_TOOLS"):
+            self.assertEqual(["EVENT_ASTROLOGER_GET_ASTROLOGER_KEEPERS_JOURNAL"],
+                             list(data.events[key].required_quests))
 
     def test_mill_fix_conversation_chain_matches_phrase_unlocks(self):
         farmer_event = data.events["EVENT_FARMER_ASK_ABOUT_ALISA"]
@@ -207,7 +227,8 @@ class TestAllQuestEvents(unittest.TestCase):
 
         self.assertEqual(["EVENT_MS_CHARM_GIVE_GOLD_STORY"], list(farmer_event.required_quests))
         self.assertEqual(["EVENT_FARMER_ASK_ABOUT_ALISA"], list(miller_event.required_quests))
-        self.assertEqual(["EVENT_MILLER_ASK_TO_FIX_MILL"], list(astrologer_event.required_quests))
+        self.assertEqual(["EVENT_MILLER_ASK_TO_FIX_MILL", "EVENT_ASTROLOGER_MEET"],
+                         list(astrologer_event.required_quests))
         self.assertEqual([], list(farmer_event.rewards))
         self.assertEqual([], list(miller_event.rewards))
 
@@ -435,7 +456,8 @@ class TestAllQuestEvents(unittest.TestCase):
         self.assertEqual(["EVENT_VAGNER_READ_NOTE"], list(cliffs_event.required_quests))
         self.assertEqual(["ITEM_SONG_LYRICS"], list(song_event.required_quest_items))
         self.assertEqual(2, len(song_event.rewards))
-        self.assertEqual(["EVENT_MS_CHARM_GIVE_SONG_LYRICS"], list(rescue_event.required_quests))
+        self.assertEqual(["EVENT_MS_CHARM_GIVE_SONG_LYRICS", "EVENT_ASTROLOGER_MEET"],
+                         list(rescue_event.required_quests))
         self.assertEqual(["EVENT_ASTROLOGER_ASK_TO_HELP_RESCUE_VAGNER"], list(expedition_event.required_quests))
 
     def test_vagner_writing_supplies_and_wine_are_separate_reward_steps(self):
@@ -881,7 +903,6 @@ class TestAllQuestEvents(unittest.TestCase):
             data.items["ITEM_KREZVOLD_HAPPINESS_10"].classification,
         )
 
-
     def test_horadric_side_rewards_match_their_interaction_event_sources(self):
         slimes = data.events["EVENT_HORADRIC_COLLECT_SLIME_QUEST_REWARD"]
         church = data.events["EVENT_HORADRIC_TALK_AFTER_CHURCH_UPGRADE"]
@@ -1087,7 +1108,6 @@ class TestAllQuestEvents(unittest.TestCase):
         )
         self.assertEqual([HappinessData("BISHOP", 100)], list(artifact.required_happiness))
         self.assertEqual(1, len(artifact.rewards))
-
 
     def test_area_point_requirement_parser_rejects_invalid_values(self):
         for invalid_value in ("SACRIFICE_ZONE", "_20", "SACRIFICE_ZONE_0", "SACRIFICE_ZONE_-1"):
@@ -1323,7 +1343,8 @@ class TestAllQuestEvents(unittest.TestCase):
         for event in (charge_sloth, charge_lust, ask_for_envy):
             with self.subTest(event=event.location_label):
                 self.assertEqual(
-                    ["EVENT_EURIC_HEAL_WRATH_AND_GLUTTONY"],
+                    ["EVENT_EURIC_HEAL_WRATH_AND_GLUTTONY", "EVENT_ASTROLOGER_MEET"]
+                    if event is charge_sloth else ["EVENT_EURIC_HEAL_WRATH_AND_GLUTTONY"],
                     list(event.required_quests),
                 )
 
