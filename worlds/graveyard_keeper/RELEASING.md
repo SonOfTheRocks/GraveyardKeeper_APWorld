@@ -14,6 +14,10 @@ and its release tooling onto it. It refuses modified core files, mismatched
 minimum versions and existing destination paths. The fork's development history
 does not need to be rewritten or its `Utils.__version__` changed.
 
+The published-core compatibility workflow also tests APWorld changes and release
+tooling changes on this base for pull requests and development branches. This
+catches use of unsupported development-core APIs before a release tag is created.
+
 Both `archipelago.json` and the generated YAML therefore describe the tested
 published version. Internal build information records the APWorld source commit,
 shared-data commit and official core commit separately. When changing the target,
