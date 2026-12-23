@@ -1,31 +1,74 @@
-# Beta release v0.0.1-beta.1
+# APWorld releases
 
-The `Graveyard Keeper beta release` workflow tests and builds only this APWorld,
-then creates a **draft pre-release**. It does not publish the release.
-The inherited full Archipelago release workflow excludes tags containing `-`.
+The `Graveyard Keeper APWorld release` workflow (in `graveyard-keeper-beta.yml`)
+handles `vX.Y.Z` and `vX.Y.Z-beta.N` / `-rc.N` / other prerelease tags. Every run
+creates or updates a **draft**. Publication remains manual. The inherited full
+Archipelago distribution workflow does not handle these v-prefixed tags.
 
-1. Commit and push the release changes, including the shared-data submodule pointer.
-2. Check the client release uses the same commit of GraveyardKeeperArchipelagoData.
-3. Create and push the tag on the intended release commit:
+## Prepare a version
 
-   ```powershell
-   git tag -a v0.0.1-beta.1 -m "Graveyard Keeper beta 1"
-   git push origin v0.0.1-beta.1
+1. Update `worlds/graveyard_keeper/archipelago.json` if the numeric version changes.
+   For example, both `v0.0.2` and `v0.0.2-beta.1` require `world_version: 0.0.2`.
+2. Add `.github/release-notes/<tag>.json`, using short player-facing bullets:
+
+   ```json
+   {
+     "features": ["A new feature players can use."],
+     "fixes": ["A problem that no longer occurs."]
+   }
    ```
 
-4. Wait for the workflow to pass. Alternatively, once the tag exists, run the
-   workflow manually from Actions. Manual execution always checks out this tag;
-   it fails if the tag does not exist. To see the manual button, the workflow
-   must also be on the default branch.
-5. In GitHub Releases, review the draft, its `.apworld` and `build-info.json`.
-   Compare `shared_data_commit` and `data_version` with the client's build info;
-   do not publish mismatched builds. Add tested DLC combinations, known issues
-   and any save/seed compatibility limitations to the release notes.
-6. Smoke-test the downloaded assets together in a fresh seed, then publish both
-   drafts with **Set as a pre-release** enabled.
+   Use `[]` or omit a key when there is nothing to report. Empty Features/Fixes
+   headings are omitted. Each list allows at most five single-line entries of
+   at most 240 characters. A missing version file fails the workflow instead of
+   reusing an older release summary. No validation results belong in these notes.
+3. Initialize shared data (`git submodule update --init`) and commit all intended
+   changes, including the notes and submodule pointer. A compatible client must
+   support the same **data version**; its release version need not match.
+4. Commit/push the release commit, then tag it, for example:
 
-The public tag is `v0.0.1-beta.1`. The APWorld metadata and client runtime version
-remain numeric `0.0.1`; this workflow does not change item/location IDs, slot data
-or the shared-data version. A later beta needs a new tag and updated workflows.
-Published assets must not be replaced under an existing tag. Automatic asset
-overwriting is disabled; inspect an existing draft before retrying an upload.
+   ```powershell
+   git tag -a v0.0.2-beta.1 -m "Graveyard Keeper beta"
+   git push origin v0.0.2-beta.1
+   ```
+
+The tag must include the release scripts and its notes file. Existing older tags
+are not moved or retrofitted. For a manual run, enter an existing tag in the
+workflow's `tag` input; the selected branch is never used as the release source.
+The workflow must be on the default branch for the manual button to be available.
+
+## Generated release notes and downloads
+
+Notes are generated in this order:
+
+1. Testing warning for prereleases only: use them in your own test multiworlds or
+   sessions where the host and all players agreed to test.
+2. Features and Fixes, each omitted when empty.
+3. Downloads and setup.
+4. Compatibility, naming the data version once and requiring a counterpart that
+   supports the same data version. The Archipelago minimum comes from `archipelago.json`.
+
+The release title belongs only in GitHub's title field. There is no Validation
+section. Prerelease flags are inferred from the tag suffix; stable tags receive
+neither a prerelease flag nor a testing warning.
+
+The only release download is `graveyard_keeper.apworld`. `build-info.json` and
+generated notes stay in the internal Actions artifact (14-day retention), not in
+the release's assets. Item/location IDs, slot data and data versions are unchanged
+by release formatting. The shared manifest is the source of the data version.
+
+## Review and publish
+
+Wait for tests and package checks, test the downloaded package with a compatible
+client in a fresh seed, and review the draft before publishing. Reruns regenerate
+the description from the version's JSON, so keep intended edits in that file.
+Published releases cannot be rebuilt; existing assets are never overwritten.
+
+Formatting regression tests (after the required `python ModuleUpdate.py --yes`):
+
+```powershell
+python -m unittest discover -s .github/scripts -p test_release_notes.py
+```
+
+The formatter and its tests are mirrored in the companion client repository;
+keep them synchronized when changing these conventions.
