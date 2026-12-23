@@ -58,7 +58,7 @@ def _technology_dlcs() -> dict[str, DLCType]:
 
 def build_desk_is_enabled(recipe: BuildDeskRecipeData, allowed_dlcs: set[DLCType]) -> bool:
     return (
-        all(data.regions[key].dlc in allowed_dlcs for key in recipe.regions)
+        all(data.regions[key].dlc in allowed_dlcs for key in recipe.regions | recipe.required_regions)
         and all(_technology_dlcs()[key] in allowed_dlcs for key in recipe.required_technologies)
         and all(
             not isinstance(event, QuestEventData) or event.dlc in allowed_dlcs

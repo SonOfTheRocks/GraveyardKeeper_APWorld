@@ -44,6 +44,7 @@ class CanCraftRecipe(GKRule, game="Graveyard Keeper"):
     def _instantiate(self, world: "GraveyardKeeperWorld") -> Rule.Resolved:
         requirements: list[Rule] = []
 
+        requirements.extend(CanReachRegion(data.regions[key].label) for key in sorted(self.recipe.required_regions))
         if isinstance(self.recipe, BuildDeskRecipeData):
             if not build_desk_is_enabled(self.recipe, enabled_dlcs(world)):
                 return False_().resolve(world)

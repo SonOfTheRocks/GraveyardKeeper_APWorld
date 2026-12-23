@@ -225,7 +225,8 @@ def load_recipes() -> Dict[str, List[RecipeData]]:
                             frozenset(recipe["materials_required"]),
                             frozenset(),
                             recipe["crafting_group"],
-                            recipe["base_modifier"]
+                            recipe["base_modifier"],
+                            required_regions=frozenset(recipe.get("required_regions", ())),
                         )
                     )
                 else:
@@ -236,7 +237,8 @@ def load_recipes() -> Dict[str, List[RecipeData]]:
                             frozenset(recipe["crafting_stations"]),
                             recipe_required,
                             frozenset(recipe["materials_required"]),
-                            frozenset()
+                            frozenset(),
+                            required_regions=frozenset(recipe.get("required_regions", ())),
                         )
                     )
 
