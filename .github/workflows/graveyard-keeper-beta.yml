@@ -1,0 +1,113 @@
+name: Graveyard Keeper beta release
+
+on:
+  push:
+    tags:
+      - 'v0.0.1-beta.1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graveyard-keeper-v0.0.1-beta.1
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AP_TEST_WORLDS: graveyard_keeper
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          # Manual runs also build the existing release tag, never the selected branch.
+          ref: refs/tags/v0.0.1-beta.1
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v6.2.0
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python ModuleUpdate.py --yes
+          python -m pip install -r ci-requirements.txt
+      - name: Test APWorld
+        run: python -m pytest worlds/graveyard_keeper/test
+      - name: Build APWorld through Launcher
+        run: python Launcher.py "Build APWorlds" -- "Graveyard Keeper" --skip_open_folder
+      - name: Verify packaged metadata and shared data
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+          import zipfile
+
+          source = Path('worlds/graveyard_keeper')
+          shared = source / 'data/shared'
+          metadata = json.loads((source / 'archipelago.json').read_text())
+          assert metadata['world_version'] == '0.0.1', metadata
+          data_version = json.loads((shared / 'manifest.json').read_text())['data_version']
+          assert type(data_version) is int and data_version > 0
+          with zipfile.ZipFile('build/apworlds/graveyard_keeper.apworld') as archive:
+              assert archive.testzip() is None
+              packaged = json.loads(archive.read('graveyard_keeper/archipelago.json'))
+              assert packaged['game'] == 'Graveyard Keeper'
+              assert packaged['world_version'] == metadata['world_version']
+              assert packaged['minimum_ap_version'] == metadata['minimum_ap_version']
+              for file in shared.rglob('*.json'):
+                  if not {'schemas', 'tests', '.github'}.intersection(file.relative_to(shared).parts):
+                      name = 'graveyard_keeper/' + file.relative_to(source).as_posix()
+                      assert archive.read(name) == file.read_bytes(), name
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          data_commit = subprocess.check_output(
+              ['git', '-C', str(shared), 'rev-parse', 'HEAD'], text=True).strip()
+          Path('build/apworlds/build-info.json').write_text(json.dumps({
+              'tag': 'v0.0.1-beta.1', 'commit': commit,
+              'shared_data_commit': data_commit, 'data_version': data_version,
+          }, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@v7.0.0
+        with:
+          name: graveyard-keeper-v0.0.1-beta.1
+          path: |
+            build/apworlds/graveyard_keeper.apworld
+            build/apworlds/build-info.json
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8.0.0
+        with:
+          name: graveyard-keeper-v0.0.1-beta.1
+          path: release
+      - name: Create beta release draft
+        uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3.0.0
+        with:
+          tag_name: v0.0.1-beta.1
+          name: Graveyard Keeper APWorld v0.0.1-beta.1
+          draft: true
+          prerelease: true
+          make_latest: 'false'
+          overwrite_files: false
+          fail_on_unmatched_files: true
+          body: |
+            First beta of the Graveyard Keeper APWorld.
+
+            Install graveyard_keeper.apworld with the Archipelago Launcher.
+            Requires Archipelago 0.6.9 or newer.
+
+            Use with [GraveyardKeepelago v0.0.1-beta.1](https://github.com/SonOfTheRocks/GraveyardKeepelago/releases/tag/v0.0.1-beta.1).
+            Compare build-info.json in both releases: shared_data_commit and data_version must match.
+          files: |
+            release/graveyard_keeper.apworld
+            release/build-info.json

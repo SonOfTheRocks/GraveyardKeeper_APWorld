@@ -6,6 +6,7 @@ on:
   push:
     tags:
       - 'v?[0-9]+.[0-9]+.[0-9]*'
+      - '!*-*'  # Graveyard Keeper beta has its own workflow
 
 env:
   ENEMIZER_VERSION: 7.1
