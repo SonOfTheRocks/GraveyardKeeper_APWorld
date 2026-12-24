@@ -133,3 +133,13 @@ For WebHost work, follow `/docs` and copy `docs/webhost configuration sample.yam
 Prefer the GitHub Actions `Build` workflow for a complete binary distribution. If explicitly required locally, use `python setup.py build_exe`; AppImage additionally uses `python setup.py bdist_appimage` and `appimagetool`.
 
 Docker deployment contains `multiworld`, `web`, and `nginx`. Preserve the documented host networking and mounted configurations. Deployment changes are outside normal APWorld work unless explicitly requested.
+
+## Fixed Archipelago development baseline
+
+Development is based directly on the official release recorded in
+`.github/archipelago-base.json` (currently 0.6.8), on `codex/development`.
+Build and test the current checkout; never overlay the APWorld onto another core.
+Do not merge the legacy `main` branch or upstream development branches into it.
+Upgrade only when explicitly requested: merge the chosen official release tag,
+update the baseline JSON and minimum AP version together, adapt the game code,
+and run the complete test suite. Subsequent releases use that new baseline.

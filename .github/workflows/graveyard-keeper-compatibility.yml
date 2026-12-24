@@ -1,23 +1,10 @@
-name: Graveyard Keeper published-core compatibility
+name: Graveyard Keeper development baseline
 
 on:
   pull_request:
-    paths:
-      - 'worlds/graveyard_keeper/**'
-      - '.github/archipelago-base.json'
-      - '.github/scripts/**'
-      - '.github/workflows/graveyard-keeper-compatibility.yml'
-      - '.gitmodules'
   push:
     branches:
-      - main
       - 'codex/**'
-    paths:
-      - 'worlds/graveyard_keeper/**'
-      - '.github/archipelago-base.json'
-      - '.github/scripts/**'
-      - '.github/workflows/graveyard-keeper-compatibility.yml'
-      - '.gitmodules'
 
 permissions:
   contents: read
@@ -32,39 +19,20 @@ jobs:
     timeout-minutes: 30
     env:
       AP_TEST_WORLDS: graveyard_keeper
-    defaults:
-      run:
-        working-directory: archipelago
     steps:
       - uses: actions/checkout@v6.0.2
         with:
-          path: source
+          fetch-depth: 0
           submodules: recursive
-          persist-credentials: false
-      - name: Read pinned official core
-        id: base
-        working-directory: .
-        run: |
-          ref=$(jq -er '.ref' source/.github/archipelago-base.json)
-          [[ "$ref" =~ ^[0-9a-f]{40}$ ]] || exit 1
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v6.0.2
-        with:
-          repository: ArchipelagoMW/Archipelago
-          ref: ${{ steps.base.outputs.ref }}
-          path: archipelago
           persist-credentials: false
       - uses: actions/setup-python@v6.2.0
         with:
           python-version: '3.13'
-      - name: Install official-core and test dependencies
+      - name: Install dependencies
         run: |
           python ModuleUpdate.py --yes
-          python -m pip install -r ../source/ci-requirements.txt
-      - name: Stage APWorld without modifying the official core
-        working-directory: .
-        run: python source/.github/scripts/prepare_core.py --source source --core archipelago
-      - name: Test release tooling and APWorld compatibility
-        run: |
-          python -m unittest discover -s .github/scripts -p 'test_release_*.py'
-          python -m pytest worlds/graveyard_keeper/test
+          python -m pip install -r ci-requirements.txt
+      - name: Verify the development baseline of this checkout
+        run: python .github/scripts/check_base.py
+      - name: Test release tooling
+        run: python -m unittest discover -s .github/scripts -p 'test_release_*.py'

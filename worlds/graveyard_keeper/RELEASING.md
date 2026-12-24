@@ -7,22 +7,27 @@ Archipelago distribution workflow does not handle these v-prefixed tags.
 
 ## Supported Archipelago base
 
-`.github/archipelago-base.json` pins the official release core used for tests,
-package builds and template generation (currently Archipelago 0.6.8). The workflow
-checks out that exact upstream commit separately and stages only this APWorld
-and its release tooling onto it. It refuses modified core files, mismatched
-minimum versions and existing destination paths. The fork's development history
-does not need to be rewritten or its `Utils.__version__` changed.
+Development on `codex/development` starts directly at the official Archipelago
+0.6.8 tag (`54803be064fc7e80c4628777ed0b46a9390f255f`). The previous `main`
+branch is retained for reference; do not merge its later upstream history back.
 
-The published-core compatibility workflow also tests APWorld changes and release
-tooling changes on this base for pull requests and development branches. This
-catches use of unsupported development-core APIs before a release tag is created.
+Tests, package builds and template generation use this same checkout. The release
+workflow checks out the Graveyard Keeper release tag once; it never substitutes
+another core or overlays game files onto a separate checkout.
 
-Both `archipelago.json` and the generated YAML therefore describe the tested
-published version. Internal build information records the APWorld source commit,
-shared-data commit and official core commit separately. When changing the target,
-update the pin and minimum together and run the complete compatibility checks
-against that official core before replacing any release asset.
+`.github/archipelago-base.json` records the selected official version and commit.
+The baseline check verifies ancestry, unchanged upstream core files and history,
+the matching `minimum_ap_version`, and the committed shared-data submodule. The
+release workflow also verifies that the configured commit belongs to the official
+published release. Internal build information records source, shared-data and
+baseline commits separately.
+
+A Graveyard Keeper release does not upgrade Archipelago. To deliberately upgrade
+later, fetch upstream tags, merge the chosen official release tag into the current
+development branch, and update the baseline JSON and `minimum_ap_version`
+together. Resolve any game API changes and run the full tests before merging the
+upgrade. From that point, development and the next Graveyard Keeper release use
+the new baseline. Never merge upstream `main` or choose the latest core at build time.
 
 ## Prepare a version
 
