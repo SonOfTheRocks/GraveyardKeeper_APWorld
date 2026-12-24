@@ -63,7 +63,7 @@ def render(root, component, tag):
         minimum_ap = record.get("minimum_ap_version")
         manifest = root / "External/GraveyardKeeperData/manifest.json"
         setup = (
-            "1. Install BepInEx **5.x x64** into Graveyard Keeper and start the game once.\n"
+            "1. On Windows, install BepInEx **5.x x86 (32-bit)** into your Graveyard Keeper game folder and start the game once.\n"
             "2. Close the game and put `GraveyardKeepelago.dll` into `BepInEx/plugins`.\n\n"
             "The single DLL includes its Archipelago client dependencies. "
             "Game and BepInEx binaries are not included."
