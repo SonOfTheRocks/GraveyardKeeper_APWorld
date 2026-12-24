@@ -1,0 +1,376 @@
+from importlib.resources import files
+from importlib.resources.abc import Traversable
+import orjson
+from typing import List, Dict, Union, Any, Tuple, Set
+
+from BaseClasses import ItemClassification
+from .models import DLCType, EventData, RegionData, LocationData, ItemData, VendorData, \
+    RecipeData, UnlockData, GraveyardKeeperData, ReverseItemData, QualityRecipeData, SimpleRecipeData, QuestEventData, \
+    HappinessData, AreaPointData, BuildDeskRecipeData
+
+CRAFTING_REGION_KEY = "REGION_CRAFTING"
+CRAFTING_EVENT_PREFIX = "EVENT_CAN_GET_"
+CRAFTING_EVENT_LABEL_PREFIX = "Can obtain "
+SHARED_DATA_PREFIX = "shared/"
+SHARED_ROOT_FILES = {"item_grants.json", "locations.json", "manifest.json", "quest_reward_triggers.json", "technologies.json"}
+
+def load_json_data(data_name: Union[str, Traversable]) -> Union[List[Any], Dict[str, Any]]:
+    if isinstance(data_name, str) and (data_name.startswith("items/") or data_name in SHARED_ROOT_FILES):
+        data_name = SHARED_DATA_PREFIX + data_name
+    resource = files(__package__).joinpath("data", data_name) if isinstance(data_name, str) else data_name
+    raw = resource.read_bytes()
+
+    if raw is None:
+        raise FileNotFoundError(f"Could not find data file: data/{data_name}")
+
+    try:
+        return orjson.loads(raw)
+    except orjson.JSONDecodeError as e:
+        raise ValueError(
+            f"Failed to parse JSON file 'data/{data_name}': {e}"
+        ) from e
+
+def _str_to_item_classification(string: str) -> ItemClassification:
+    match string:
+        case "PROGRESSION":
+            return ItemClassification.progression
+        case "USEFUL":
+            return ItemClassification.useful
+        case "FILLER":
+            return ItemClassification.filler
+        case "TRAP":
+            return ItemClassification.trap
+        case _:
+            raise ValueError(f"Unknown item classification '{string}'")
+
+#def parse_enum(enum_cls: type[enum.Enum], value: str) -> enum.Enum:
+#    try:
+#        return enum_cls[value]
+#    except KeyError:
+#        raise ValueError(f"'{value}' is not a valid {enum_cls.__name__}")
+
+def iter_json_files(base, recursive=True):
+    for entry in sorted(base.iterdir(), key=lambda entry: entry.name):
+        if entry.is_dir():
+            if not recursive or entry.name == "unused":
+                continue
+            yield from iter_json_files(entry)
+        elif entry.name.endswith(".json"):
+            yield entry
+
+def load_regions() -> Dict[str, RegionData]:
+    regions_json = load_json_data("regions.json")
+    regions: Dict[str, RegionData] = {
+        region_key: RegionData(
+            region_json.get("label", region_key),
+            DLCType.from_string(region_json["dlc"]),
+            region_json["locations"],
+            region_json["events"],
+            region_json["exits"]
+        ) for region_key, region_json in regions_json.items()
+    }
+    regions[CRAFTING_REGION_KEY] = RegionData(
+        "Crafting",
+        DLCType.BASE_GAME,
+        [],
+        [], # CAN_CRAFT events will be added in generate_crafting_events
+        ["REGION_SWEET_HOME"]
+    )
+    regions["REGION_SWEET_HOME"].connections += [
+        CRAFTING_REGION_KEY,
+    ]
+    return regions
+
+def load_locations(regions: Dict[str, RegionData]) -> Dict[str, LocationData]:
+    locations: Dict[str, LocationData] = {}
+
+    for location_name, location_json in load_json_data("locations.json").items():
+        unknown_fields = location_json.keys() - {"label", "parent_region"}
+        if unknown_fields:
+            raise ValueError(f"Unknown location fields for '{location_name}': {sorted(unknown_fields)}")
+
+        locations[location_name] = LocationData(
+            location_json["label"],
+            location_json["parent_region"],
+        )
+
+    ''' disabled for now
+    '''
+
+    # Each technology declares three research checks in the shared catalog.
+    for technology in load_json_data("technologies.json").values():
+        tech_region_name = technology["region"]
+        tech_region_subname = tech_region_name.split('/')[-1]
+        for i, location_label in enumerate(technology["locations"], 1):
+            if "SPIRITUALISM" in tech_region_name and tech_region_name.endswith("_GRAVESTONES"):
+                location_name = f"LOCATION_{tech_region_subname}_SPIRITUALISM_UNLOCK_{i}"
+            else:
+                location_name = f"LOCATION_{tech_region_subname}_UNLOCK_{i}"
+            locations[location_name] = LocationData(
+                location_label,
+                tech_region_name
+            )
+
+    return locations
+
+
+def active_research_locations() -> Set[str]:
+    """Return the research checks authored in shared metadata."""
+    return {location for technology in load_json_data("technologies.json").values()
+            for location in technology["locations"]}
+
+def load_quest_events() -> Dict[str, EventData]:
+    quest_events = {}
+    required_fields = {
+        "location_label",
+        "item_label",
+        "dlc",
+        "required_quests",
+        "required_happiness",
+        "required_quest_items",
+        "required_craft_items",
+        "rewards",
+    }
+    optional_fields = {"comment", "required_area_points", "required_technologies"}
+    technologies = load_json_data("technologies.json")
+    for event_key, event_json in load_json_data("quest_events.json").items():
+        missing_fields = required_fields - event_json.keys()
+        if missing_fields:
+            raise ValueError(f"Incomplete quest event data for '{event_key}': missing {sorted(missing_fields)}")
+
+        unknown_fields = event_json.keys() - required_fields - optional_fields
+        if unknown_fields:
+            raise ValueError(f"Unknown quest event fields for '{event_key}': {sorted(unknown_fields)}")
+        required_technologies = event_json.get("required_technologies", [])
+        if not isinstance(required_technologies, list) or any(
+                not isinstance(technology, str) or technology not in technologies
+                for technology in required_technologies):
+            raise ValueError(f"Invalid technology requirement for '{event_key}'")
+
+        quest_events[event_key] = QuestEventData(
+                event_json["location_label"],
+                event_json["item_label"],
+                DLCType.from_string(event_json["dlc"]),
+                event_json["required_quests"],
+                [HappinessData.from_string(h) for h in event_json["required_happiness"]],
+                event_json["required_quest_items"],
+                event_json["required_craft_items"],
+                [AreaPointData.from_string(requirement) for requirement in event_json.get("required_area_points", [])],
+                event_json["rewards"],
+                frozenset(required_technologies),
+            )
+
+    return quest_events
+
+def load_items() -> Dict[str, ItemData]:
+    items: Dict[str, ItemData] = {}
+    root = files(__package__).joinpath("data", "shared", "items")
+    item_files_data = (load_json_data(resource) for resource in iter_json_files(root))
+    for item_file_data in item_files_data:
+        for item_name, item_json in item_file_data.items():
+            assert item_name not in items.keys(), f"Item '{item_name}' was defined multiple times"
+            items[item_name] = ItemData(
+                item_json["label"],
+                _str_to_item_classification(item_json["classification"]),
+                item_json.get("amount", 1),
+                DLCType.from_string(item_json["dlc"]),
+            )
+    return items
+
+def load_vendors() -> Dict[str, VendorData]:
+    vendors: Dict[str, VendorData] =  {
+        vendor_name: VendorData(
+            vendor_data["region"],
+            frozenset(vendor_data["selling"]["level_1"]),
+            frozenset(vendor_data["selling"].get("level_2", [])),
+            frozenset(vendor_data["selling"].get("level_3", []))
+        ) for vendor_name, vendor_data in load_json_data("logic/vendors.json").items()
+    }
+    return vendors
+
+def load_recipes() -> Dict[str, List[RecipeData]]:
+    all_recipes: Dict[str, List[RecipeData]] = {}
+
+    non_renewables = [
+        "ITEM_METAL_SCRAP",
+        "ITEM_RUINED_BOOK",
+        "ITEM_GOO_OF_DEATH"
+    ]
+
+    recipe_files = iter_json_files(files(__package__).joinpath("data", "logic", "recipes"), recursive=False)
+
+    recipe_files_data = [
+        load_json_data(filename)
+        for filename in recipe_files
+    ]
+    for recipe_file_data in recipe_files_data:
+        for output_name in sorted(recipe_file_data):
+            recipes = recipe_file_data[output_name]
+            assert output_name not in all_recipes.keys(), f"Recipe for '{output_name}' was defined multiple times"
+            all_recipes[output_name] = []
+            # ignore recipes with non_renewables (non-craftable and non-buyable), as they are currently of no use
+            for index, recipe in enumerate(recipes):
+                if any([mat in non_renewables for mat in recipe["materials_required"]]):
+                    continue
+                recipe_required = recipe.get("recipe_required")
+                if not recipe_required:
+                    recipe_required = None
+                if "base_modifier" in recipe.keys():
+                    all_recipes[output_name].append(
+                        QualityRecipeData(
+                            output_name,
+                            index,
+                            frozenset(recipe["crafting_stations"]),
+                            recipe_required,
+                            frozenset(recipe["materials_required"]),
+                            frozenset(),
+                            recipe["crafting_group"],
+                            recipe["base_modifier"],
+                            required_regions=frozenset(recipe.get("required_regions", ())),
+                        )
+                    )
+                else:
+                    all_recipes[output_name].append(
+                        SimpleRecipeData(
+                            output_name,
+                            index,
+                            frozenset(recipe["crafting_stations"]),
+                            recipe_required,
+                            frozenset(recipe["materials_required"]),
+                            frozenset(),
+                            required_regions=frozenset(recipe.get("required_regions", ())),
+                        )
+                    )
+
+    # blueprints don't have a list of recipes, only one and therefore are a level higher in the JSON than the other recipes
+    blueprint_filenames = ["workstations", "buildables"]
+    for blueprint_filename in blueprint_filenames:
+        blueprint_data = load_json_data(f"logic/{blueprint_filename}.json")
+        for output_name in sorted(blueprint_data):
+            workstation_recipe = blueprint_data[output_name]
+            recipe_required = workstation_recipe.get("recipe_required")
+            if not recipe_required:
+                recipe_required = None
+
+            all_recipes[output_name] = [
+                SimpleRecipeData(
+                    output_name,
+                    0,
+                    frozenset(workstation_recipe["crafting_stations"]),
+                    recipe_required,
+                    frozenset(workstation_recipe["materials_required"]),
+                    frozenset(workstation_recipe["regions"]),
+                    required_stations=frozenset(workstation_recipe.get("required_stations", ())),
+                )
+            ]
+
+    for desk_key, desk in load_json_data("logic/build_desks.json").items():
+        if desk_key in all_recipes:
+            raise ValueError(f"Duplicate build desk recipe for {desk_key!r}")
+        all_recipes[desk_key] = [
+            BuildDeskRecipeData(
+                desk_key,
+                0,
+                frozenset(),
+                desk.get("required_item"),
+                frozenset(desk.get("materials_required", ())),
+                frozenset({desk["region"]}),
+                frozenset(desk.get("required_quests", ())),
+                frozenset(desk.get("required_technologies", ())),
+            )
+        ]
+
+    return all_recipes
+
+def load_unlocks() -> Dict[str, UnlockData]:
+    return {
+        unlock_name: UnlockData(
+            unlock_data["label"],
+            _str_to_item_classification(unlock_data["classification"]),
+            frozenset(unlock_data["unlocks"]),
+            frozenset(unlock_data["researches"])
+        ) for unlock_name, unlock_data in load_json_data("items/unlocks.json").items()
+    }
+
+def load_progressive_items() -> Tuple[Dict[str, Dict[str, int]], Dict[str, ReverseItemData]]:
+    progressive_items: Dict[str, ItemData] = {}
+    reverse_progressive_items: Dict[str, ReverseItemData] = {}
+    progressive_items_data = load_json_data("logic/progressive_item_mapping.json")
+    for progressive_item_name, progressive_item_data in progressive_items_data.items():
+        progressive_items[progressive_item_name] = progressive_item_data
+        for (item_key, count) in progressive_item_data.items():
+            reverse_progressive_items[item_key] = ReverseItemData(
+                progressive_item_name,
+                count,
+            )
+    return progressive_items, reverse_progressive_items
+
+def generate_crafting_events(
+        crafting_region_data: RegionData,
+        recipes: Dict[str, RecipeData],
+        items: Dict[str, ItemData],
+        vendors: Dict[str, VendorData],
+) -> Dict[str, EventData]:
+    crafting_events: Dict[str, EventData] = {}
+    for output in recipes.keys():
+        if output in items:
+            continue
+        key = CRAFTING_EVENT_PREFIX + output
+        label = CRAFTING_EVENT_LABEL_PREFIX + output
+        crafting_events[key] = EventData(
+            location_label=label, item_label=label
+        )
+        crafting_region_data.events.append(key)
+
+    vendor_crafting_events: Dict[str, EventData] = {}
+    for vendor in vendors.values():
+        for item_key in vendor.sells_all:
+            # item not craftable and no AP item, need to buy it
+            if item_key not in items and item_key not in recipes:
+                key = CRAFTING_EVENT_PREFIX + item_key
+                label = CRAFTING_EVENT_LABEL_PREFIX + item_key
+                vendor_crafting_events[key] = EventData(
+                    location_label=label, item_label=label
+                )
+                # multiple vendors can sell the same item
+                if key not in crafting_region_data.events:
+                    crafting_region_data.events.append(key)
+    crafting_events.update(vendor_crafting_events)
+
+    return crafting_events
+
+"""
+def load_initial_accessible_items(vendors: Dict[str, VendorData], recipes: Dict[str, List[RecipeData]]) -> List[str]:
+    # add vendor-only-items (no crafting recipe) to available items
+    # TODO: make refugee camp vendors only in logic if refugee camp is reachable
+    initial_accessible_items: Set[str] = set()
+    for vendor_data in vendors.values():
+        for item_key in vendor_data.sells:
+            if item_key not in recipes.keys():
+                initial_accessible_items.add(item_key)
+    #print(f"Vendor-only items in accessible pool: {initial_accessible_items}")
+    return initial_accessible_items
+"""
+
+def load_all_data() -> GraveyardKeeperData:
+    new_data = GraveyardKeeperData()
+    new_data.regions = load_regions()
+    new_data.locations = load_locations(new_data.regions)
+    new_data.events = load_quest_events()
+    new_data.items = load_items()
+    new_data.vendors = load_vendors()
+    new_data.recipes = load_recipes()
+    new_data.unlocks = load_unlocks()
+    (new_data.progressive_items, new_data.progressive_items_reverse) = load_progressive_items()
+    new_data.events.update(
+        generate_crafting_events(
+            new_data.regions[CRAFTING_REGION_KEY],
+            new_data.recipes,
+            new_data.items,
+            new_data.vendors
+        )
+    )
+    #new_data.accessible_items = load_initial_accessible_items(new_data.vendors, new_data.recipes)
+    return new_data
+
+data = load_all_data()

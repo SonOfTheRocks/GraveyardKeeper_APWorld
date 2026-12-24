@@ -1,0 +1,54 @@
+{
+  "quests": {
+    "EVENT_TUTORIAL_ENTER_MORGUE_WITH_CORPSE": ["First slice"],
+    "EVENT_BISHOP_MEET": ["Grave plate"],
+    "EVENT_KREZVOLD_ASK_ABOUT_METAL_ORE": ["Iron"],
+    "EVENT_CLOTHO_MEET": ["The Beginning Of Alchemy"],
+    "EVENT_CLOTHO_GIVE_SILVER_PUMPKIN": ["Vegetable soups"],
+    "EVENT_BISHOP_EXPLAIN_WOOD_AND_STONE": ["The idea of the tree", "The idea of the stone"],
+    "EVENT_BISHOP_ASK_ABOUT_SOUP_KITCHEN": ["The idea of the earth"],
+    "EVENT_CHURCH_OPEN": ["Faith"],
+    "EVENT_BISHOP_HOLD_FIRST_SERMON": ["Research"],
+    "EVENT_VAGNER_MEET": ["Journalist"],
+    "EVENT_INQUISITOR_WAIT_FOR_DARK_ORGAN_REQUEST": ["Dark body"],
+    "EVENT_TUTORIAL_GET_FIRST_FLESH": ["Fast food"],
+    "EVENT_GERRY_RETURN_FROM_VILLAGE": ["Gathering", "Bread"],
+    "EVENT_HORADRIC_ASK_ABOUT_KITCHEN_GARDEN": ["Garden beds"],
+    "EVENT_HORADRIC_NOTICE_FIRST_ONION": ["For beer"],
+    "EVENT_WOODCUTTER_GIVE_AXE_FOR_RECIPE": ["Italian kitchen"],
+    "EVENT_DIG_GIVE_HONEY_FOR_RECIPE": ["Desert"],
+    "EVENT_GYPSY_BARON_GIVE_SILVER_FISH_FILLETS": ["Fish shish kebab"],
+    "EVENT_KREZVOLD_COMPLETE_SLIME_QUEST": ["Jelly"],
+    "EVENT_SMILER_APPEARS": ["soul_sins_1"],
+    "EVENT_REFUGEE_TANNER_ARRANGE_LIVESTOCK": ["tech_bag_alchemy", "tech_bag_farming", "tech_bag_fishing"],
+    "EVENT_REFUGEE_COFFIN_MAKER_GIVE_GOLD_STEEL_CHISELS": ["Advanced gravestones", "Advanced gravestones II"],
+    "EVENT_REFUGEE_COOK_BUILD_BEEHIVES": ["Vegetable set", "Milk processing", "In Lentil We Trust", "Honey cake"]
+  },
+  "dialogue_regions": {
+    "REGION_WHEAT_FARM": ["Vegetable dishes"],
+    "REGION_LIGHTHOUSE": ["Fish"],
+    "REGION_THE_VILLAGE": ["French cuisine"]
+  },
+  "branches": {
+    "REGION_TECH_TREE_SPIRITUALISM": "EVENT_SMILER_APPEARS"
+  },
+  "book_regions": {
+    "REGION_CELLAR": ["2min"],
+    "REGION_THE_DEAD_HORSE_UPSTAIRS": ["Alcohol cook"]
+  },
+  "book_purchases": ["Sweet baking", "Pies", "Vegetable bowl", "Fish delicous"],
+  "book_quests": {
+    "EVENT_TEODORO_GROW_CAMP_TO_ELEVEN_RESIDENTS": ["tech_bag_universal"],
+    "EVENT_TEODORO_BUILD_OBSERVATION_TOWER": ["tech_bag_universal_big"]
+  },
+  "refugee_books": {
+    "EVENT_REFUGEE_TANNER_BUILD_FARM_FENCE": ["tech_bag_farming", "tech_bag_fishing", "tech_bag_tools"],
+    "EVENT_REFUGEE_TANNER_ARRANGE_LIVESTOCK": ["tech_bag_potions", "tech_bag_builder", "tech_bag_food"],
+    "EVENT_REFUGEE_COFFIN_MAKER_OPEN_SHOP": ["Advanced gravestones"],
+    "EVENT_REFUGEE_COFFIN_MAKER_BUILD_WORKPLACE": ["Advanced gravestones II", "Stone statues"],
+    "EVENT_REFUGEE_COFFIN_MAKER_GIVE_GOLD_STEEL_CHISELS": ["Marble statues", "Marble fences"],
+    "EVENT_REFUGEE_COOK_BUILD_KITCHEN": ["Simple snacks"],
+    "EVENT_REFUGEE_COOK_UPGRADE_KITCHEN": ["Vegetable set", "Milk processing", "In Lentil We Trust"],
+    "EVENT_REFUGEE_COOK_BUILD_BEEHIVES": ["Patties", "Cheese dishes", "Jelly desserts"]
+  }
+}
