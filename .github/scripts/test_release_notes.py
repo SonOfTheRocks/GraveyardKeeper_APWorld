@@ -35,6 +35,11 @@ class ReleaseNotesTests(unittest.TestCase):
         self.write(f".github/release-notes/{tag}.json", record)
         return render(self.root, component, tag)
 
+    def test_client_setup_specifies_windows_x86(self):
+        body, _ = self.notes("client")
+        self.assertIn("On Windows, install BepInEx **5.x x86 (32-bit)**", body)
+        self.assertNotIn("x64", body)
+
     def test_prereleases_warn_before_all_other_content(self):
         for component in ("apworld", "client"):
             for suffix in ("alpha.1", "beta.2", "rc.1"):
