@@ -84,7 +84,7 @@
     "CRAFTING_STATION_PRINTING_PRESS_2": ["alchemy_builddesk:p:mf_printing_press_2_place"],
     "CRAFTING_STATION_RANDOM_TEXT_GENERATOR": ["alchemy_builddesk:p:zombie_pulpit"],
     "CRAFTING_STATION_RESURRECTION_TABLE": ["morgue_builddesk:p:zombie_crafting_table_place"],
-    "CRAFTING_STATION_SAWHORSE": ["mf_wood_builddesk:p:mf_timber_1_place"],
+    "CRAFTING_STATION_SAWHORSE": ["mf_wood_builddesk:p:mf_beam_gantry_1_place"],
     "CRAFTING_STATION_SOUL_EXTRACTOR_2": ["souls_builddesk::soul_extractor_upgrd_to_2"],
     "CRAFTING_STATION_SOUL_EXTRACTOR_3": ["souls_builddesk::soul_extractor_upgrd_to_3"],
     "CRAFTING_STATION_STONE_CUTTER": ["mf_wood_builddesk:p:mf_hammer_0_place", "mining_builddesk:p:mf_hammer_0_place"],

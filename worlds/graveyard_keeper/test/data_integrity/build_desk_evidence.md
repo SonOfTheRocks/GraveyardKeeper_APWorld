@@ -24,3 +24,8 @@ lantern grants `mining_builddesk:p:lantern_place`, a Quarry placement.
 AP tracks access to renewable materials. The quantities above are native
 repair prices. Technology requirements follow the existing technology-region
 reachability rules.
+
+The sawhorse placement recipe is `mf_wood_builddesk:p:mf_beam_gantry_1_place`
+(10 sticks in the native craft export). `mf_wood_builddesk:p:mf_timber_1_place`
+places the timber stockpile and must not be used for the first Progressive Saw
+stage. The second stage remains `mf_wood_builddesk:p:mf_saw_1_place` (circular saw).
