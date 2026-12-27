@@ -131,7 +131,8 @@ class TestItemGrants(unittest.TestCase):
             ["souls_builddesk::soul_healing_for_human"],
             self.raw_grants["ITEM_BP_HUMAN_SOUL_HEALING"]["craft_ids"],
         )
-        self.assertEqual("preach_1", self.raw_grants["ITEM_CASUAL_PRAYER"]["item_id"])
+        # preach_1 is marked not_used; the Bishop's usable sermon book is b_empty.
+        self.assertEqual("b_empty", self.raw_grants["ITEM_CASUAL_PRAYER"]["item_id"])
         self.assertEqual("global_control", self.raw_grants["ITEM_REMOTE_CRAFTING"]["item_id"])
         self.assertEqual(
             {

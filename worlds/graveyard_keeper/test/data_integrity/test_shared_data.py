@@ -28,6 +28,13 @@ class TestSharedData(unittest.TestCase):
     def test_item_grants_cover_every_shared_item(self):
         self.assertEqual(set(data.items), set(load_json_data("item_grants.json")))
 
+    def test_casual_prayer_grants_the_native_sermon_book(self):
+        # The Bishop grants b_empty; preach_1 is an unused legacy item.
+        self.assertEqual(
+            {"type": "game_item", "item_id": "b_empty"},
+            load_json_data("item_grants.json")["ITEM_CASUAL_PRAYER"],
+        )
+
     def test_slot_data_advertises_shared_data_version(self):
         fake_world = SimpleNamespace(options=MagicMock())
         fake_world.options.as_dict.return_value = {
