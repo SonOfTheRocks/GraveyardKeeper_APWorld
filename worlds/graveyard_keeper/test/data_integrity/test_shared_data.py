@@ -1,5 +1,8 @@
 import unittest
 import unicodedata
+import subprocess
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -8,16 +11,17 @@ from ...world import GraveyardKeeperWorld, WORLD_VERSION
 
 
 class TestSharedData(unittest.TestCase):
+    def test_pinned_shared_data_passes_its_standalone_validator(self):
+        shared = Path(__file__).parents[2] / "data/shared"
+        result = subprocess.run([sys.executable, str(shared / "validate_data.py")],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
     def test_public_network_names_use_latin_letters(self):
         for name in (*GraveyardKeeperWorld.item_name_to_id, *GraveyardKeeperWorld.location_name_to_id):
             with self.subTest(name=name):
                 self.assertTrue(all("CYRILLIC" not in unicodedata.name(c, "") and
                                     (not c.isalpha() or "LATIN" in unicodedata.name(c, "")) for c in name))
-
-    def test_manifest_has_positive_data_version(self):
-        version = load_json_data("manifest.json")["data_version"]
-        self.assertIs(type(version), int)
-        self.assertGreater(version, 0)
 
     def test_runtime_items_come_from_shared_item_definitions(self):
         self.assertEqual(
@@ -27,13 +31,6 @@ class TestSharedData(unittest.TestCase):
 
     def test_item_grants_cover_every_shared_item(self):
         self.assertEqual(set(data.items), set(load_json_data("item_grants.json")))
-
-    def test_casual_prayer_grants_the_native_sermon_book(self):
-        # The Bishop grants b_empty; preach_1 is an unused legacy item.
-        self.assertEqual(
-            {"type": "game_item", "item_id": "b_empty"},
-            load_json_data("item_grants.json")["ITEM_CASUAL_PRAYER"],
-        )
 
     def test_slot_data_advertises_shared_data_version(self):
         fake_world = SimpleNamespace(options=MagicMock())

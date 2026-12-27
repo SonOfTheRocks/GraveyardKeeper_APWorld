@@ -1,11 +1,9 @@
 from dataclasses import replace
-import json
-from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
 from BaseClasses import CollectionState
-from ..data import CRAFTING_EVENT_PREFIX, data
+from ..data import CRAFTING_EVENT_PREFIX, data, load_json_data
 from ..logic.church_calculator import CHURCH_RATING, CHURCH_UPGRADES, ChurchPointCalculator, HasChurchRating
 from ..logic.custom_rules import CanComplete, CanCraftRecipe, resolve_item_labels
 from ..models import ChurchLevel
@@ -117,11 +115,8 @@ class TestChurchRating(TestCase):
             for material in data.recipes[key][0].ingredients:
                 self.assertIn(CRAFTING_EVENT_PREFIX + material, data.events)
 
-    def test_received_blueprints_match_native_client_unlocks(self):
-        path = Path(__file__).resolve().parents[5] / "RiderProjects/GraveyardKeepelago/External/GraveyardKeeperData/item_grants.json"
-        if not path.exists():
-            self.skipTest("Companion client checkout is unavailable")
-        grants = json.loads(path.read_text(encoding="utf-8-sig"))
+    def test_received_blueprints_match_pinned_native_unlocks(self):
+        grants = load_json_data("item_grants.json")
         native = {
             "CHURCH_BENCH": "church_bench", "SOFT_CHURCH_BENCH": "church_bench_2",
             "CONFESSIONAL": "church_budka_1_place", "CONFESSIONAL_2": "church_budka_2_place",

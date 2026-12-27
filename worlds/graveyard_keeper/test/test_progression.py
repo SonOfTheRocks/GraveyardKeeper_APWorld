@@ -1,8 +1,7 @@
 from argparse import Namespace
 from itertools import product
-from pathlib import Path
+from importlib.resources import files
 from unittest.mock import patch
-import json
 
 import pytest
 
@@ -10,7 +9,7 @@ from BaseClasses import CollectionState, ItemClassification, MultiWorld, Region
 from Fill import distribute_items_restrictive
 from rule_builder.rules import CanReachLocation, Has, Or, Rule, True_
 from worlds.AutoWorld import call_all
-from ..data import CRAFTING_EVENT_PREFIX, CRAFTING_REGION_KEY, data, load_json_data
+from ..data import CRAFTING_EVENT_PREFIX, CRAFTING_REGION_KEY, data, iter_json_files, load_json_data
 from ..items import get_item_classification
 from ..locations import GraveyardKeeperLocation
 from ..logic.grave_calculator import GravePointCalculator
@@ -155,13 +154,11 @@ def test_world_plans_are_isolated_and_deterministic():
         (item.name, item.classification) for item in second.itempool]
 
 
-def test_recipe_defaults_match_the_companion_client():
-    root = Path(__file__).resolve().parents[5] / "RiderProjects/GraveyardKeepelago/External/GraveyardKeeperData/items"
-    if not root.exists():
-        pytest.skip("Companion client checkout is unavailable")
+def test_recipe_defaults_match_pinned_shared_definitions():
+    root = files("worlds.graveyard_keeper").joinpath("data", "shared", "items")
     definitions = {}
-    for path in root.rglob("*.json"):
-        definitions.update(json.loads(path.read_text(encoding="utf-8-sig")))
+    for path in iter_json_files(root):
+        definitions.update(load_json_data(path))
     flags = {"FILLER": ItemClassification.filler, "USEFUL": ItemClassification.useful}
     for key, item in data.items.items():
         if item.label in RECIPE_ITEM_NAMES:
