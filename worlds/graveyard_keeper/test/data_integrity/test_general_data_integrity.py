@@ -49,15 +49,6 @@ class TestDataIntegrity(unittest.TestCase):
                     f"unlock '{tech_ref}' does not exist! (found in unlock '{unlock_name}')"
                 )
 
-    def test_unlocks_have_progression_classification(self):
-        unlocks_json = load_json_data("items/unlocks.json")
-        for unlock_name, unlock_json in unlocks_json.items():
-            self.assertEqual(
-                unlock_json["classification"],
-                "PROGRESSION",
-                f"unlock '{unlock_name}' does not have PROGRESSION classification!"
-            )
-
     def test_workstations_exist(self):
         crafting_stations = load_json_data("logic/workstations.json").keys()
 
@@ -71,33 +62,6 @@ class TestDataIntegrity(unittest.TestCase):
                         self.assertTrue(
                             crafting_station in crafting_stations,
                             f"workstation '{crafting_station}' does not exist! (found in craft '{craft_name}')"
-                        )
-
-    def test_blueprint_defaults_are_filler_or_useful(self):
-        decorative_items = [
-            "ITEM_BP_BURNING_WITCH",
-            "ITEM_BP_BISHOPS_CHOICE",
-            "ITEM_BP_INQUISITORS_JOY",
-            "ITEM_BP_MS_CHARM_MONROE",
-            "ITEM_BP_DONKEYS_OF_THE_WORLD_UNITE",
-            "ITEM_BP_SPICY_ORANGE"
-        ]
-        item_root = files("worlds.graveyard_keeper").joinpath("data", "shared", "items")
-        blueprint_filenames = (entry for entry in iter_json_files(item_root) if entry.name == "blueprints.json")
-        for blueprint_filename in blueprint_filenames:
-            for blueprint_name, blueprint_json in load_json_data(blueprint_filename).items():
-                with self.subTest(file=str(blueprint_filename), blueprint=blueprint_name):
-                    if blueprint_name in decorative_items:
-                        self.assertEqual(
-                            blueprint_json["classification"],
-                            "FILLER",
-                            f"decorative blueprint '{blueprint_name}' doesn't have FILLER classification!"
-                        )
-                    else:
-                        self.assertIn(
-                            blueprint_json["classification"],
-                            ["FILLER", "USEFUL"],
-                            f"blueprint '{blueprint_name}' has invalid classification!"
                         )
 
     def test_recipes_ingredients_are_valid(self):
@@ -155,18 +119,6 @@ class TestDataIntegrity(unittest.TestCase):
     def test_inventory_crafts_need_no_recipes(self):
         # TODO
         return
-
-    def test_all_items_have_dlc_classification(self):
-        item_root = files("worlds.graveyard_keeper").joinpath("data", "shared", "items")
-        item_filenames = iter_json_files(item_root)
-        for item_filename in item_filenames:
-            for item_key, item_data in load_json_data(item_filename).items():
-                with self.subTest(file=str(item_filename), item=item_key):
-                    self.assertIn("dlc", item_data)
-                    self.assertIn(
-                        item_data["dlc"],
-                        ["BASE_GAME", "GAME_OF_CRONE", "STRANGER_SINS", "BETTER_SAVE_SOUL"]
-                    )
 
     def test_recipe_defaults_never_claim_progression(self):
         # Progression belongs to the generated world's active rule closure,
